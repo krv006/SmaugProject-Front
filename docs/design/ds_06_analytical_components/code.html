@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS-06 — Analytical Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="p-8 max-w-[1440px] mx-auto space-y-6">
+
+  <!-- Board Header -->
+  <header class="bg-white border border-[#E4E4E7] rounded-[8px] px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white font-bold text-[15px]">S</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5] bg-[#EEF2FF] px-2 py-0.5 rounded-[4px]">DS-06</span>
+          <h1 class="text-[20px] font-semibold tracking-[-0.015em]">Analytical Components</h1>
+        </div>
+        <p class="text-[13px] text-[#52525B] mt-0.5">MVP-verified Query Builder steps, AND/1-level OR filter groups, aggregations, SQL toolbar, execution metadata, cached/stale states, and engines.</p>
+      </div>
+    </div>
+    <span class="text-[12px] font-mono text-[#52525B] px-2.5 py-1 rounded-[6px] bg-[#F4F4F5] border border-[#E4E4E7]">QB-01 to QB-11 · SQL-01 · SYS-10/11</span>
+  </header>
+
+  <!-- 1. Database Engine Selector (DS-02: PG, MySQL/MariaDB, MSSQL only) & Source Selector -->
+  <section class="grid grid-cols-12 gap-6">
+    <div class="col-span-7 bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+      <h2 class="text-[14px] font-semibold border-b border-[#E4E4E7] pb-2">Supported Database Engines (DS-02)</h2>
+      <div class="grid grid-cols-3 gap-3 text-[13px]">
+        <div class="p-3 rounded-[6px] border-2 border-[#4F46E5] bg-[#EEF2FF]/40 space-y-1">
+          <div class="font-semibold text-[#18181B]">PostgreSQL</div>
+          <div class="text-[11.5px] font-mono text-[#4F46E5]">v12+ · Selected</div>
+        </div>
+        <div class="p-3 rounded-[6px] border border-[#E4E4E7] bg-white space-y-1">
+          <div class="font-semibold text-[#18181B]">MySQL / MariaDB</div>
+          <div class="text-[11.5px] font-mono text-[#63636E]">MySQL 8 / MariaDB 10.5+</div>
+        </div>
+        <div class="p-3 rounded-[6px] border border-[#E4E4E7] bg-white space-y-1">
+          <div class="font-semibold text-[#18181B]">Microsoft SQL Server</div>
+          <div class="text-[11.5px] font-mono text-[#63636E]">MSSQL 2016+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-span-5 bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+      <h2 class="text-[14px] font-semibold border-b border-[#E4E4E7] pb-2">Data Source Selector</h2>
+      <div class="h-[36px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white flex items-center justify-between text-[13px]">
+        <div class="flex items-center gap-2">
+          <span class="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-semibold">PG</span>
+          <span class="font-medium">pg_prod_uz</span>
+          <span class="text-[#63636E]">· public.sales_orders</span>
+        </div>
+        <span class="text-[#63636E]">▾</span>
+      </div>
+      <div class="text-[12px] text-[#52525B]">Supports SQL tables, uploaded CSV/TSV/XLSX tables, and compatible Saved Questions.</div>
+    </div>
+  </section>
+
+  <!-- 2. Visual Query Builder Steps, Typed Filter Chips & 1-Level OR Group -->
+  <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-2.5">
+      <h2 class="text-[15px] font-semibold">Visual Query Builder Steps (QB-01 to QB-07)</h2>
+      <span class="text-[12px] font-mono text-[#63636E]">Max 20 AND · 1-level OR · Max 10 Aggregations · Max 2 Group By</span>
+    </div>
+
+    <div class="grid grid-cols-4 gap-4 items-start text-[12.5px]">
+      <!-- Step 1: Data -->
+      <div class="p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] space-y-2">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#63636E]">1. Data Source</div>
+        <div class="h-[32px] px-2.5 rounded-[6px] bg-white border border-[#E4E4E7] flex items-center justify-between font-medium">
+          <span>sales_orders</span>
+          <span class="font-mono text-[11px] text-[#63636E]">table</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Filter (AND + 1-level OR) -->
+      <div class="col-span-2 p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] space-y-2">
+        <div class="flex justify-between items-center">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#63636E]">2. Filter Conditions (AND + 1-Level OR)</span>
+          <button class="text-[11.5px] font-medium text-[#4F46E5]">+ Add filter</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2.5 py-1 rounded-[5px] bg-[#EEF2FF] border border-[#C7D2FE] text-[#4F46E5] font-medium">created_at · this_year ×</span>
+          <span class="px-1.5 py-0.5 text-[10.5px] font-mono font-semibold text-[#63636E]">AND</span>
+          <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-white border border-[#D4D4D8]">
+            <span>( region = Tashkent</span>
+            <span class="font-mono text-[10.5px] font-semibold text-[#4F46E5] px-1">OR</span>
+            <span>region = Samarkand )</span>
+          </div>
+          <span class="px-1.5 py-0.5 text-[10.5px] font-mono font-semibold text-[#63636E]">AND</span>
+          <span class="px-2.5 py-1 rounded-[5px] bg-white border border-[#E4E4E7] text-[#52525B]">deleted_at · is_null ×</span>
+        </div>
+      </div>
+
+      <!-- Step 3: Summarize & Sort -->
+      <div class="p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] space-y-2">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#63636E]">3. Summarize &amp; Group</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-1 rounded-[5px] bg-[#DCFCE7] text-[#15803D] font-medium">SUM(amount)</span>
+          <span class="px-2 py-1 rounded-[5px] bg-white border border-[#E4E4E7]">by month</span>
+          <span class="px-2 py-1 rounded-[5px] bg-white border border-[#E4E4E7]">limit 1 000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SQL Execution Toolbar, Metadata, Cached & Stale States (SYS-10 / SYS-11) -->
+  <section class="grid grid-cols-2 gap-6">
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+      <h2 class="text-[14px] font-semibold border-b border-[#E4E4E7] pb-2">SQL Toolbar &amp; Execution Metadata (SQL-01 / SYS-10)</h2>
+      <div class="h-[44px] px-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between">
+        <div class="flex items-center gap-2 text-[12px]">
+          <span class="px-2 py-0.5 rounded-[4px] bg-[#DBEAFE] text-[#1D4ED8] font-medium">Read-only</span>
+          <span class="font-mono text-[#52525B]">pg_prod_uz</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-[28px] px-2.5 rounded-[5px] border border-[#E4E4E7] bg-white text-[12px] font-medium">Run Selected</button>
+          <button class="h-[28px] px-3 rounded-[5px] bg-[#4F46E5] text-white text-[12px] font-medium">▶ Run (Ctrl+Enter)</button>
+        </div>
+      </div>
+      <!-- Metadata & Stale State -->
+      <div class="flex items-center justify-between text-[12px] font-mono tabular-nums px-1 text-[#52525B]">
+        <span>142 ms · 1 248 rows · Cached</span>
+        <span>Limit: 10 000</span>
+      </div>
+      <div class="p-2.5 rounded-[6px] bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] text-[12.5px] flex items-center justify-between">
+        <span><strong>Stale results (SYS-11):</strong> Query draft changed since last Run.</span>
+        <button class="h-[26px] px-2.5 rounded-[4px] bg-white border border-[#FDE68A] font-medium text-[12px]">Run Again</button>
+      </div>
+    </div>
+
+    <!-- Visualization Configuration Panel (VIZ-10) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
+        <h2 class="text-[14px] font-semibold">Visualization Config (VIZ-10)</h2>
+        <div class="flex gap-3 text-[12px]">
+          <span class="font-semibold text-[#4F46E5] border-b-2 border-[#4F46E5] pb-1">Data</span>
+          <span class="text-[#52525B]">Format</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-[12.5px]">
+        <div>
+          <label class="block text-[11.5px] text-[#63636E] mb-1">X-Axis (Date / Category)</label>
+          <div class="h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] flex items-center justify-between">
+            <span class="font-mono">order_month</span><span class="text-[#63636E]">◷</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11.5px] text-[#63636E] mb-1">Y-Axis (Metric)</label>
+          <div class="h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] flex items-center justify-between">
+            <span class="font-mono">SUM(amount)</span><span class="text-[#63636E]">#</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-[12px] text-[#52525B]">Format changes re-render existing results locally without re-running the SQL query.</div>
+    </div>
+  </section>
+</body>
+</html>

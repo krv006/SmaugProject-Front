@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS-07 — Data Visualization</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="p-8 max-w-[1440px] mx-auto space-y-6">
+
+  <!-- Board Header -->
+  <header class="bg-white border border-[#E4E4E7] rounded-[8px] px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white font-bold text-[15px]">S</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5] bg-[#EEF2FF] px-2 py-0.5 rounded-[4px]">DS-07</span>
+          <h1 class="text-[20px] font-semibold tracking-[-0.015em]">Data Visualization</h1>
+        </div>
+        <p class="text-[13px] text-[#52525B] mt-0.5">All 10 MVP visualization types (ECharts), categorical &amp; sequential palettes, axes, tooltips, null/empty states, and React Grid Layout card treatment.</p>
+      </div>
+    </div>
+    <span class="text-[12px] font-mono text-[#52525B] px-2.5 py-1 rounded-[6px] bg-[#F4F4F5] border border-[#E4E4E7]">VIZ-01 to VIZ-12 · ECharts</span>
+  </header>
+
+  <!-- 1. Chart Palettes -->
+  <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 grid grid-cols-2 gap-6">
+    <div class="space-y-2.5">
+      <h2 class="text-[14px] font-semibold">Categorical Series Palette (8 Colors · Accessible Contrast)</h2>
+      <div class="grid grid-cols-8 gap-2 text-[11px] font-mono text-center">
+        <div><div class="h-7 rounded-[4px] bg-[#4F46E5]"></div><div class="mt-1">#4F46E5</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#0284C7]"></div><div class="mt-1">#0284C7</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#0D9488]"></div><div class="mt-1">#0D9488</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#D97706]"></div><div class="mt-1">#D97706</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#E11D48]"></div><div class="mt-1">#E11D48</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#7C3AED]"></div><div class="mt-1">#7C3AED</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#16A34A]"></div><div class="mt-1">#16A34A</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#64748B]"></div><div class="mt-1">#64748B</div></div>
+      </div>
+    </div>
+    <div class="space-y-2.5">
+      <h2 class="text-[14px] font-semibold">Sequential Indigo Scale (Pivot / Heat / Intensity)</h2>
+      <div class="grid grid-cols-6 gap-2 text-[11px] font-mono text-center">
+        <div><div class="h-7 rounded-[4px] bg-[#EEF2FF] border border-[#E4E4E7]"></div><div class="mt-1">Step 1</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#C7D2FE]"></div><div class="mt-1">Step 2</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#A5B4FC]"></div><div class="mt-1">Step 3</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#818CF8]"></div><div class="mt-1">Step 4</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#4F46E5]"></div><div class="mt-1">Step 5</div></div>
+        <div><div class="h-7 rounded-[4px] bg-[#3730A3]"></div><div class="mt-1">Step 6</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. All 10 Supported MVP Visualization Types -->
+  <section class="grid grid-cols-5 gap-4">
+    <!-- 1. Table -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">1. Table</div>
+      <div class="text-[11px] font-mono border border-[#E4E4E7] rounded-[4px] overflow-hidden tabular-nums">
+        <div class="bg-[#F4F4F5] px-2 py-1 flex justify-between font-semibold"><span>Region</span><span>Sum</span></div>
+        <div class="px-2 py-1 border-t border-[#E4E4E7] flex justify-between"><span>Tashkent</span><span>1 482M</span></div>
+        <div class="px-2 py-1 border-t border-[#E4E4E7] flex justify-between"><span>Samarkand</span><span>645M</span></div>
+      </div>
+    </div>
+
+    <!-- 2. KPI -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 flex flex-col justify-between">
+      <div class="text-[12.5px] font-semibold">2. KPI</div>
+      <div class="tabular-nums py-1">
+        <div class="text-[22px] font-bold tracking-tight text-[#18181B]">1 482 500,50</div>
+        <div class="text-[11.5px] text-[#63636E]">UZS · Single-value result</div>
+      </div>
+    </div>
+
+    <!-- 3. Vertical Bar -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">3. Vertical Bar</div>
+      <svg viewBox="0 0 180 76" class="w-full h-16">
+        <line x1="10" y1="64" x2="170" y2="64" stroke="#E4E4E7" stroke-width="1"/>
+        <rect x="20" y="28" width="22" height="36" rx="2" fill="#4F46E5"/>
+        <rect x="56" y="18" width="22" height="46" rx="2" fill="#4F46E5"/>
+        <rect x="92" y="34" width="22" height="30" rx="2" fill="#4F46E5"/>
+        <rect x="128" y="10" width="22" height="54" rx="2" fill="#4F46E5"/>
+      </svg>
+    </div>
+
+    <!-- 4. Horizontal Bar -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">4. Horizontal Bar</div>
+      <svg viewBox="0 0 180 76" class="w-full h-16">
+        <rect x="10" y="8" width="145" height="12" rx="2" fill="#4F46E5"/>
+        <rect x="10" y="26" width="110" height="12" rx="2" fill="#4F46E5"/>
+        <rect x="10" y="44" width="80" height="12" rx="2" fill="#4F46E5"/>
+        <rect x="10" y="62" width="52" height="12" rx="2" fill="#4F46E5"/>
+      </svg>
+    </div>
+
+    <!-- 5. Stacked Bar -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">5. Stacked Bar</div>
+      <svg viewBox="0 0 180 76" class="w-full h-16">
+        <line x1="10" y1="64" x2="170" y2="64" stroke="#E4E4E7" stroke-width="1"/>
+        <rect x="24" y="34" width="24" height="30" fill="#4F46E5"/><rect x="24" y="18" width="24" height="16" fill="#0284C7"/>
+        <rect x="74" y="28" width="24" height="36" fill="#4F46E5"/><rect x="74" y="10" width="24" height="18" fill="#0284C7"/>
+        <rect x="124" y="40" width="24" height="24" fill="#4F46E5"/><rect x="124" y="22" width="24" height="18" fill="#0284C7"/>
+      </svg>
+    </div>
+
+    <!-- 6. Line (with Null Gap) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">6. Line (Null Gap)</div>
+      <svg viewBox="0 0 180 76" class="w-full h-16">
+        <line x1="10" y1="64" x2="170" y2="64" stroke="#E4E4E7" stroke-width="1"/>
+        <polyline points="16,48 50,32 84,38" fill="none" stroke="#4F46E5" stroke-width="2"/>
+        <polyline points="124,24 162,14" fill="none" stroke="#4F46E5" stroke-width="2"/>
+        <circle cx="84" cy="38" r="2.5" fill="#4F46E5"/><circle cx="124" cy="24" r="2.5" fill="#4F46E5"/>
+      </svg>
+    </div>
+
+    <!-- 7. Area -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">7. Area</div>
+      <svg viewBox="0 0 180 76" class="w-full h-16">
+        <polygon points="14,64 14,48 54,30 98,36 142,16 168,22 168,64" fill="#EEF2FF"/>
+        <polyline points="14,48 54,30 98,36 142,16 168,22" fill="none" stroke="#4F46E5" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- 8. Pie -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">8. Pie</div>
+      <svg viewBox="0 0 100 70" class="w-full h-16">
+        <circle cx="50" cy="35" r="26" fill="#4F46E5"/>
+        <path d="M50,35 L50,9 A26,26 0 0,1 75,42 Z" fill="#0284C7"/>
+        <path d="M50,35 L75,42 A26,26 0 0,1 34,56 Z" fill="#0D9488"/>
+      </svg>
+    </div>
+
+    <!-- 9. Donut -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">9. Donut</div>
+      <svg viewBox="0 0 100 70" class="w-full h-16">
+        <circle cx="50" cy="35" r="22" fill="none" stroke="#4F46E5" stroke-width="10"/>
+        <circle cx="50" cy="35" r="22" fill="none" stroke="#0284C7" stroke-width="10" stroke-dasharray="45 140"/>
+        <circle cx="50" cy="35" r="22" fill="none" stroke="#0D9488" stroke-width="10" stroke-dasharray="25 140" stroke-dashoffset="-45"/>
+      </svg>
+    </div>
+
+    <!-- 10. Pivot Table -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-2">
+      <div class="text-[12.5px] font-semibold">10. Pivot Table</div>
+      <div class="text-[10.5px] font-mono border border-[#E4E4E7] rounded-[4px] overflow-hidden tabular-nums">
+        <div class="bg-[#F4F4F5] px-2 py-1 grid grid-cols-3 font-semibold"><span></span><span class="text-right">Q1</span><span class="text-right">Q2</span></div>
+        <div class="px-2 py-1 border-t border-[#E4E4E7] grid grid-cols-3"><span>Tash</span><span class="text-right">710M</span><span class="text-right bg-[#EEF2FF]">772M</span></div>
+        <div class="px-2 py-1 border-t border-[#E4E4E7] grid grid-cols-3"><span>Sam</span><span class="text-right">310M</span><span class="text-right">335M</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dashboard Card Treatment (12-col Grid), Tooltip & Empty/Null Fallback -->
+  <section class="grid grid-cols-3 gap-6">
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[14px] font-semibold">Dashboard Card (View / Edit)</span>
+        <span class="text-[11px] font-mono text-[#63636E]">12-col RGL</span>
+      </div>
+      <p class="text-[12.5px] text-[#52525B]">8px radius, 1px `#E4E4E7` border, 16px internal padding. Edit mode adds drag handle and resize corner without shifting card content.</p>
+    </div>
+
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-2">
+      <div class="text-[14px] font-semibold">Chart Tooltip Pattern</div>
+      <div class="p-2.5 rounded-[6px] bg-[#18181B] text-[#F4F4F5] text-[12px] inline-block space-y-1 tabular-nums">
+        <div class="font-semibold">March 2026</div>
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#818CF8]"></span> Revenue: 645 120 500,00 UZS</div>
+      </div>
+    </div>
+
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-2">
+      <div class="text-[14px] font-semibold">Invalid Mapping / Null Fallback</div>
+      <p class="text-[12.5px] text-[#52525B]">If a chart column is missing or Pie has negative/zero totals, display an inline explanation and offer <strong>Switch to Table</strong>.</p>
+    </div>
+  </section>
+</body>
+</html>

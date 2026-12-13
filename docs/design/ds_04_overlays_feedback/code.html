@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS-04 — Overlays &amp; Feedback</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="p-8 max-w-[1440px] mx-auto space-y-6">
+
+  <!-- Board Header -->
+  <header class="bg-white border border-[#E4E4E7] rounded-[8px] px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white font-bold text-[15px]">S</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5] bg-[#EEF2FF] px-2 py-0.5 rounded-[4px]">DS-04</span>
+          <h1 class="text-[20px] font-semibold tracking-[-0.015em]">Overlays &amp; Feedback</h1>
+        </div>
+        <p class="text-[13px] text-[#52525B] mt-0.5">Dialogs, destructive/unsaved confirmations, drawers, tooltips, toasts, alerts, skeletons, progress bars, empty states, and 403/500 recovery.</p>
+      </div>
+    </div>
+    <span class="text-[12px] font-mono text-[#52525B] px-2.5 py-1 rounded-[6px] bg-[#F4F4F5] border border-[#E4E4E7]">SYS-01 to SYS-14</span>
+  </header>
+
+  <!-- 1. Dialogs, Unsaved Changes & Drawer -->
+  <section class="grid grid-cols-3 gap-6 items-start">
+    <!-- Destructive Confirmation Dialog (SYS-08) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.08)] p-5 space-y-3">
+      <div class="flex items-center gap-2 text-[#B91C1C]">
+        <span class="text-[11px] font-mono uppercase bg-[#FEE2E2] px-1.5 py-0.5 rounded">SYS-08 · Confirm</span>
+      </div>
+      <h3 class="text-[16px] font-semibold text-[#18181B]">Delete Data Source “pg_prod_uz”?</h3>
+      <p class="text-[13px] text-[#52525B]">Saved Questions referencing tables in this source will lose their underlying connection until reassigned.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] font-medium ring-2 ring-[#4F46E5] ring-offset-1" title="Safe default focus">Cancel</button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#B91C1C] text-white text-[13px] font-medium">Delete Source</button>
+      </div>
+    </div>
+
+    <!-- Unsaved Changes Dialog (SYS-09) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.08)] p-5 space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-mono uppercase bg-[#FEF3C7] text-[#B45309] px-1.5 py-0.5 rounded">SYS-09 · Dirty Exit</span>
+      </div>
+      <h3 class="text-[16px] font-semibold text-[#18181B]">Discard unsaved query changes?</h3>
+      <p class="text-[13px] text-[#52525B]">You modified filter conditions since the last Save. Leaving now will discard your draft.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] font-medium">Stay &amp; Keep Draft</button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#18181B] text-white text-[13px] font-medium">Discard Changes</button>
+      </div>
+    </div>
+
+    <!-- Side Drawer (Info / Connection) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.08)] overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#E4E4E7] bg-[#F7F8FA] flex items-center justify-between">
+        <span class="text-[14px] font-semibold">Question Info (Drawer)</span>
+        <button class="text-[#63636E] hover:text-[#18181B]">✕</button>
+      </div>
+      <div class="p-4 space-y-2.5 text-[12.5px]">
+        <div class="flex justify-between"><span class="text-[#63636E]">Collection</span><span class="font-medium">Shared / Sales</span></div>
+        <div class="flex justify-between"><span class="text-[#63636E]">Source</span><span class="font-mono">pg_prod_uz</span></div>
+        <div class="flex justify-between"><span class="text-[#63636E]">Cache TTL</span><span class="font-mono">3 600 s</span></div>
+        <div class="flex justify-between"><span class="text-[#63636E]">Permission</span><span class="font-medium text-[#15803D]">Can Edit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Alerts, Toasts, Tooltip & Progress -->
+  <section class="grid grid-cols-2 gap-6">
+    <!-- Persistent Alerts (SYS-14) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+      <h2 class="text-[15px] font-semibold border-b border-[#E4E4E7] pb-2.5">Persistent Alerts &amp; Toasts</h2>
+      <div class="p-3 rounded-[6px] bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] text-[13px] flex items-start gap-2.5">
+        <span class="font-bold">!</span>
+        <div><span class="font-semibold">Read-only warning:</span> Connection succeeded, but user has write privileges. Smaug recommends a read-only role.</div>
+      </div>
+      <div class="p-3 rounded-[6px] bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] text-[13px] flex items-center justify-between gap-2">
+        <div><span class="font-semibold">Query timeout (60s):</span> Narrow the date range or add a LIMIT. <span class="font-mono text-[11px]">req_8f21a</span></div>
+        <button class="h-[28px] px-2.5 rounded-[5px] bg-white border border-[#FECACA] text-[#B91C1C] text-[12px] font-medium shrink-0">Retry</button>
+      </div>
+      <!-- Toast -->
+      <div class="p-3 rounded-[6px] bg-[#18181B] text-[#F4F4F5] text-[13px] flex items-center justify-between shadow-md">
+        <span>Question saved to “Sales &amp; Distribution”.</span>
+        <span class="text-[11.5px] font-mono text-[#A1A1AA]">Toast · 4s</span>
+      </div>
+    </div>
+
+    <!-- Progress, Skeletons & Tooltip -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-4">
+      <h2 class="text-[15px] font-semibold border-b border-[#E4E4E7] pb-2.5">Progress (SYS-07), Skeletons (SYS-01) &amp; Tooltip</h2>
+      <!-- File Import Progress -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-[12.5px]">
+          <span class="font-medium">sales_h1_2026.xlsx · Importing sheet 2/3</span>
+          <span class="font-mono text-[#52525B]">68%</span>
+        </div>
+        <div class="h-2 w-full bg-[#F4F4F5] rounded-full overflow-hidden border border-[#E4E4E7]">
+          <div class="h-full bg-[#4F46E5] w-[68%]"></div>
+        </div>
+      </div>
+      <!-- Skeleton -->
+      <div class="space-y-2 pt-1">
+        <div class="text-[12px] text-[#63636E]">Table / Card Loading Skeleton</div>
+        <div class="h-4 w-1/3 bg-[#E4E4E7] rounded"></div>
+        <div class="h-8 w-full bg-[#F4F4F5] rounded"></div>
+        <div class="h-8 w-full bg-[#F4F4F5] rounded"></div>
+      </div>
+      <!-- Tooltip -->
+      <div class="flex items-center gap-3 pt-1">
+        <span class="text-[12.5px] text-[#52525B]">Tooltip:</span>
+        <span class="px-2.5 py-1 rounded-[5px] bg-[#18181B] text-white text-[12px]">Execute selected SQL (Ctrl+Enter)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Empty, No-Match, Permission Denied (403) & Server Error -->
+  <section class="grid grid-cols-3 gap-6">
+    <!-- Empty / No-Match (SYS-02) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 text-center space-y-2.5">
+      <div class="w-9 h-9 rounded-[8px] bg-[#F4F4F5] border border-[#E4E4E7] mx-auto flex items-center justify-center text-[#52525B]">⌕</div>
+      <h3 class="text-[14px] font-semibold">No matching Questions</h3>
+      <p class="text-[12.5px] text-[#52525B]">No Questions matched “warehouse_q4” in this collection.</p>
+      <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12.5px] font-medium">Clear Search</button>
+    </div>
+
+    <!-- Permission Denied (SYS-05 / V53) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 text-center space-y-2.5">
+      <div class="w-9 h-9 rounded-[8px] bg-[#FEF3C7] border border-[#FDE68A] mx-auto flex items-center justify-center text-[#B45309]">🔒</div>
+      <h3 class="text-[14px] font-semibold">Access Restricted (403)</h3>
+      <p class="text-[12.5px] text-[#52525B]">You don’t have permission to view this card. Other dashboard cards remain accessible.</p>
+    </div>
+
+    <!-- Server Error (SYS-04) -->
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 text-center space-y-2.5">
+      <div class="w-9 h-9 rounded-[8px] bg-[#FEE2E2] border border-[#FECACA] mx-auto flex items-center justify-center text-[#B91C1C]">!</div>
+      <h3 class="text-[14px] font-semibold">Unable to Load Results</h3>
+      <p class="text-[12.5px] text-[#52525B]">Connection to backend timed out. Request ID: <span class="font-mono">req_94b2c</span></p>
+      <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12.5px] font-medium">Retry</button>
+    </div>
+  </section>
+</body>
+</html>

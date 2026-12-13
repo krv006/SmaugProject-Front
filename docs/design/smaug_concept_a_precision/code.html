@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMAUG — Concept A — Precision</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#F8F9FA',
+            surface: '#FFFFFF',
+            elevated: '#F3F4F6',
+            sidebar: '#F4F5F7',
+            border: '#E4E6EB',
+            'border-strong': '#D1D5DB',
+            primary: '#4F46E5',
+            'primary-hover': '#4338CA',
+            'primary-subtle': '#EEF2FF',
+            'text-primary': '#111827',
+            'text-secondary': '#525866',
+            'text-muted': '#5B6370',
+            success: '#15803D',
+            'success-bg': '#DCFCE7',
+            warning: '#B45309',
+            'warning-bg': '#FEF3C7',
+            danger: '#B91C1C',
+            'danger-bg': '#FEE2E2',
+            info: '#1D4ED8',
+            'info-bg': '#DBEAFE',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-canvas text-text-primary min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Application Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-sidebar border-r border-border min-h-[1024px] flex flex-col justify-between select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <!-- Brand Header -->
+      <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-border">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-[6px] bg-primary flex items-center justify-center text-white">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M2 12V6L6 3L10 7L14 2V12H2Z" fill="currentColor" fill-opacity="0.9"></path>
+            </svg>
+          </div>
+          <span class="font-semibold text-[14px] tracking-[-0.02em] text-text-primary">Smaug</span>
+          <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-elevated text-text-secondary border border-border">BI</span>
+        </div>
+        <button class="w-6 h-6 rounded-[5px] flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-elevated" title="Collapse sidebar">
+          <span class="material-symbols-outlined text-[16px]">dock_to_right</span>
+        </button>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav class="p-2 space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[30px] rounded-[6px] text-text-secondary hover:bg-elevated hover:text-text-primary font-medium">
+          <span class="material-symbols-outlined text-[16px]">home</span>
+          <span>Home</span>
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[30px] rounded-[6px] bg-surface text-text-primary font-medium border border-border shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <span class="material-symbols-outlined text-[16px] text-primary">help</span>
+          <span>Questions</span>
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[30px] rounded-[6px] text-text-secondary hover:bg-elevated hover:text-text-primary font-medium">
+          <span class="material-symbols-outlined text-[16px]">dashboard</span>
+          <span>Dashboards</span>
+        </a>
+      </nav>
+
+      <!-- Collections Tree -->
+      <div class="px-2 pt-3 pb-1">
+        <div class="px-2.5 pb-1.5 flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-text-muted">Collections</span>
+          <button class="text-text-muted hover:text-text-primary" title="New collection">
+            <span class="material-symbols-outlined text-[15px]">add</span>
+          </button>
+        </div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2 px-2.5 h-[28px] rounded-[6px] text-text-secondary hover:bg-elevated">
+            <span class="material-symbols-outlined text-[15px] text-text-muted">person</span>
+            <span>Personal</span>
+          </a>
+          <div>
+            <a href="#" class="flex items-center gap-1.5 px-2 h-[28px] rounded-[6px] text-text-primary font-medium hover:bg-elevated">
+              <span class="material-symbols-outlined text-[14px] text-text-muted">expand_more</span>
+              <span class="material-symbols-outlined text-[15px] text-primary">folder_open</span>
+              <span>Shared</span>
+            </a>
+            <div class="ml-4 pl-2 border-l border-border mt-0.5 space-y-0.5">
+              <a href="#" class="flex items-center gap-2 px-2 h-[27px] rounded-[5px] bg-primary-subtle text-primary font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span>Sales &amp; Distribution</span>
+              </a>
+              <a href="#" class="flex items-center gap-2 px-2 h-[27px] rounded-[5px] text-text-secondary hover:bg-elevated">
+                <span class="w-1.5 h-1.5 rounded-full bg-border-strong"></span>
+                <span>Warehouse &amp; Stock</span>
+              </a>
+              <a href="#" class="flex items-center gap-2 px-2 h-[27px] rounded-[5px] text-text-secondary hover:bg-elevated">
+                <span class="w-1.5 h-1.5 rounded-full bg-border-strong"></span>
+                <span>Finance Q1–Q2</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Section -->
+      <div class="px-2 pt-3">
+        <div class="px-2.5 pb-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-text-muted">Data</span>
+        </div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[30px] rounded-[6px] text-text-secondary hover:bg-elevated hover:text-text-primary font-medium">
+            <span class="material-symbols-outlined text-[16px]">schema</span>
+            <span>Data Explorer</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[30px] rounded-[6px] text-text-secondary hover:bg-elevated hover:text-text-primary font-medium">
+            <span class="material-symbols-outlined text-[16px]">upload_file</span>
+            <span>Files &amp; Imports</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Admin & User -->
+    <div class="p-2 border-t border-border space-y-1">
+      <a href="#" class="flex items-center gap-2.5 px-2.5 h-[30px] rounded-[6px] text-text-secondary hover:bg-elevated hover:text-text-primary font-medium">
+        <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+        <span>Administration</span>
+      </a>
+      <div class="flex items-center justify-between px-2.5 py-1.5 rounded-[6px] hover:bg-elevated cursor-pointer">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-6 h-6 rounded-full bg-primary-subtle text-primary font-semibold text-[11px] flex items-center justify-center border border-primary/20">AR</div>
+          <div class="min-w-0">
+            <div class="text-[12px] font-medium text-text-primary leading-tight">Azizbek R.</div>
+            <div class="text-[11px] text-text-muted leading-tight">Analyst · UZ</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[15px] text-text-muted">unfold_more</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Application Header (52px) -->
+    <header class="h-[52px] bg-surface border-b border-border px-5 flex items-center justify-between gap-4 shrink-0">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-1.5 text-[12.5px] text-text-secondary min-w-0">
+        <button class="w-6 h-6 rounded-[5px] flex items-center justify-center hover:bg-elevated text-text-muted hover:text-text-primary" title="Back">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        </button>
+        <a href="#" class="hover:text-text-primary">Collections</a>
+        <span class="text-text-muted">/</span>
+        <a href="#" class="hover:text-text-primary">Shared</a>
+        <span class="text-text-muted">/</span>
+        <a href="#" class="hover:text-text-primary">Sales &amp; Distribution</a>
+        <span class="text-text-muted">/</span>
+        <span class="font-medium text-text-primary">Regional Sales Performance</span>
+      </nav>
+
+      <!-- Global Search & Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="relative w-[260px]">
+          <span class="material-symbols-outlined text-[15px] text-text-muted absolute left-2.5 top-1/2 -translate-y-1/2">search</span>
+          <input type="text" placeholder="Search questions, dashboards..." class="w-full h-[32px] pl-8 pr-10 text-[12.5px] bg-canvas border border-border rounded-[6px] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15">
+          <kbd class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-text-muted bg-surface border border-border rounded px-1 py-0.5">⌘K</kbd>
+        </div>
+        <button class="h-[32px] px-3 rounded-[6px] bg-primary hover:bg-primary-hover text-white font-medium text-[12.5px] flex items-center gap-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>New</span>
+          <span class="material-symbols-outlined text-[14px] opacity-80">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Title & Action Bar -->
+    <div class="bg-surface border-b border-border px-5 py-3 flex items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-[18px] font-semibold tracking-[-0.015em] text-text-primary">Regional Sales Performance — H1 2026</h1>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] text-[11px] font-medium bg-success-bg text-success">
+            <span class="material-symbols-outlined text-[13px]">check_circle</span>
+            Verified
+          </span>
+        </div>
+        <!-- Execution Metadata Strip -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11.5px] text-text-secondary font-mono tabular-nums whitespace-nowrap">
+          <span class="inline-flex items-center gap-1 font-sans">
+            <span class="material-symbols-outlined text-[14px] text-text-muted">database</span>
+            pg_prod_uz · sales_orders
+          </span>
+          <span class="text-border-strong">•</span>
+          <span>Cached · 142 ms</span>
+          <span class="text-border-strong">•</span>
+          <span>1 248 rows</span>
+          <span class="text-border-strong">•</span>
+          <span>Updated 13.12.2026 14:20</span>
+        </div>
+      </div>
+
+      <!-- Primary & Secondary Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button class="h-[32px] px-2.5 rounded-[6px] border border-border bg-surface hover:bg-elevated text-text-secondary font-medium text-[12.5px] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px]">refresh</span>
+          <span>Refresh</span>
+        </button>
+        <button class="h-[32px] px-2.5 rounded-[6px] border border-border bg-surface hover:bg-elevated text-text-secondary font-medium text-[12.5px] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px]">download</span>
+          <span>Export CSV</span>
+        </button>
+        <button class="h-[32px] px-2.5 rounded-[6px] border border-border bg-surface hover:bg-elevated text-text-primary font-medium text-[12.5px] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px]">edit</span>
+          <span>Edit Query</span>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-primary hover:bg-primary-hover text-white font-medium text-[12.5px] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[15px]">play_arrow</span>
+          <span>Run Query</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs & Filter Controls Bar -->
+    <div class="bg-canvas px-5 pt-3 pb-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-border">
+      <!-- Tabs -->
+      <div class="flex items-center gap-1 bg-elevated p-0.5 rounded-[6px] border border-border">
+        <button class="h-[26px] px-3 rounded-[5px] bg-surface text-text-primary font-medium text-[12px] shadow-[0_1px_1px_rgba(0,0,0,0.04)] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-primary">splitscreen</span>
+          <span>Results &amp; Chart</span>
+        </button>
+        <button class="h-[26px] px-3 rounded-[5px] text-text-secondary hover:text-text-primary font-medium text-[12px] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px]">table_rows</span>
+          <span>Data Table</span>
+        </button>
+        <button class="h-[26px] px-3 rounded-[5px] text-text-secondary hover:text-text-primary font-medium text-[12px] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px]">code</span>
+          <span>Generated SQL</span>
+        </button>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="flex items-center gap-2">
+        <div class="h-[30px] px-2.5 rounded-[6px] bg-surface border border-border flex items-center gap-1.5 text-[12px]">
+          <span class="material-symbols-outlined text-[14px] text-text-muted">calendar_today</span>
+          <span class="text-text-muted">Period:</span>
+          <span class="font-medium text-text-primary tabular-nums">01.01.2026 – 30.06.2026</span>
+          <span class="material-symbols-outlined text-[14px] text-text-muted">expand_more</span>
+        </div>
+        <div class="h-[30px] px-2.5 rounded-[6px] bg-surface border border-border flex items-center gap-1.5 text-[12px]">
+          <span class="material-symbols-outlined text-[14px] text-text-muted">location_on</span>
+          <span class="text-text-muted">Region:</span>
+          <span class="font-medium text-text-primary">All (8)</span>
+          <span class="material-symbols-outlined text-[14px] text-text-muted">expand_more</span>
+        </div>
+        <div class="h-[30px] px-2.5 rounded-[6px] bg-primary-subtle border border-primary/25 flex items-center gap-1.5 text-[12px] text-primary font-medium">
+          <span class="material-symbols-outlined text-[14px]">filter_alt</span>
+          <span>Status: Active</span>
+          <button class="hover:text-primary-hover ml-0.5">
+            <span class="material-symbols-outlined text-[13px]">close</span>
+          </button>
+        </div>
+        <button class="h-[30px] px-2.5 rounded-[6px] border border-dashed border-border-strong text-text-secondary hover:text-text-primary hover:bg-surface text-[12px] font-medium flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">add</span>
+          <span>Add Filter</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Analytical Content (12-col split) -->
+    <main class="flex-1 p-5 grid grid-cols-12 gap-4 items-start">
+
+      <!-- Left 7 cols: Compact Data Table -->
+      <section class="col-span-7 bg-surface border border-border rounded-[8px] overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[13px] font-semibold text-text-primary">Regional Breakdown</h2>
+            <span class="text-[11px] font-mono text-text-muted bg-elevated px-1.5 py-0.5 rounded">8 regions</span>
+          </div>
+          <div class="relative w-[190px]">
+            <span class="material-symbols-outlined text-[14px] text-text-muted absolute left-2 top-1/2 -translate-y-1/2">search</span>
+            <input type="text" placeholder="Filter region..." class="w-full h-[26px] pl-7 pr-2 text-[12px] bg-canvas border border-border rounded-[5px] placeholder:text-text-muted focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-canvas border-b border-border text-[11px] font-semibold text-text-secondary uppercase tracking-[0.03em]">
+              <th class="py-2 px-3.5">Region</th>
+              <th class="py-2 px-3 text-right">Orders</th>
+              <th class="py-2 px-3 text-right">Revenue (UZS)</th>
+              <th class="py-2 px-3 text-right">Fulfillment</th>
+              <th class="py-2 px-3.5">Sync Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border text-[12.5px] tabular-nums">
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Tashkent City</td>
+              <td class="px-3 text-right text-text-secondary">4 820</td>
+              <td class="px-3 text-right font-medium text-text-primary">1 482 500 000,00</td>
+              <td class="px-3 text-right text-text-primary">98,4%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success-bg text-success">
+                  <span class="material-symbols-outlined text-[12px]">check</span> Active
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Samarkand</td>
+              <td class="px-3 text-right text-text-secondary">2 140</td>
+              <td class="px-3 text-right font-medium text-text-primary">645 120 500,00</td>
+              <td class="px-3 text-right text-text-primary">95,1%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success-bg text-success">
+                  <span class="material-symbols-outlined text-[12px]">check</span> Active
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Fergana</td>
+              <td class="px-3 text-right text-text-secondary">1 890</td>
+              <td class="px-3 text-right font-medium text-text-primary">512 840 000,00</td>
+              <td class="px-3 text-right text-text-primary">93,8%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success-bg text-success">
+                  <span class="material-symbols-outlined text-[12px]">check</span> Active
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Bukhara</td>
+              <td class="px-3 text-right text-text-secondary">1 120</td>
+              <td class="px-3 text-right font-medium text-text-primary">389 400 250,00</td>
+              <td class="px-3 text-right text-warning font-medium">84,2%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-warning-bg text-warning">
+                  <span class="material-symbols-outlined text-[12px]">warning</span> Delayed
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Namangan</td>
+              <td class="px-3 text-right text-text-secondary">980</td>
+              <td class="px-3 text-right font-medium text-text-primary">294 600 000,00</td>
+              <td class="px-3 text-right text-text-primary">91,5%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success-bg text-success">
+                  <span class="material-symbols-outlined text-[12px]">check</span> Active
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Andijan</td>
+              <td class="px-3 text-right text-text-secondary">845</td>
+              <td class="px-3 text-right font-medium text-text-primary">268 150 000,00</td>
+              <td class="px-3 text-right text-text-primary">92,0%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success-bg text-success">
+                  <span class="material-symbols-outlined text-[12px]">check</span> Active
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Navoi</td>
+              <td class="px-3 text-right text-text-secondary">490</td>
+              <td class="px-3 text-right font-medium text-text-primary">198 320 000,00</td>
+              <td class="px-3 text-right text-text-primary">96,7%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-info-bg text-info">
+                  <span class="material-symbols-outlined text-[12px]">sync</span> Syncing
+                </span>
+              </td>
+            </tr>
+            <tr class="h-[36px] hover:bg-canvas/70">
+              <td class="px-3.5 font-medium text-text-primary">Kashkadarya</td>
+              <td class="px-3 text-right text-text-secondary">412</td>
+              <td class="px-3 text-right font-medium text-text-primary">142 900 000,00</td>
+              <td class="px-3 text-right text-danger font-medium">76,3%</td>
+              <td class="px-3.5">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-danger-bg text-danger">
+                  <span class="material-symbols-outlined text-[12px]">error</span> Alert
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Right 5 cols: Chart Preview + Summary -->
+      <section class="col-span-5 bg-surface border border-border rounded-[8px] p-4 flex flex-col gap-3">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-[13px] font-semibold text-text-primary">Monthly Revenue &amp; Orders</h2>
+            <p class="text-[11.5px] text-text-muted mt-0.5">Jan – Jun 2026 · UZS (billions)</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-text-secondary">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-[2px] bg-[#4F46E5]"></span> Revenue
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-0.5 bg-[#0EA5E9]"></span> Target
+            </span>
+          </div>
+        </div>
+
+        <!-- Clean SVG Chart (ECharts style) -->
+        <div class="w-full pt-1">
+          <svg viewBox="0 0 460 230" class="w-full h-auto overflow-visible">
+            <!-- Horizontal Gridlines -->
+            <line x1="36" y1="20" x2="445" y2="20" stroke="#F1F3F5" stroke-width="1"></line>
+            <line x1="36" y1="62" x2="445" y2="62" stroke="#F1F3F5" stroke-width="1"></line>
+            <line x1="36" y1="104" x2="445" y2="104" stroke="#F1F3F5" stroke-width="1"></line>
+            <line x1="36" y1="146" x2="445" y2="146" stroke="#F1F3F5" stroke-width="1"></line>
+            <line x1="36" y1="188" x2="445" y2="188" stroke="#E4E6EB" stroke-width="1"></line>
+
+            <!-- Y Axis Labels -->
+            <text x="30" y="24" text-anchor="end" fill="#8C93A0" font-size="10" font-family="Inter, sans-serif">800M</text>
+            <text x="30" y="66" text-anchor="end" fill="#8C93A0" font-size="10" font-family="Inter, sans-serif">600M</text>
+            <text x="30" y="108" text-anchor="end" fill="#8C93A0" font-size="10" font-family="Inter, sans-serif">400M</text>
+            <text x="30" y="150" text-anchor="end" fill="#8C93A0" font-size="10" font-family="Inter, sans-serif">200M</text>
+            <text x="30" y="192" text-anchor="end" fill="#8C93A0" font-size="10" font-family="Inter, sans-serif">0</text>
+
+            <!-- Bars -->
+            <rect x="58" y="88" width="32" height="100" rx="2" fill="#4F46E5"></rect>
+            <rect x="124" y="76" width="32" height="112" rx="2" fill="#4F46E5"></rect>
+            <rect x="190" y="54" width="32" height="134" rx="2" fill="#4F46E5"></rect>
+            <rect x="256" y="64" width="32" height="124" rx="2" fill="#4F46E5"></rect>
+            <rect x="322" y="42" width="32" height="146" rx="2" fill="#4F46E5"></rect>
+            <rect x="388" y="34" width="32" height="154" rx="2" fill="#4F46E5"></rect>
+
+            <!-- Target Line -->
+            <polyline points="74,94 140,84 206,70 272,62 338,52 404,44" fill="none" stroke="#0EA5E9" stroke-width="2"></polyline>
+            <circle cx="74" cy="94" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2"></circle>
+            <circle cx="140" cy="84" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2"></circle>
+            <circle cx="206" cy="70" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2"></circle>
+            <circle cx="272" cy="62" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2"></circle>
+            <circle cx="338" cy="52" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2"></circle>
+            <circle cx="404" cy="44" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2"></circle>
+
+            <!-- X Axis Labels -->
+            <text x="74" y="208" text-anchor="middle" fill="#525866" font-size="10.5" font-family="Inter, sans-serif">Jan</text>
+            <text x="140" y="208" text-anchor="middle" fill="#525866" font-size="10.5" font-family="Inter, sans-serif">Feb</text>
+            <text x="206" y="208" text-anchor="middle" fill="#525866" font-size="10.5" font-family="Inter, sans-serif">Mar</text>
+            <text x="272" y="208" text-anchor="middle" fill="#525866" font-size="10.5" font-family="Inter, sans-serif">Apr</text>
+            <text x="338" y="208" text-anchor="middle" fill="#525866" font-size="10.5" font-family="Inter, sans-serif">May</text>
+            <text x="404" y="208" text-anchor="middle" fill="#525866" font-size="10.5" font-family="Inter, sans-serif">Jun</text>
+          </svg>
+        </div>
+
+        <!-- Compact Summary Strip -->
+        <div class="pt-2.5 border-t border-border grid grid-cols-3 gap-3 tabular-nums">
+          <div>
+            <div class="text-[11px] text-text-muted">Total Revenue</div>
+            <div class="text-[14px] font-semibold text-text-primary mt-0.5">3,93 B UZS</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-text-muted">Total Orders</div>
+            <div class="text-[14px] font-semibold text-text-primary mt-0.5">12 697</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-text-muted">Avg Fulfillment</div>
+            <div class="text-[14px] font-semibold text-success mt-0.5">91,0%</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

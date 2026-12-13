@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS-08 — Dark Theme &amp; Accessibility</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #111113; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="p-8 max-w-[1440px] mx-auto space-y-6">
+
+  <!-- Board Header -->
+  <header class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-[6px] bg-[#818CF8] flex items-center justify-center text-[#0F172A] font-bold text-[15px]">S</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#818CF8] bg-[#1E1B4B] px-2 py-0.5 rounded-[4px] border border-[#4338CA]/40">DS-08</span>
+          <h1 class="text-[20px] font-semibold tracking-[-0.015em] text-[#F4F4F5]">Dark Theme &amp; Accessibility</h1>
+        </div>
+        <p class="text-[13px] text-[#A1A1AA] mt-0.5">Semantic Dark surface stepping (#111113 → #18181B → #202024), WCAG AA contrast, focus rings, and long UZ / RU / EN localization.</p>
+      </div>
+    </div>
+    <span class="text-[12px] font-mono text-[#A1A1AA] px-2.5 py-1 rounded-[6px] bg-[#202024] border border-[#2C2C30]">WCAG 2.1 AA · UZ / RU / EN</span>
+  </header>
+
+  <!-- 1. Dark Shell + Form + Table + Chart -->
+  <section class="grid grid-cols-12 gap-6 items-start">
+
+    <!-- Dark Navigation & Form -->
+    <div class="col-span-4 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#2C2C30] pb-2.5">
+        <h2 class="text-[15px] font-semibold">Dark Forms &amp; Focus Rings</h2>
+        <span class="text-[11px] font-mono text-[#8E8E98]">36px / 32px</span>
+      </div>
+      <div class="space-y-3 text-[13px]">
+        <div>
+          <label class="block font-medium text-[#F4F4F5] mb-1">Ulanish nomi / Название подключения</label>
+          <input type="text" value="Asosiy ombor PostgreSQL" class="w-full h-[36px] px-3 bg-[#111113] border border-[#2C2C30] rounded-[6px] text-[#F4F4F5]" />
+        </div>
+        <div>
+          <label class="block font-medium text-[#F4F4F5] mb-1">Focused Input (#818CF8 Ring)</label>
+          <input type="text" value="10 000" class="w-full h-[36px] px-3 font-mono bg-[#111113] border border-[#818CF8] rounded-[6px] text-[#F4F4F5] ring-2 ring-[#818CF8]/30" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button class="h-[36px] px-3.5 rounded-[6px] bg-[#818CF8] text-[#0F172A] font-semibold">Saqlash (Primary)</button>
+          <button class="h-[36px] px-3.5 rounded-[6px] bg-[#202024] border border-[#2C2C30] text-[#F4F4F5] font-medium">Bekor qilish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark Compact Data Table & Statuses -->
+    <div class="col-span-5 bg-[#18181B] border border-[#2C2C30] rounded-[8px] overflow-hidden">
+      <div class="px-4 py-3 bg-[#202024] border-b border-[#2C2C30] flex items-center justify-between">
+        <h2 class="text-[14px] font-semibold">Dark Compact Table (32px rows)</h2>
+        <span class="text-[11px] font-mono text-[#A1A1AA]">tabular-nums</span>
+      </div>
+      <table class="w-full text-left border-collapse text-[13px] tabular-nums">
+        <thead>
+          <tr class="bg-[#202024] border-b border-[#2C2C30] text-[12px] font-semibold text-[#A1A1AA]">
+            <th class="py-2 px-3">Hudud / Регион</th>
+            <th class="py-2 px-3 text-right">Summa (UZS)</th>
+            <th class="py-2 px-3">Holat</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2C2C30]">
+          <tr class="h-[32px]">
+            <td class="px-3 font-medium">Toshkent shahri</td>
+            <td class="px-3 text-right font-mono">1 482 500 000,50</td>
+            <td class="px-3"><span class="px-1.5 py-0.5 rounded bg-[#052E16] text-[#4ADE80] text-[11.5px] font-medium">✓ Faol</span></td>
+          </tr>
+          <tr class="h-[32px]">
+            <td class="px-3 font-medium">Samarqand viloyati</td>
+            <td class="px-3 text-right font-mono">645 120 500,00</td>
+            <td class="px-3"><span class="px-1.5 py-0.5 rounded bg-[#451A03] text-[#FBBF24] text-[11.5px] font-medium">! Kutilmoqda</span></td>
+          </tr>
+          <tr class="h-[32px]">
+            <td class="px-3 font-medium">Qashqadaryo</td>
+            <td class="px-3 text-right font-mono italic text-[#8E8E98]">NULL</td>
+            <td class="px-3"><span class="px-1.5 py-0.5 rounded bg-[#450A0A] text-[#F87171] text-[11.5px] font-medium">✕ Xato</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Dark Chart -->
+    <div class="col-span-3 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-4 space-y-3">
+      <div class="text-[14px] font-semibold">Dark Chart Palette</div>
+      <svg viewBox="0 0 200 100" class="w-full h-24">
+        <line x1="20" y1="82" x2="190" y2="82" stroke="#2C2C30" stroke-width="1"/>
+        <line x1="20" y1="45" x2="190" y2="45" stroke="#2C2C30" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect x="30" y="42" width="24" height="40" rx="2" fill="#818CF8"/>
+        <rect x="70" y="28" width="24" height="54" rx="2" fill="#818CF8"/>
+        <rect x="110" y="34" width="24" height="48" rx="2" fill="#818CF8"/>
+        <rect x="150" y="16" width="24" height="66" rx="2" fill="#818CF8"/>
+      </svg>
+      <div class="text-[11.5px] text-[#A1A1AA]">Uses #818CF8 primary bars &amp; #2C2C30 gridlines.</div>
+    </div>
+  </section>
+
+  <!-- 2. Dark Overlay Alert & Long Multilingual Stress Test (UZ / RU / EN) -->
+  <section class="grid grid-cols-2 gap-6">
+    <div class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-5 space-y-3">
+      <h2 class="text-[14px] font-semibold border-b border-[#2C2C30] pb-2">Dark Persistent Alert &amp; Keyboard Navigation</h2>
+      <div class="p-3 rounded-[6px] bg-[#450A0A] border border-[#7F1D1D] text-[#F87171] text-[13px] flex items-center justify-between">
+        <span><strong>Kirish cheklangan (403):</strong> Ushbu manbaga ruxsat yo‘q.</span>
+        <button class="h-[28px] px-2.5 rounded-[5px] bg-[#18181B] border border-[#7F1D1D] text-[#F4F4F5] text-[12px]">Orqaga</button>
+      </div>
+      <ul class="text-[12.5px] text-[#A1A1AA] space-y-1 list-disc pl-4">
+        <li>Visible 2px <span class="font-mono text-[#818CF8]">#818CF8</span> focus ring on all buttons, inputs, tabs, and table cells.</li>
+        <li>Primary dark button pairs <span class="font-mono">#818CF8</span> fill with <span class="font-mono">#0F172A</span> text (6.08:1 contrast).</li>
+      </ul>
+    </div>
+
+    <div class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-5 space-y-3">
+      <h2 class="text-[14px] font-semibold border-b border-[#2C2C30] pb-2">Multilingual Label Stress Test (UZ / RU / EN)</h2>
+      <div class="flex flex-wrap gap-2 text-[12.5px]">
+        <button class="min-h-[32px] px-3 py-1 rounded-[6px] bg-[#818CF8] text-[#0F172A] font-semibold">Yangi vizual savol yaratish</button>
+        <button class="min-h-[32px] px-3 py-1 rounded-[6px] bg-[#202024] border border-[#2C2C30] text-[#F4F4F5]">Добавить источник данных</button>
+        <button class="min-h-[32px] px-3 py-1 rounded-[6px] bg-[#202024] border border-[#2C2C30] text-[#F4F4F5]">Visual Query Builder</button>
+      </div>
+      <p class="text-[12px] text-[#A1A1AA]">Containers use <span class="font-mono">min-h-[32px]</span> and flexible widths so longer Uzbek/Russian labels never clip or overflow.</p>
+    </div>
+  </section>
+</body>
+</html>

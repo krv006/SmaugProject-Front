@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS-05 — Data Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="p-8 max-w-[1440px] mx-auto space-y-6">
+
+  <!-- Board Header -->
+  <header class="bg-white border border-[#E4E4E7] rounded-[8px] px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white font-bold text-[15px]">S</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5] bg-[#EEF2FF] px-2 py-0.5 rounded-[4px]">DS-05</span>
+          <h1 class="text-[20px] font-semibold tracking-[-0.015em]">Data Components</h1>
+        </div>
+        <p class="text-[13px] text-[#52525B] mt-0.5">Standard (40px) &amp; Compact (32px) tables, sticky/sortable headers, selection, NULL handling, data types, schema tree, column metadata, and conditional formatting.</p>
+      </div>
+    </div>
+    <span class="text-[12px] font-mono text-[#52525B] px-2.5 py-1 rounded-[6px] bg-[#F4F4F5] border border-[#E4E4E7]">TanStack Table · EXP-02/03 · SYS-12</span>
+  </header>
+
+  <!-- 1. Compact Data Table (32px rows) with Selection, NULL, Progress & Conditional Formatting -->
+  <section class="bg-white border border-[#E4E4E7] rounded-[8px] overflow-hidden">
+    <div class="px-4 py-3 border-b border-[#E4E4E7] bg-[#F7F8FA] flex items-center justify-between">
+      <div>
+        <h2 class="text-[14px] font-semibold">Compact Data Table (32px rows · Sticky Header · Conditional Formatting)</h2>
+        <p class="text-[12px] text-[#52525B]">Right-aligned tabular numbers, explicit NULL vs 0 distinction, inline progress bars, and icon+text status badges.</p>
+      </div>
+      <span class="text-[11.5px] font-mono text-[#63636E]">13px table text · 12px headers</span>
+    </div>
+    <table class="w-full text-left border-collapse text-[13px] tabular-nums">
+      <thead>
+        <tr class="bg-[#F4F4F5] border-b border-[#E4E4E7] text-[12px] font-semibold text-[#52525B]">
+          <th class="py-2 px-3 w-10"><input type="checkbox" checked class="rounded-[4px] border-[#D4D4D8] text-[#4F46E5]" /></th>
+          <th class="py-2 px-3">Region <span class="text-[#4F46E5]">↓</span></th>
+          <th class="py-2 px-3 text-right">Orders</th>
+          <th class="py-2 px-3 text-right">Revenue (UZS)</th>
+          <th class="py-2 px-3 text-right">Fulfillment %</th>
+          <th class="py-2 px-3 text-right">Margin</th>
+          <th class="py-2 px-3">Last Sync</th>
+          <th class="py-2 px-3">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#E4E4E7]">
+        <tr class="h-[32px] bg-[#EEF2FF]/40">
+          <td class="px-3"><input type="checkbox" checked class="rounded-[4px] border-[#D4D4D8] text-[#4F46E5]" /></td>
+          <td class="px-3 font-medium">Tashkent City</td>
+          <td class="px-3 text-right font-mono">4 820</td>
+          <td class="px-3 text-right font-mono font-medium">1 482 500 000,50</td>
+          <td class="px-3 text-right">
+            <div class="flex items-center justify-end gap-2">
+              <div class="w-16 h-1.5 bg-[#E4E4E7] rounded-full overflow-hidden"><div class="h-full bg-[#15803D] w-[98%]"></div></div>
+              <span class="font-mono">98,4%</span>
+            </div>
+          </td>
+          <td class="px-3 text-right font-mono bg-[#DCFCE7] text-[#15803D] font-medium">24,8%</td>
+          <td class="px-3 font-mono text-[12px] text-[#52525B]">13.12.2026</td>
+          <td class="px-3"><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11.5px] font-medium bg-[#DCFCE7] text-[#15803D]">✓ Ready</span></td>
+        </tr>
+        <tr class="h-[32px] hover:bg-[#F7F8FA]">
+          <td class="px-3"><input type="checkbox" class="rounded-[4px] border-[#D4D4D8] text-[#4F46E5]" /></td>
+          <td class="px-3 font-medium">Bukhara</td>
+          <td class="px-3 text-right font-mono">1 120</td>
+          <td class="px-3 text-right font-mono font-medium">389 400 250,00</td>
+          <td class="px-3 text-right">
+            <div class="flex items-center justify-end gap-2">
+              <div class="w-16 h-1.5 bg-[#E4E4E7] rounded-full overflow-hidden"><div class="h-full bg-[#B45309] w-[84%]"></div></div>
+              <span class="font-mono text-[#B45309]">84,2%</span>
+            </div>
+          </td>
+          <td class="px-3 text-right font-mono bg-[#FEF3C7] text-[#B45309] font-medium">12,1%</td>
+          <td class="px-3 font-mono text-[12px] text-[#52525B]">13.12.2026</td>
+          <td class="px-3"><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11.5px] font-medium bg-[#FEF3C7] text-[#B45309]">! Delayed</span></td>
+        </tr>
+        <tr class="h-[32px] hover:bg-[#F7F8FA]">
+          <td class="px-3"><input type="checkbox" class="rounded-[4px] border-[#D4D4D8] text-[#4F46E5]" /></td>
+          <td class="px-3 font-medium">Kashkadarya</td>
+          <td class="px-3 text-right font-mono">0</td>
+          <td class="px-3 text-right font-mono italic text-[#63636E]">NULL</td>
+          <td class="px-3 text-right">
+            <div class="flex items-center justify-end gap-2">
+              <div class="w-16 h-1.5 bg-[#E4E4E7] rounded-full overflow-hidden"><div class="h-full bg-[#B91C1C] w-[42%]"></div></div>
+              <span class="font-mono text-[#B91C1C]">42,0%</span>
+            </div>
+          </td>
+          <td class="px-3 text-right font-mono bg-[#FEE2E2] text-[#B91C1C] font-medium">-3,4%</td>
+          <td class="px-3 font-mono text-[12px] text-[#63636E] italic">NULL</td>
+          <td class="px-3"><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[11.5px] font-medium bg-[#FEE2E2] text-[#B91C1C]">✕ Error</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 2. Standard Table (40px), Schema Tree & Column Metadata -->
+  <section class="grid grid-cols-12 gap-6 items-start">
+    <!-- Schema Tree (EXP-02) -->
+    <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
+        <h3 class="text-[14px] font-semibold">Schema Tree (EXP-02)</h3>
+        <span class="text-[11px] font-mono text-[#63636E]">pg_prod_uz</span>
+      </div>
+      <input type="text" placeholder="Search tables &amp; columns..." class="w-full h-[32px] px-2.5 text-[12.5px] bg-[#F7F8FA] border border-[#E4E4E7] rounded-[6px]" />
+      <div class="space-y-1 text-[13px]">
+        <div class="font-medium text-[#18181B]">▾ public (schema)</div>
+        <div class="ml-3 pl-2.5 border-l border-[#E4E4E7] space-y-1">
+          <div class="px-2 py-1 rounded-[5px] bg-[#EEF2FF] text-[#4F46E5] font-medium">▾ sales_orders</div>
+          <div class="ml-3 pl-2 border-l border-[#E4E4E7] space-y-1 text-[12.5px] font-mono">
+            <div class="flex items-center justify-between"><span class="text-[#18181B]">order_id</span><span class="text-[11px] text-[#63636E]"># int8</span></div>
+            <div class="flex items-center justify-between"><span class="text-[#18181B]">region_name</span><span class="text-[11px] text-[#63636E]">ABC text</span></div>
+            <div class="flex items-center justify-between"><span class="text-[#18181B]">created_at</span><span class="text-[11px] text-[#63636E]">◷ timestamp</span></div>
+            <div class="flex items-center justify-between"><span class="text-[#18181B]">is_paid</span><span class="text-[11px] text-[#63636E]">☑ bool</span></div>
+          </div>
+          <div class="px-2 py-1 text-[#52525B]">▸ customers</div>
+          <div class="px-2 py-1 text-[#52525B]">▸ warehouses</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column Metadata & Data Type Badges (EXP-03) + Standard 40px Table -->
+    <div class="col-span-8 bg-white border border-[#E4E4E7] rounded-[8px] overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#E4E4E7] bg-[#F7F8FA] flex items-center justify-between">
+        <h3 class="text-[14px] font-semibold">Standard Table (40px rows) · Column Metadata (EXP-03)</h3>
+        <div class="flex gap-1.5 text-[11px] font-mono">
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#E4E4E7]"># number</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#E4E4E7]">ABC text</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#E4E4E7]">◷ date/time</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#E4E4E7]">☑ boolean</span>
+        </div>
+      </div>
+      <table class="w-full text-left border-collapse text-[13px] tabular-nums">
+        <thead>
+          <tr class="bg-[#F4F4F5] border-b border-[#E4E4E7] text-[12px] font-semibold text-[#52525B]">
+            <th class="py-2.5 px-4">Column</th>
+            <th class="py-2.5 px-4">Physical Type</th>
+            <th class="py-2.5 px-4">Semantic Type</th>
+            <th class="py-2.5 px-4 text-right">Null %</th>
+            <th class="py-2.5 px-4 text-right">Distinct</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E4E4E7]">
+          <tr class="h-[40px]">
+            <td class="px-4 font-mono font-medium">total_amount_uzs</td>
+            <td class="px-4 font-mono text-[#52525B]">numeric(18,2)</td>
+            <td class="px-4"><span class="px-2 py-0.5 rounded-[4px] bg-[#DBEAFE] text-[#1D4ED8] text-[11.5px] font-medium">Currency</span></td>
+            <td class="px-4 text-right font-mono">0,0%</td>
+            <td class="px-4 text-right font-mono">12 410</td>
+          </tr>
+          <tr class="h-[40px]">
+            <td class="px-4 font-mono font-medium">region_code</td>
+            <td class="px-4 font-mono text-[#52525B]">varchar(32)</td>
+            <td class="px-4"><span class="px-2 py-0.5 rounded-[4px] bg-[#F4F4F5] text-[#18181B] text-[11.5px] font-medium">Category</span></td>
+            <td class="px-4 text-right font-mono">0,0%</td>
+            <td class="px-4 text-right font-mono">14</td>
+          </tr>
+          <tr class="h-[40px]">
+            <td class="px-4 font-mono font-medium">delivery_note</td>
+            <td class="px-4 font-mono text-[#52525B]">text</td>
+            <td class="px-4"><span class="px-2 py-0.5 rounded-[4px] bg-[#F4F4F5] text-[#63636E] text-[11.5px]">Not scanned</span></td>
+            <td class="px-4 text-right font-mono italic text-[#63636E]">NULL</td>
+            <td class="px-4 text-right font-mono italic text-[#63636E]">NULL</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+</html>
