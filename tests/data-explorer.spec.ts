@@ -428,9 +428,13 @@ test("Synchronization polls queued and running, then refreshes cached schema", a
   await expect(action).toBeEnabled({ timeout: 9000 });
   expect(state.posts).toBe(1);
   expect(state.polls).toBe(3);
-  expect(
-    state.requests.filter((key) => key === "data-sources/erp/schema").length,
-  ).toBeGreaterThan(1);
+  await expect
+    .poll(
+      () =>
+        state.requests.filter((key) => key === "data-sources/erp/schema")
+          .length,
+    )
+    .toBeGreaterThan(1);
   state.polls = 0;
   state.terminal = "failed";
   await action.click();

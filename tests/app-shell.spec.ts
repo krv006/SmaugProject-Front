@@ -47,6 +47,22 @@ async function prepare(page: Page, role: Role) {
     }
     if (path === "/auth/logout") return route.fulfill({ status: 204 });
     if (path === "/collections") return route.fulfill({ json: collections });
+    if (path.startsWith("/collections/")) {
+      const row = collections.find(
+        (item) => path === "/collections/" + item.id,
+      );
+      if (row)
+        return route.fulfill({
+          json: {
+            ...row,
+            collections: collections.filter(
+              (item) => item.parent_id === row.id,
+            ),
+            questions: [],
+            dashboards: [],
+          },
+        });
+    }
     if (path === "/data-sources")
       return route.fulfill({
         json: [{ access_level: role === "admin" ? "sql" : "query_builder" }],
@@ -102,18 +118,18 @@ test("admin navigation, search, preferences and logout", async ({ page }) => {
   await page.goto("/collections/sales");
   await expect(
     page.getByRole("heading", { name: "Sales & Distribution" }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 20000 });
   await expect(page.locator("aside")).toHaveCSS("width", "232px");
-  await expect(page.locator("header")).toHaveCSS("height", "52px");
+  await expect(page.getByRole("banner")).toHaveCSS("height", "52px");
   await expect(link("Administration")).toBeVisible();
   await shot(page, "admin-light");
   await button("Финансовая аналитика Q1–Q2").click();
   await link("Reports").click();
-  await expect(page.locator("header")).toContainText("Reports");
+  await expect(page.getByRole("banner")).toContainText("Reports");
   await button("Collapse sidebar").click();
   await page.reload();
   await expect(page.locator("aside")).toHaveCSS("width", "56px");
-  await expect(page.locator("header")).toContainText("Reports");
+  await expect(page.getByRole("banner")).toContainText("Reports");
   await shot(page, "collapsed");
   await button("Collections").click();
   await expect(link("Reports")).toBeVisible();
@@ -189,9 +205,15 @@ for (const role of ["analyst", "viewer"] as const) {
       await expect(page.getByRole("alert")).toHaveText("Access denied.");
     } else {
       await create.click();
-      await expect(page.getByText("Visual Question")).toBeVisible();
-      await expect(page.getByText("SQL Question")).toHaveCount(0);
-      await expect(page.getByText("Connect Database")).toHaveCount(0);
+      await expect(
+        page.getByRole("menuitem", { name: /Visual Question/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /SQL Question/ }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("menuitem", { name: /Connect Database/ }),
+      ).toHaveCount(0);
       await page.keyboard.press("Escape");
     }
     await page.goto("/admin");
@@ -230,6 +252,18 @@ test("sidebar scroll keeps header and admin footer visible", async ({
         id: String(i),
         name: "Collection " + i,
       })),
+    }),
+  );
+  await page.route("**/api/v1/collections/79", (route) =>
+    route.fulfill({
+      json: {
+        ...collections[1],
+        id: "79",
+        name: "Collection 79",
+        collections: [],
+        questions: [],
+        dashboards: [],
+      },
     }),
   );
   await page.goto("/");

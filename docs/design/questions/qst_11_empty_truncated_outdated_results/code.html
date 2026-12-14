@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QST-11 — Empty, Truncated &amp; Outdated Results</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <span class="font-semibold text-[14px] text-[#18181B]">Saved Question Result Limitations</span>
+      <span class="text-[12px] text-[#63636E]">Empty, Truncated &amp; Outdated states</span>
+    </header>
+
+    <main class="flex-1 p-6 grid grid-cols-3 gap-5">
+      <!-- 1. Empty Result -->
+      <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <span class="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#52525B] text-[11px] font-medium">0 rows</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Query Returned No Rows</h2>
+          <p class="text-[12.5px] text-[#52525B]">The saved Question executed successfully but matched 0 records.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-[30px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium">Refresh</button>
+          <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12px] font-medium">Edit Question</button>
+        </div>
+      </section>
+
+      <!-- 2. Truncated Result -->
+      <section class="bg-white border border-[#FDE68A] rounded-[8px] p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] text-[11px] font-medium">Truncated at 10,000 rows</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Partial Result Set</h2>
+          <p class="text-[12.5px] text-[#52525B]">Results reached the 10,000-row cap. CSV/XLSX exports contain only the 10,000 returned rows, not the full database table.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12px] font-medium">Export 10,000 Rows (CSV)</button>
+        </div>
+      </section>
+
+      <!-- 3. Outdated / Stale Result -->
+      <section class="bg-white border border-[#FDE68A] rounded-[8px] p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] text-[11px] font-medium">Cache Expired</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Outdated Result</h2>
+          <p class="text-[12.5px] text-[#52525B]">Cached results from 12.12.2026 are older than the 15m TTL. Refresh to fetch current data.</p>
+        </div>
+        <button class="h-[30px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium w-fit">Run Again</button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

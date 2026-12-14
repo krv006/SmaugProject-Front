@@ -24,7 +24,7 @@ import {
   useSchema,
   type SqlQuery,
 } from "@/core/query";
-import { VisualizationPreview } from "@/core/query/visualization";
+import { useQuestionVisualization, type VisualizationSlot } from "@/core/query";
 import { QuestionToolbar } from "@/core/query/toolbar";
 import {
   HttpError,
@@ -66,9 +66,11 @@ type Props = {
   user: UserOut;
   sources: DataSourceOut[];
   collections: CollectionOut[];
+  initialCollection?: string;
   initialSource?: string;
   initialSql?: string;
   savedQuestion?: QuestionOut;
+  renderVisualization: VisualizationSlot;
   returnTo?: string;
 };
 const draftKey = (title: string, source: string | undefined, sql: string) =>
@@ -78,9 +80,11 @@ export function SqlWorkspace({
   user,
   sources,
   collections,
+  initialCollection,
   initialSource,
   initialSql,
   savedQuestion,
+  renderVisualization,
   returnTo,
 }: Props) {
   const { l, t } = useLabels();
@@ -106,8 +110,6 @@ export function SqlWorkspace({
     sql: string;
   }>();
   const execution = useExecution<SqlQuery>();
-  const dirty = draftKey(title, sourceId, sql) !== baseline;
-  const { blocker } = useDraftNavigation(dirty, !!execution.running);
   const source = sources.find((item) => item.id === sourceId);
   const schema = useSchema(source, user);
   const schemas = schema.isSuccess ? schema.data.schemas : emptySchemas;
@@ -117,12 +119,27 @@ export function SqlWorkspace({
     sources.some((item) => item.id === execution.result?.query.data_source_id)
       ? execution.result
       : undefined;
+  const visualization = useQuestionVisualization(
+    saved,
+    result?.selection ? undefined : result,
+  );
+  const selectionViz = useQuestionVisualization(
+    undefined,
+    result?.selection ? result : undefined,
+  );
+  const dirty =
+    draftKey(title, sourceId, sql) !== baseline || visualization.dirty;
+  const { blocker } = useDraftNavigation(dirty, !!execution.running);
   const resultState = query ? sqlResultState(result, query) : "stale";
   const oversized = sql.length > maxSqlLength && [...sql].length > maxSqlLength;
   const enabled = !!query && !execution.running;
   const activeSelection = selection.trim() ? selection : undefined;
   const canRunFull = enabled && runnable(sql);
-  const canSave = canRunFull && resultState === "current" && !result?.selection;
+  const canSave =
+    canRunFull &&
+    resultState === "current" &&
+    !result?.selection &&
+    (!visualization.dirty || !!visualization.payload);
   const PanelDivider = (
     <ResizableHandle aria-label={l("resizeEditor")} withHandle />
   );
@@ -302,8 +319,35 @@ export function SqlWorkspace({
           </kbd>
         </Button>
       </QuestionToolbar>
-      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b bg-surface px-4 py-2 text-xs text-muted-foreground">
+      {visualize &&
+        renderVisualization({
+          ...(result?.selection ? selectionViz : visualization),
+          title,
+          result,
+          stale: resultState === "stale",
+          failure: execution.failure?.error,
+          running: !!execution.running,
+          cancel:
+            execution.running && !execution.cancel
+              ? () => void execution.stop()
+              : undefined,
+          canRun: canRunFull,
+          run: () => void run(),
+          close: () => setVisualize(false),
+        })}
+      <div
+        className={
+          visualize
+            ? "hidden"
+            : "flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b bg-surface px-4 py-2 text-xs text-muted-foreground"
+        }
+      >
         <span>{l("readOnly")}</span>
+        {!result && source && (
+          <Button size="sm" variant="ghost" onClick={() => setVisualize(true)}>
+            {l("visualize")}
+          </Button>
+        )}
         {!sources.length && <span role="status">{l("noSource")}</span>}
         {returnTo && (
           <span>
@@ -325,7 +369,7 @@ export function SqlWorkspace({
           </span>
         )}
       </div>
-      <div className="min-h-0 min-w-0 flex-1">
+      <div className={visualize ? "hidden" : "min-h-0 min-w-0 flex-1"}>
         <ResizablePanelGroup>
           {schemaOpen && !focus && (
             <>
@@ -462,11 +506,14 @@ export function SqlWorkspace({
           title={title}
           saved={saved}
           query={query}
+          visualization={visualization.payload}
           user={user}
           collections={collections}
+          initialCollection={initialCollection}
           close={() => setSaveOpen(false)}
           success={(item) => {
             setSaved(item);
+            visualization.accept();
             setTitle(item.name);
             setBaseline(draftKey(item.name, sourceId, sql));
             setSaveOpen(false);
@@ -497,12 +544,6 @@ export function SqlWorkspace({
           </div>
         </DialogContent>
       </Dialog>
-      {visualize && result && (
-        <VisualizationPreview
-          value={{ title, execution: result, question: saved }}
-          close={() => setVisualize(false)}
-        />
-      )}
       <DiscardDraft blocker={blocker} />
     </main>
   );

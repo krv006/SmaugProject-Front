@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-25 — Dashboard List Dark Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #111113; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-[#18181B] border-r border-[#2C2C30] min-h-[1024px] flex flex-col justify-between select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-[52px] px-4 flex items-center gap-2.5 border-b border-[#2C2C30]">
+        <div class="w-7 h-7 rounded-[6px] bg-[#818CF8] flex items-center justify-center text-[#111113]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[15px] tracking-tight text-[#F4F4F5]">Smaug</span>
+      </div>
+      <nav class="p-2.5 space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[#A1A1AA] hover:bg-[#27272A]">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[#A1A1AA] hover:bg-[#27272A]">Data Explorer</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[#A1A1AA] hover:bg-[#27272A]">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] bg-[#818CF8]/20 text-[#C7D2FE] font-semibold" aria-current="page">Dashboards</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[#A1A1AA] hover:bg-[#27272A]">Collections</a>
+      </nav>
+    </div>
+    <div class="p-3 border-t border-[#2C2C30] flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-full bg-[#818CF8]/20 text-[#C7D2FE] font-semibold text-[11px] flex items-center justify-center">AK</div>
+      <div class="min-w-0">
+        <div class="font-medium text-[12.5px] text-[#F4F4F5] truncate">Aziz Karimov</div>
+        <div class="text-[11px] text-[#A1A1AA]">Analyst</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-[#18181B] border-b border-[#2C2C30] px-6 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2 text-[12.5px] text-[#A1A1AA]">
+        <span>Workspace</span><span>/</span><span class="font-medium text-[#F4F4F5]">Dashboards</span>
+      </div>
+      <button class="h-[32px] px-3.5 rounded-[6px] bg-[#818CF8] text-[#111113] font-semibold text-[12.5px] whitespace-nowrap shrink-0">+ New Dashboard</button>
+    </header>
+
+    <main class="flex-1 p-6 overflow-y-auto bg-[#111113]">
+      <div class="max-w-[1120px] mx-auto space-y-5">
+        <div class="flex items-end justify-between">
+          <div>
+            <h1 class="text-[20px] font-semibold tracking-tight text-[#F4F4F5]">Dashboards</h1>
+            <p class="text-[13px] text-[#A1A1AA] mt-0.5">Browse and open executive and operational dashboards across permitted collections.</p>
+          </div>
+          <span class="text-[12px] text-[#A1A1AA] tabular-nums">5 dashboards</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-3">
+          <div class="flex items-center gap-2.5 flex-1">
+            <input type="text" placeholder="Search dashboards..." class="h-[34px] flex-1 max-w-[360px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[13px]">
+            <select aria-label="Filter by collection" class="h-[34px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[12.5px] text-[#F4F4F5]">
+              <option selected>All Collections</option>
+              <option>Commercial Analytics</option>
+            </select>
+          </div>
+          <select aria-label="Sort dashboards" class="h-[34px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[12.5px] text-[#F4F4F5]">
+            <option selected>Last updated (newest)</option>
+            <option>Name (A–Z)</option>
+          </select>
+        </div>
+
+        <div class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] overflow-hidden">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-[#111113] border-b border-[#2C2C30] text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+              <tr class="h-[38px]">
+                <th class="px-4">Dashboard</th>
+                <th class="px-4">Collection</th>
+                <th class="px-4">Updated</th>
+                <th class="px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2C2C30] text-[13px]">
+              <tr class="h-[56px] hover:bg-[#27272A]/40">
+                <td class="px-4 py-2.5">
+                  <div class="font-semibold text-[#F4F4F5]">Sales Overview Dashboard</div>
+                  <div class="text-[12px] text-[#A1A1AA]">Executive KPIs, regional revenue trends, and high-value order monitoring.</div>
+                </td>
+                <td class="px-4 text-[12.5px] text-[#A1A1AA]">Commercial Analytics / Q4 Reporting</td>
+                <td class="px-4 text-[12.5px] text-[#A1A1AA] font-mono tabular-nums">14.12.2026 16:35</td>
+                <td class="px-4 text-right">
+                  <button class="h-[28px] px-2.5 rounded-[6px] bg-[#818CF8]/20 text-[#C7D2FE] font-medium text-[12px]">Open</button>
+                </td>
+              </tr>
+              <tr class="h-[56px] hover:bg-[#27272A]/40">
+                <td class="px-4 py-2.5">
+                  <div class="font-semibold text-[#F4F4F5]">Regional Distribution Performance</div>
+                  <div class="text-[12px] text-[#A1A1AA]">Warehouse fulfillment SLA and regional shipment volume by oblast.</div>
+                </td>
+                <td class="px-4 text-[12.5px] text-[#A1A1AA]">Operations &amp; Logistics</td>
+                <td class="px-4 text-[12.5px] text-[#A1A1AA] font-mono tabular-nums">13.12.2026 11:20</td>
+                <td class="px-4 text-right">
+                  <button class="h-[28px] px-2.5 rounded-[6px] bg-[#818CF8]/20 text-[#C7D2FE] font-medium text-[12px]">Open</button>
+                </td>
+              </tr>
+              <tr class="h-[56px] hover:bg-[#27272A]/40">
+                <td class="px-4 py-2.5">
+                  <div class="font-semibold text-[#F4F4F5]">Accounts Receivable Aging</div>
+                  <div class="text-[12px] text-[#A1A1AA]">Overdue B2B invoices grouped by 30/60/90+ day buckets.</div>
+                </td>
+                <td class="px-4 text-[12.5px] text-[#A1A1AA]">Finance &amp; Treasury</td>
+                <td class="px-4 text-[12.5px] text-[#A1A1AA] font-mono tabular-nums">11.12.2026 09:45</td>
+                <td class="px-4 text-right">
+                  <button class="h-[28px] px-2.5 rounded-[6px] bg-[#818CF8]/20 text-[#C7D2FE] font-medium text-[12px]">Open</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

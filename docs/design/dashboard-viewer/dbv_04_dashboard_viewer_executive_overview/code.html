@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-04 — Dashboard Viewer: Executive Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Collapsed 56px Sidebar for Analytical Canvas -->
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 gap-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+    <nav class="flex flex-col gap-1.5 mt-2">
+      <a href="#" title="Home" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]">H</a>
+      <a href="#" title="Questions" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]">Q</a>
+      <a href="#" title="Dashboards" class="w-9 h-9 rounded-[6px] flex items-center justify-center bg-[#EEF2FF] text-[#4F46E5] font-semibold" aria-current="page">D</a>
+      <a href="#" title="Collections" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]">C</a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Compact Read-Only Viewer Toolbar -->
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-[12px] text-[#52525B] shrink-0">Commercial Analytics / Q4 Reporting /</span>
+        <h1 class="font-semibold text-[14.5px] text-[#18181B] truncate">Sales Overview Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11.5px] text-[#52525B] tabular-nums mr-1">Updated 14.12.2026 16:35</span>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] font-medium text-[12.5px] whitespace-nowrap shrink-0">↻ Refresh</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] font-medium text-[12.5px] whitespace-nowrap shrink-0">Auto: 5m</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] whitespace-nowrap shrink-0">Edit Dashboard</button>
+        <button aria-label="Dashboard actions" class="w-[32px] h-[32px] rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-[#52525B]">⋯</button>
+      </div>
+    </header>
+
+    <!-- Read-Only Global Filter Bar (No mapping controls) -->
+    <div class="bg-white border-b border-[#E4E4E7] px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="flex flex-wrap items-center gap-2">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF]/60 flex items-center gap-1.5 text-[12px]">
+          <span class="font-medium text-[#18181B]">Date Range:</span>
+          <span class="text-[#4F46E5] font-semibold tabular-nums">01.11.2026 – 14.12.2026</span>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] flex items-center gap-1.5 text-[12px]">
+          <span class="font-medium text-[#18181B]">Region:</span>
+          <span class="text-[#52525B]">Tashkent, Samarqand</span>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] flex items-center gap-1.5 text-[12px]">
+          <span class="font-medium text-[#18181B]">Order Amount:</span>
+          <span class="text-[#52525B]">All values</span>
+        </button>
+      </div>
+      <button class="text-[12px] font-medium text-[#52525B] hover:text-[#18181B]">Reset filters</button>
+    </div>
+
+    <!-- Clean Read-Only 12-Column Analytical Canvas (No drag/resize handles) -->
+    <main class="flex-1 p-5 overflow-y-auto bg-[#F7F8FA]">
+      <div class="grid grid-cols-12 gap-4">
+        <!-- Markdown Context Card -->
+        <div class="col-span-12 bg-white border border-[#E4E4E7] rounded-[8px] px-4 py-3">
+          <div class="text-[14px] font-semibold text-[#18181B]">Q4 Commercial Performance Summary</div>
+          <p class="text-[12.5px] text-[#52525B] mt-0.5">Consolidated net revenue, order volume, and regional distribution excluding refunded transactions (Asia/Tashkent).</p>
+        </div>
+
+        <!-- 3 Executive KPI Cards -->
+        <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+          <div class="flex items-center justify-between text-[12px] text-[#52525B]">
+            <span class="font-medium text-[#18181B]">Net Revenue (UZS)</span>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <div class="text-[26px] font-semibold text-[#18181B] tabular-nums mt-2">1 842 500 000</div>
+          <div class="text-[11.5px] text-[#52525B] mt-1">Filtered by Date Range &amp; Region</div>
+        </div>
+
+        <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+          <div class="flex items-center justify-between text-[12px] text-[#52525B]">
+            <span class="font-medium text-[#18181B]">Total Orders</span>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <div class="text-[26px] font-semibold text-[#18181B] tabular-nums mt-2">18 420</div>
+          <div class="text-[11.5px] text-[#52525B] mt-1">Filtered by Date Range &amp; Region</div>
+        </div>
+
+        <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+          <div class="flex items-center justify-between text-[12px] text-[#52525B]">
+            <span class="font-medium text-[#18181B]">Average Order Value</span>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <div class="text-[26px] font-semibold text-[#18181B] tabular-nums mt-2">100 027</div>
+          <div class="text-[11.5px] text-[#52525B] mt-1">UZS · Unfiltered baseline</div>
+        </div>
+
+        <!-- Line Chart (8 cols) -->
+        <div class="col-span-8 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="font-semibold text-[13.5px] text-[#18181B]">Monthly Revenue Trend</div>
+              <div class="text-[11.5px] text-[#52525B]">6 months · Cached 0.2s</div>
+            </div>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <svg viewBox="0 0 640 165" class="w-full h-[165px]">
+            <g stroke="#E4E4E7" stroke-dasharray="3 3">
+              <line x1="36" y1="20" x2="620" y2="20"></line><line x1="36" y1="75" x2="620" y2="75"></line><line x1="36" y1="130" x2="620" y2="130"></line>
+            </g>
+            <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="50,110 160,92 270,74 380,80 490,48 600,32"></polyline>
+            <g fill="#4F46E5">
+              <circle cx="50" cy="110" r="3.5"></circle><circle cx="160" cy="92" r="3.5"></circle><circle cx="270" cy="74" r="3.5"></circle><circle cx="380" cy="80" r="3.5"></circle><circle cx="490" cy="48" r="3.5"></circle><circle cx="600" cy="32" r="3.5"></circle>
+            </g>
+            <g fill="#52525B" font-size="11" text-anchor="middle">
+              <text x="50" y="152">Jul</text><text x="160" y="152">Aug</text><text x="270" y="152">Sep</text><text x="380" y="152">Oct</text><text x="490" y="152">Nov</text><text x="600" y="152">Dec</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Donut Chart (4 cols) -->
+        <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold text-[13.5px] text-[#18181B]">Category Share</div>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <div class="flex items-center justify-center gap-4 my-2">
+            <svg viewBox="0 0 120 120" class="w-[116px] h-[116px]">
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#4F46E5" stroke-width="18" stroke-dasharray="130 134" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#0284C7" stroke-width="18" stroke-dasharray="80 184" stroke-dashoffset="-130" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#0D9488" stroke-width="18" stroke-dasharray="54 210" stroke-dashoffset="-210" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="space-y-1.5 text-[12px] text-[#52525B]">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#4F46E5]"></span>Beverages 49%</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>Dairy 30%</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>Dry Goods 21%</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#52525B]">3 categories · Click legend to toggle</div>
+        </div>
+
+        <!-- Regional Sales Bar Chart (6 cols) -->
+        <div class="col-span-6 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-semibold text-[13.5px] text-[#18181B]">Regional Sales</div>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <svg viewBox="0 0 460 120" class="w-full h-[120px]">
+            <rect x="40" y="20" width="56" height="80" rx="3" fill="#4F46E5"></rect>
+            <rect x="140" y="42" width="56" height="58" rx="3" fill="#4F46E5"></rect>
+            <rect x="240" y="54" width="56" height="46" rx="3" fill="#4F46E5"></rect>
+            <rect x="340" y="66" width="56" height="34" rx="3" fill="#4F46E5"></rect>
+            <g fill="#52525B" font-size="11" text-anchor="middle">
+              <text x="68" y="114">Tashkent</text><text x="168" y="114">Samarqand</text><text x="268" y="114">Farg‘ona</text><text x="368" y="114">Buxoro</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Recent High-Value Orders Table (6 cols) -->
+        <div class="col-span-6 bg-white border border-[#E4E4E7] rounded-[8px] p-4 overflow-x-auto">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-semibold text-[13.5px] text-[#18181B]">Recent High-Value Orders</div>
+            <button aria-label="Card actions" class="text-[#52525B] hover:text-[#18181B]">⋯</button>
+          </div>
+          <table class="w-full border-collapse text-left text-[12px]">
+            <thead class="border-b border-[#E4E4E7] text-[10.5px] uppercase text-[#52525B]">
+              <tr class="h-[28px]"><th class="pr-3">Order</th><th class="pr-3">Region</th><th class="text-right">Amount (UZS)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7]">
+              <tr class="h-[32px]"><td class="font-mono">ORD-9041</td><td>Tashkent</td><td class="text-right font-mono tabular-nums">48 500 000</td></tr>
+              <tr class="h-[32px]"><td class="font-mono">ORD-9040</td><td>Samarqand</td><td class="text-right font-mono tabular-nums">31 200 000</td></tr>
+              <tr class="h-[32px]"><td class="font-mono">ORD-9039</td><td>Farg‘ona</td><td class="text-right font-mono tabular-nums">24 900 000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

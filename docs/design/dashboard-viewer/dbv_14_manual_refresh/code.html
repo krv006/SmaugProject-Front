@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-14 — Manual Refresh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <h1 class="font-semibold text-[14.5px] text-[#18181B]">Sales Overview Dashboard</h1>
+        <span class="text-[11.5px] text-[#52525B] tabular-nums">Last completed: 14.12.2026 16:40:12</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] text-[12px] font-medium">↻ Retry Failed (1)</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF] text-[#4F46E5] text-[12px] font-semibold">↻ Refreshing…</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-5 bg-[#F7F8FA] space-y-4">
+      <!-- Partial Refresh Failure Banner -->
+      <div class="p-3 rounded-[8px] bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-between text-[#92400E] text-[12.5px]">
+        <span><strong>Partial refresh:</strong> 1 card failed to refresh while other cards remain visible with their valid results.</span>
+        <button class="h-[28px] px-3 rounded-[6px] bg-white border border-[#FDE68A] font-medium text-[12px]">Retry failed card</button>
+      </div>
+
+      <div class="grid grid-cols-12 gap-4">
+        <!-- Successful Refresh -->
+        <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#18181B]">Net Revenue (UZS)</span>
+            <span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534] text-[10.5px] font-semibold">Updated 16:40</span>
+          </div>
+          <div class="text-[24px] font-semibold text-[#18181B] tabular-nums mt-2">1 849 120 000</div>
+          <div class="text-[11.5px] text-[#52525B] mt-1">Current filter context preserved</div>
+        </div>
+
+        <!-- Refreshing Card Preserving Previous Valid Result -->
+        <div class="col-span-4 bg-white border border-[#C7D2FE] rounded-[8px] p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#18181B]">Total Orders</span>
+            <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[10.5px] font-semibold">Refreshing…</span>
+          </div>
+          <div class="text-[24px] font-semibold text-[#52525B] tabular-nums mt-2">18 420</div>
+          <div class="text-[11.5px] text-[#4F46E5] mt-1">Showing prior valid result while refreshing</div>
+        </div>
+
+        <!-- Failed Card Refresh Preserving Recovery Action -->
+        <div class="col-span-4 bg-white border border-[#FECACA] rounded-[8px] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#18181B]">Regional Margin</span>
+            <span class="px-2 py-0.5 rounded bg-[#FEF2F2] text-[#B91C1C] text-[10.5px] font-semibold">Refresh Failed</span>
+          </div>
+          <p class="text-[12px] text-[#52525B]">Query timed out during manual refresh.</p>
+          <button class="h-[28px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium">Retry Card</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

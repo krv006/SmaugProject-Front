@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-17 — Card Errors &amp; Partial Dashboard Failure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <h1 class="font-semibold text-[14.5px] text-[#18181B]">Sales Overview Dashboard</h1>
+      <button class="h-[32px] px-3 rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] text-[12px] font-medium">↻ Retry Failed Cards</button>
+    </header>
+
+    <main class="flex-1 p-5 bg-[#F7F8FA] grid grid-cols-12 gap-4 content-start">
+      <!-- Healthy Card stays interactive -->
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#18181B]">Net Revenue (UZS)</span>
+          <span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534] text-[10.5px] font-semibold">Healthy</span>
+        </div>
+        <div class="text-[24px] font-semibold text-[#18181B] tabular-nums mt-2">1 842 500 000</div>
+        <div class="text-[11.5px] text-[#52525B] mt-1">Unaffected by sibling card errors</div>
+      </div>
+
+      <!-- Query Timeout -->
+      <div class="col-span-4 bg-white border border-[#FECACA] rounded-[8px] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#18181B]">Regional Margin</span>
+          <span class="px-2 py-0.5 rounded bg-[#FEF2F2] text-[#B91C1C] text-[10.5px] font-semibold">Timeout (60s)</span>
+        </div>
+        <p class="text-[12px] text-[#52525B] text-balance">Query execution timed out. Narrow the date filter or retry.</p>
+        <button class="h-[28px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium">Retry</button>
+      </div>
+
+      <!-- Unavailable Data Source -->
+      <div class="col-span-4 bg-white border border-[#FDE68A] rounded-[8px] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#18181B]">Warehouse Stock</span>
+          <span class="px-2 py-0.5 rounded bg-[#FFFBEB] text-[#92400E] text-[10.5px] font-semibold">Source Unavailable</span>
+        </div>
+        <p class="text-[12px] text-[#52525B] text-balance">Data source is temporarily unreachable.</p>
+        <button class="h-[28px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] font-medium text-[#18181B]">Retry</button>
+      </div>
+
+      <!-- Deleted Saved Question -->
+      <div class="col-span-4 bg-white border border-[#FECACA] rounded-[8px] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#18181B]">Legacy Churn Card</span>
+          <span class="px-2 py-0.5 rounded bg-[#FEF2F2] text-[#B91C1C] text-[10.5px] font-semibold">Question Deleted</span>
+        </div>
+        <p class="text-[12px] text-[#52525B] text-balance">The referenced Saved Question was deleted. Ask an Editor to remove or replace this card.</p>
+      </div>
+
+      <!-- Permission Revoked (403 clears restricted results) -->
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#18181B]">Restricted Card</span>
+          <span class="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#52525B] text-[10.5px] font-semibold">403 · Access Restricted</span>
+        </div>
+        <p class="text-[12px] text-[#52525B] text-balance">Previous results were cleared because your access to this Question was revoked. SQL and source details are hidden.</p>
+      </div>
+
+      <!-- Invalid Visualization Config -->
+      <div class="col-span-4 bg-white border border-[#FDE68A] rounded-[8px] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-[#18181B]">Category Mix</span>
+          <span class="px-2 py-0.5 rounded bg-[#FFFBEB] text-[#92400E] text-[10.5px] font-semibold">Invalid Viz Config</span>
+        </div>
+        <p class="text-[12px] text-[#52525B] text-balance">Mapped axis column no longer matches chart configuration.</p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

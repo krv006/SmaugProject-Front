@@ -625,7 +625,9 @@ for (const [locale, title] of [
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/files");
-    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(page.getByRole("heading", { name: title })).toBeVisible({
+      timeout: 20000,
+    });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(1280);

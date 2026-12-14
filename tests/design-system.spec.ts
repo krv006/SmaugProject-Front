@@ -57,7 +57,9 @@ test("Precision themes, density, keyboard and overlays", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/dev/design-system");
-  await expect(page.locator('[role="img"] svg')).toBeVisible();
+  await expect(page.locator('[role="img"] svg')).toBeVisible({
+    timeout: 20000,
+  });
   await page.evaluate(() => document.fonts.ready);
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });

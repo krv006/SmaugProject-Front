@@ -422,7 +422,9 @@ test("SQL runs the selection exactly and requires full SQL before saving", async
   page,
 }) => {
   const api = await prepare(page);
-  await page.goto(initial);
+  await page.goto(
+    initial + (initial.includes("?") ? "&" : "?") + "collection=edit",
+  );
   await typeSql(page, "SELECT 1;\nSELECT 2");
   await page.keyboard.press("Home");
   await page.keyboard.press("Shift+End");
@@ -441,6 +443,26 @@ test("SQL runs the selection exactly and requires full SQL before saving", async
     toolbar(page).getByRole("button", { name: "Save question", exact: true }),
   ).toBeDisabled();
   await shot(page, "sql-07-selection-results");
+  await page.getByRole("button", { name: "Visualize", exact: true }).click();
+  await expect(
+    page.getByText("SQL selection result. Run the full query before saving."),
+  ).toBeVisible(ready);
+  await page
+    .getByRole("button", { name: "Choose visualization", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "KPI", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Display", exact: true }).click();
+  await page.getByLabel("Chart title").fill("Selection-only KPI");
+  await page.screenshot({
+    path: "test-results/visualization/viz-sql-selection.png",
+  });
+  await expect(
+    toolbar(page).getByRole("button", { name: "Save question", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("button", { name: "Query", exact: true }).click();
   await typeSql(page, "SELECT ';' AS example");
   await expect(
     page.getByText(/Results belong to an earlier query/),
@@ -451,6 +473,22 @@ test("SQL runs the selection exactly and requires full SQL before saving", async
   await expect(
     page.getByText("Full query output", { exact: true }),
   ).toBeVisible(ready);
+  await page.getByRole("button", { name: "Visualize", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Selection-only KPI" }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Choose visualization", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "KPI", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Display", exact: true }).click();
+  await page.getByLabel("Chart title").fill("Full query KPI");
+  await page.screenshot({
+    path: "test-results/visualization/viz-sql-full.png",
+  });
   await toolbar(page)
     .getByRole("button", { name: "Save question", exact: true })
     .click();
@@ -459,7 +497,7 @@ test("SQL runs the selection exactly and requires full SQL before saving", async
   await expect(dialog.getByRole("option", { name: "Read only" })).toHaveCount(
     0,
   );
-  await dialog.getByLabel("Destination collection").selectOption("edit");
+  await expect(dialog.getByLabel("Destination collection")).toHaveValue("edit");
   await shot(page, "sql-17-save");
   await dialog
     .getByRole("button", { name: "Save question", exact: true })
@@ -469,6 +507,12 @@ test("SQL runs the selection exactly and requires full SQL before saving", async
     .toMatchObject({
       mode: "sql",
       sql: "SELECT ';' AS example",
+      viz_type: "kpi",
+      viz_settings: {
+        version: 1,
+        variant: "kpi",
+        display: { title: "Full query KPI" },
+      },
       collection_id: "edit",
       data_source_id: "sales",
     });

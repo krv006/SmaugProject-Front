@@ -536,3 +536,37 @@ Statik asos main e43a83b va api-docs f260732. [B01–B11](BACKEND-ANALYSIS.md#18
 |R15|Shared holatlar va overlaylar §9. Har bir oila §11 da ID, ketma-ketlik, rasmlar va qabul mezoniga ega.|
 |Keyingi runtime audit|Chrome, Edge, Firefox, Safari so‘nggi ikki versiyasi, offline, Vitest va Playwright. 4 vCPU/8 GB, 20 parallel foydalanuvchi, 10 cached karta 2 soniyadan kam — o‘lchanadigan maqsadlar.|
 |Fayl chegarasi|Phase 04 natijasi faqat docs/SCREEN-INVENTORY.md. Frontend, backend, dependency va mavjud research fayllariga o‘zgartirish kiritilmadi.|
+
+### Goal 13 — Stitch Questions
+
+| Stitch | Ilovadagi holat |
+| --- | --- |
+| QST-01–05 | Saqlangan savollar, yangi savol menyusi, qidiruv va filtrlar, bo‘sh ro‘yxat, yuklanish va so‘rov xatosi |
+| QST-06–09 | Saqlangan grafik, jadval, KPI va pivot uchun umumiy Visualization Renderer |
+| QST-10–12 | Qayta bajarish, kesh, qator limiti, bo‘sh natija va bajarish xatosi |
+| QST-13–16 | Metadata, nusxalash, kolleksiyaga ko‘chirish va o‘chirish |
+| QST-17–20 | Viewer, mavjud bo‘lmagan savol, ro‘yxat va detail uchun qorong‘i mavzu |
+
+Backend main f45a378 va api-docs 3d72539 bo‘yicha ro‘yxat ruxsatli savollarni qaytaradi va sahifalash parametri yo‘q. Nom, tur, kolleksiya va vizualizatsiya filtrlari shu ro‘yxatga qo‘llanadi. API egasining identifikatorini beradi, ammo ro‘yxatda ko‘rsatish uchun egasining nomini bermaydi. Natijada bajarish vaqti millisekundlarda, kesh holati va qator limiti bor; bajarilgan sana mavjud emas. CSV va XLSX eksporti serverda manbaning qator limitiga amal qiladi. Server eksport qiymatlarini formula sifatida bajarilishdan himoya qiladi. Kirish taqiqlangan, o‘chirilgan va mavjud bo‘lmagan savollar uchun backend bir xil 404 javobini berishi mumkin. O‘chirishda bog‘langan panel kartalari qoladi, savol havolasi olib tashlanadi. Panelga qo‘shish Collections va Dashboard integratsiyasiga qoldirilgan.
+
+### Goal 14 — Stitch Collections
+
+| Stitch | Ilovadagi holat |
+| --- | --- |
+| COL-01–09 | Umumiy va shaxsiy kolleksiyalar, yon panel, breadcrumb, bevosita tarkib, qidiruv, filtr va xato holatlari |
+| COL-10–14 | Yaratish, nomini o‘zgartirish, ko‘chirish va kontekst amallari |
+| COL-15–17 | Guruh ruxsatlari, saqlanmagan o‘zgarishlar, o‘chirish va bog‘liqlik cheklovi |
+| COL-18–20 | Rolga mos amallar, 403/404 va qorong‘i mavzu |
+
+Backend main f45a378 va api-docs 3d72539. Kolleksiya yaratish va tahrirlashda tavsif maydoni yo‘q. Tarkib endpointi savol turini (Visual yoki SQL), egasining ism-sharifini va kolleksiya yangilangan sanasini bermaydi. Sahifalash va rekursiv qidiruv yo‘q. Ruxsatlar yangi ichki kolleksiyaga bir marta nusxalanadi. Keyingi o‘zgarishlar avtomatik tarqalmaydi. Admin yuqori darajadagi kolleksiyani yaratadi yoki umumiy kolleksiyani yuqori darajaga ko‘chiradi. Shaxsiy ildizni backend yaratadi va himoya qiladi. Faqat bo‘sh kolleksiya o‘chiriladi. Dashboard yaratish va batafsil ko‘rish Goal 15 doirasida qoladi.
+
+### Goal 15 — Stitch Dashboard Builder
+
+| Stitch | Ilovadagi holat |
+| --- | --- |
+| DBB-01–05 | Yaratish, bo‘sh canvas, editor, saqlash paneli va 12 ustunli grid |
+| DBB-06–13 | Siljitish, o‘lcham, karta menyusi, savol tanlash, umumiy renderer va Markdown |
+| DBB-14–20 | Faol qiymatlar, filtr ta’rifi, sana/kategoriya/son va karta ustuniga bog‘lash |
+| DBB-21–28 | Yangilash oralig‘i, karta natijalari, xatolar, saqlash, draft himoyasi, sozlamalar va rol cheklovi |
+
+Dashboard PATCH metadata, filtrlar va kartalarni bitta tranzaksiyada saqlaydi. Karta ro‘yxati berilganda u to‘liq almashtiriladi. Yangi kartalarda frontend kaliti faqat grid uchun, backend identifikatorni saqlaganda beradi. Saqlanmagan karta uchun Dashboard results endpointi mavjud emas: preview saqlagandan keyin olinadi. Har bir karta alohida so‘rovdan foydalanadi. Category qiymatlari faqat keshlangan manba ustunlaridan keladi; javob null bo‘lishi mumkin. SQL filtrlar oxirgi bajarilgan savolning natija ustunlariga, Visual filtrlar manba jadvali yoki manba savolining ustunlariga qo‘llanadi. Ruxsatli metadata bo‘lmasa bog‘lash ro‘yxati mavjud bo‘lmaydi. Card CSV/XLSX backendda mavjud, to‘liq dashboard eksporti yo‘q. Goal 16 uchun umumiy grid modeli, Markdown, karta ijrosi va yangilash sikli core/dashboard qatlamida, renderer kompozitsiyasi widgets/dashboard-workspace qatlamida.

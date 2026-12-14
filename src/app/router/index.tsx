@@ -12,6 +12,9 @@ const Showcase = import.meta.env.DEV
 
 const AuthPage = lazy(() => import("@/pages/auth"));
 const QuestionPage = lazy(() => import("@/pages/questions"));
+const Dashboards = lazy(() => import("@/pages/dashboards"));
+const Collections = lazy(() => import("@/pages/collections"));
+const SavedQuestions = lazy(() => import("@/pages/questions/saved"));
 const Explorer = lazy(() => import("@/pages/data-explorer"));
 const Files = lazy(() => import("@/pages/files"));
 const Sources = lazy(() => import("@/pages/data-sources"));
@@ -58,11 +61,28 @@ export function AppRoutes() {
                     <Suspense fallback={<RouteLoading />}>
                       <HomePage />
                     </Suspense>
-                  ) : ["visual", "sql", "question", "questionEdit"].includes(
+                  ) : [
+                      "dashboards",
+                      "dashboard",
+                      "dashboardEdit",
+                      "newDashboard",
+                    ].includes(key) ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <Dashboards />
+                    </Suspense>
+                  ) : ["collections", "collection", "newCollection"].includes(
                       key,
                     ) ? (
                     <Suspense fallback={<RouteLoading />}>
-                      <QuestionPage fallback={<Placeholder />} />
+                      <Collections />
+                    </Suspense>
+                  ) : ["questions", "question"].includes(key) ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <SavedQuestions />
+                    </Suspense>
+                  ) : ["visual", "sql", "questionEdit"].includes(key) ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <QuestionPage />
                     </Suspense>
                   ) : key === "explorer" ? (
                     <Suspense fallback={<RouteLoading />}>

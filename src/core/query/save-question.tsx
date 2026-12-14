@@ -1,5 +1,7 @@
+import { CollectionSelector } from "@/core/collection";
 import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Persisted } from "@/core/visualization";
 import { canEdit } from "@/core/auth";
 import {
   createQuestion,
@@ -24,16 +26,20 @@ export function SaveQuestion({
   title,
   saved,
   query,
+  visualization,
   user,
   collections,
+  initialCollection,
   close,
   success,
 }: {
   title: string;
   saved?: QuestionOut;
   query: AnalyticalQuery;
+  visualization?: Persisted;
   user: UserOut;
   collections: CollectionOut[];
+  initialCollection?: string;
   close: () => void;
   success: (q: QuestionOut) => void;
 }) {
@@ -46,7 +52,9 @@ export function SaveQuestion({
   const [collection, setCollection] = useState(
     saved
       ? (saved.collection_id ?? "")
-      : (editable.find((c) => c.is_personal && !c.parent_id)?.id ?? ""),
+      : (editable.find((c) => c.id === initialCollection)?.id ??
+          editable.find((c) => c.is_personal && !c.parent_id)?.id ??
+          ""),
   );
   const lock = useRef(false);
   const [invalid, setInvalid] = useState(false);
@@ -62,8 +70,9 @@ export function SaveQuestion({
         description: description.trim() || null,
         collection_id: collection || null,
         cache_ttl: ttl === "" ? null : Number(ttl),
-        viz_type: saved?.viz_type ?? ("table" as const),
-        viz_settings: saved?.viz_settings ?? {},
+        viz_type:
+          visualization?.viz_type ?? saved?.viz_type ?? ("table" as const),
+        viz_settings: visualization?.viz_settings ?? saved?.viz_settings ?? {},
       };
       return existing && update
         ? updateQuestion(saved.id, info)
@@ -100,17 +109,6 @@ export function SaveQuestion({
         },
       });
     }
-  }
-  function collectionLabel(item: CollectionOut) {
-    const names = [item.name];
-    let node = item;
-    while (node.parent_id && names.length < 10) {
-      const parent = collections.find((c) => c.id === node.parent_id);
-      if (!parent) break;
-      names.unshift(parent.name);
-      node = parent;
-    }
-    return names.join(" / ");
   }
   return (
     <Dialog
@@ -150,19 +148,14 @@ export function SaveQuestion({
           </label>
           <label className="grid gap-1">
             {l("destination")}
-            <select
-              className="h-8 rounded-md border bg-surface px-2"
-              aria-label={l("destination")}
+            <CollectionSelector
+              items={collections}
+              destinations={editable}
               value={collection}
-              onChange={(event) => setCollection(event.target.value)}
-            >
-              <option value="">{l("unfiled")}</option>
-              {editable.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {collectionLabel(c)}
-                </option>
-              ))}
-            </select>
+              change={setCollection}
+              label={l("destination")}
+              emptyLabel={l("unfiled")}
+            />
           </label>
           {!editable.length && (
             <p className="text-muted-foreground">{l("noCollections")}</p>

@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-28 — Tablet Portrait (768×1024)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Overlay Nav Trigger + Compact Tablet Portrait Header -->
+  <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-4 flex items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button aria-label="Open navigation" class="w-8 h-8 rounded-[6px] border border-[#E4E4E7] flex items-center justify-center text-[#18181B] shrink-0">☰</button>
+      <h1 class="font-semibold text-[14px] text-[#18181B] truncate">Sales Overview Dashboard</h1>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] font-medium">↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- Collapsible Filter Bar -->
+  <div class="bg-white border-b border-[#E4E4E7] px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+    <div class="flex flex-wrap items-center gap-2">
+      <button class="h-[30px] px-2.5 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF]/60 text-[12px] tabular-nums">
+        <span class="font-medium">Date:</span> <span class="text-[#4F46E5] font-semibold">01.11.2026 – 14.12.2026</span>
+      </button>
+      <button class="h-[30px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] text-[12px]">
+        <span class="font-medium">Region:</span> <span class="text-[#52525B]">2 selected</span>
+      </button>
+    </div>
+    <button class="text-[12px] text-[#52525B] font-medium shrink-0">Filters (2)</button>
+  </div>
+
+  <!-- Reflowed Vertical Reading Order (No persisted layout mutation) -->
+  <main class="flex-1 p-4 overflow-y-auto bg-[#F7F8FA] space-y-3.5">
+    <div class="grid grid-cols-2 gap-3.5">
+      <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5">
+        <div class="text-[12px] font-medium text-[#52525B]">Net Revenue (UZS)</div>
+        <div class="text-[20px] font-semibold text-[#18181B] tabular-nums mt-1">1 842 500 000</div>
+      </div>
+      <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5">
+        <div class="text-[12px] font-medium text-[#52525B]">Total Orders</div>
+        <div class="text-[20px] font-semibold text-[#18181B] tabular-nums mt-1">18 420</div>
+      </div>
+    </div>
+
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5">
+      <div class="text-[12px] font-medium text-[#52525B]">Average Order Value (UZS)</div>
+      <div class="text-[20px] font-semibold text-[#18181B] tabular-nums mt-1">100 027</div>
+    </div>
+
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+      <div class="font-semibold text-[13.5px] text-[#18181B] mb-2">Monthly Revenue Trend</div>
+      <svg viewBox="0 0 640 150" class="w-full h-[150px]">
+        <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="40,115 160,92 280,74 400,80 520,46 610,28"></polyline>
+      </svg>
+    </div>
+
+    <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 overflow-x-auto">
+      <div class="font-semibold text-[13.5px] text-[#18181B] mb-2">Recent High-Value Orders (Scrollable)</div>
+      <table class="w-full min-w-[540px] border-collapse text-left text-[12px]">
+        <thead class="border-b border-[#E4E4E7] text-[10.5px] uppercase text-[#52525B]">
+          <tr class="h-[28px]"><th class="pr-3">Order</th><th class="pr-3">Date</th><th class="pr-3">Region</th><th class="text-right">Amount (UZS)</th></tr>
+        </thead>
+        <tbody class="divide-y divide-[#E4E4E7]">
+          <tr class="h-[32px]"><td class="font-mono">ORD-9041</td><td class="font-mono tabular-nums">14.12.2026</td><td>Tashkent</td><td class="text-right font-mono tabular-nums">48 500 000</td></tr>
+          <tr class="h-[32px]"><td class="font-mono">ORD-9040</td><td class="font-mono tabular-nums">14.12.2026</td><td>Samarqand</td><td class="text-right font-mono tabular-nums">31 200 000</td></tr>
+          <tr class="h-[32px]"><td class="font-mono">ORD-9039</td><td class="font-mono tabular-nums">13.12.2026</td><td>Farg‘ona</td><td class="text-right font-mono tabular-nums">24 900 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+
+</body></html>

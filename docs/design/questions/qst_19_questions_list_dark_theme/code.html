@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QST-19 — Questions List Dark Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #111113; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Dark Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-[#18181B] border-r border-[#2C2C30] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#2C2C30] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#818CF8] flex items-center justify-center text-[#111113]">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#F4F4F5]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#818CF8]/15 text-[#818CF8] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase text-[#A1A1AA]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] font-medium">Data Explorer</a>
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Dark Header (52px) -->
+    <header class="h-[52px] bg-[#18181B] border-b border-[#2C2C30] px-5 flex items-center justify-between gap-4 shrink-0">
+      <span class="font-semibold text-[14px] text-[#F4F4F5]">Questions</span>
+      <button class="h-[32px] px-3 rounded-[6px] bg-[#818CF8] text-[#111113] font-semibold text-[12.5px] shrink-0 whitespace-nowrap">+ New Question</button>
+    </header>
+
+    <main class="flex-1 p-6 overflow-y-auto bg-[#111113]">
+      <div class="max-w-[1140px] mx-auto space-y-4">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h1 class="text-[20px] font-semibold tracking-tight text-[#F4F4F5]">Saved Questions</h1>
+            <p class="text-[13px] text-[#A1A1AA] mt-0.5">Saved analytical queries and visualizations accessible to your role.</p>
+          </div>
+          <span class="text-[12px] text-[#A1A1AA] tabular-nums">Showing 6 authorized Questions</span>
+        </div>
+
+        <!-- Dark Search & Filter Bar -->
+        <div class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-3 flex flex-wrap items-center gap-2.5">
+          <input type="text" placeholder="Search Questions by name..." aria-label="Search Questions" class="flex-1 min-w-[220px] h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] placeholder-[#A1A1AA] text-[12.5px]">
+          <select aria-label="Filter by Type" class="h-[32px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[12.5px]">
+            <option selected>Type: All</option><option>Visual</option><option>SQL</option>
+          </select>
+          <select aria-label="Filter by Visualization" class="h-[32px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[12.5px]">
+            <option selected>Visualization: All</option><option>Line</option><option>Bar</option><option>KPI</option><option>Pivot</option>
+          </select>
+          <select aria-label="Filter by Collection" class="h-[32px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[12.5px]">
+            <option selected>Collection: All</option><option>Finance Analytics</option><option>Operations</option>
+          </select>
+        </div>
+
+        <!-- Dark Enterprise Questions Table -->
+        <div class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] overflow-x-auto">
+          <table class="w-full border-collapse text-left text-[12.5px]">
+            <thead class="bg-[#111113] border-b border-[#2C2C30]">
+              <tr class="h-[36px] text-[11px] font-semibold uppercase text-[#A1A1AA]">
+                <th class="px-4">Question</th>
+                <th class="px-4">Type</th>
+                <th class="px-4">Collection</th>
+                <th class="px-4">Data Source</th>
+                <th class="px-4">Updated</th>
+                <th class="px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2C2C30]">
+              <tr class="h-[44px] hover:bg-[#27272A]/60">
+                <td class="px-4 font-medium text-[#F4F4F5]">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-1.5 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-mono">Line</span>
+                    <span>Monthly Revenue &amp; YoY Delta</span>
+                  </div>
+                </td>
+                <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#27272A] text-[#A1A1AA] text-[11px] font-medium">SQL</span></td>
+                <td class="px-4 text-[#A1A1AA]">Finance Analytics</td>
+                <td class="px-4 font-mono text-[12px] text-[#A1A1AA]">production_analytics_pg</td>
+                <td class="px-4 font-mono tabular-nums text-[#A1A1AA]">14.12.2026</td>
+                <td class="px-4 text-right"><button aria-label="Question actions" class="h-[28px] px-2 rounded hover:bg-[#27272A] text-[#A1A1AA]">⋯</button></td>
+              </tr>
+              <tr class="h-[44px] hover:bg-[#27272A]/60">
+                <td class="px-4 font-medium text-[#F4F4F5]">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-1.5 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-mono">Bar</span>
+                    <span>Oylik buyurtmalar viloyatlar bo&#39;yicha</span>
+                  </div>
+                </td>
+                <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-medium">Visual</span></td>
+                <td class="px-4 text-[#A1A1AA]">Operations / Regions</td>
+                <td class="px-4 font-mono text-[12px] text-[#A1A1AA]">warehouse_mysql</td>
+                <td class="px-4 font-mono tabular-nums text-[#A1A1AA]">12.12.2026</td>
+                <td class="px-4 text-right"><button aria-label="Question actions" class="h-[28px] px-2 rounded hover:bg-[#27272A] text-[#A1A1AA]">⋯</button></td>
+              </tr>
+              <tr class="h-[44px] hover:bg-[#27272A]/60">
+                <td class="px-4 font-medium text-[#F4F4F5]">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-1.5 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-mono">Pivot</span>
+                    <span>Сводка возвратов по складам (Q4)</span>
+                  </div>
+                </td>
+                <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#27272A] text-[#A1A1AA] text-[11px] font-medium">SQL</span></td>
+                <td class="px-4 text-[#A1A1AA]">Logistics</td>
+                <td class="px-4 font-mono text-[12px] text-[#A1A1AA]">warehouse_mysql</td>
+                <td class="px-4 font-mono tabular-nums text-[#A1A1AA]">11.12.2026</td>
+                <td class="px-4 text-right"><button aria-label="Question actions" class="h-[28px] px-2 rounded hover:bg-[#27272A] text-[#A1A1AA]">⋯</button></td>
+              </tr>
+              <tr class="h-[44px] hover:bg-[#27272A]/60">
+                <td class="px-4 font-medium text-[#F4F4F5]">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-1.5 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-mono">Table</span>
+                    <span>Regional SLA &amp; Fulfillment Table</span>
+                  </div>
+                </td>
+                <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-medium">Visual</span></td>
+                <td class="px-4 text-[#A1A1AA]">Operations</td>
+                <td class="px-4 font-mono text-[12px] text-[#A1A1AA]">q4_targets.xlsx</td>
+                <td class="px-4 font-mono tabular-nums text-[#A1A1AA]">10.12.2026</td>
+                <td class="px-4 text-right"><button aria-label="Question actions" class="h-[28px] px-2 rounded hover:bg-[#27272A] text-[#A1A1AA]">⋯</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
