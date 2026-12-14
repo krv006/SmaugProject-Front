@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Play, Table2 } from "lucide-react";
 import { HttpError, type CompileRequest, type RunOut } from "@/shared/api";
@@ -93,7 +93,31 @@ function display(value: unknown, type: string, number: Intl.NumberFormat) {
   return JSON.stringify(value) ?? "—";
 }
 
-export function ResultTable({ result }: { result: RunOut }) {
+type TableColumn = {
+  index: number;
+  label?: string;
+  align?: "auto" | "left" | "center" | "right";
+  render?: (value: unknown) => ReactNode;
+  highlight?: (value: unknown) => boolean;
+};
+
+export function ResultTable({
+  result,
+  presentation,
+  height,
+}: {
+  result: Pick<RunOut, "columns" | "rows">;
+  presentation?: TableColumn[];
+  height?: number;
+}) {
+  const columns =
+    presentation ?? result.columns.map((_, index): TableColumn => ({ index }));
+  const alignment = {
+    auto: "",
+    left: "text-left",
+    center: "text-center",
+    right: "text-right tabular-nums",
+  };
   const { l, locale } = useLabels();
   const scroll = useRef<HTMLDivElement>(null);
   const number = useMemo(
@@ -117,12 +141,13 @@ export function ResultTable({ result }: { result: RunOut }) {
   const spacer = (height: number) =>
     height > 0 && (
       <tr aria-hidden>
-        <td colSpan={result.columns.length} style={{ height, padding: 0 }} />
+        <td colSpan={columns.length} style={{ height, padding: 0 }} />
       </tr>
     );
   return (
     <div
       ref={scroll}
+      style={height ? { maxHeight: height } : undefined}
       className="max-h-[420px] overflow-auto rounded-md border focus-visible:ring-2 focus-visible:ring-ring"
       tabIndex={0}
       role="region"
@@ -137,19 +162,26 @@ export function ResultTable({ result }: { result: RunOut }) {
       >
         <TableHeader className="sticky top-0 z-10 bg-muted">
           <TableRow className="h-8">
-            {result.columns.map((col, index) => (
-              <TableHead
-                scope="col"
-                title={col.name}
-                key={index}
-                className={
-                  "h-8 min-w-32 max-w-64 truncate font-mono " +
-                  (col.type === "number" ? "text-right" : "")
-                }
-              >
-                {col.name}
-              </TableHead>
-            ))}
+            {columns.map(({ index, label, align }) => {
+              const col = result.columns[index];
+              return (
+                <TableHead
+                  scope="col"
+                  title={col.name}
+                  key={index}
+                  className={
+                    "h-8 min-w-32 max-w-64 truncate font-mono " +
+                    (align && align !== "auto"
+                      ? alignment[align]
+                      : col.type === "number"
+                        ? "text-right"
+                        : "")
+                  }
+                >
+                  {label || col.name}
+                </TableHead>
+              );
+            })}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -160,7 +192,8 @@ export function ResultTable({ result }: { result: RunOut }) {
               aria-rowindex={row.index + 2}
               className="h-8"
             >
-              {result.columns.map((col, index) => {
+              {columns.map(({ index, align, render, highlight }) => {
+                const col = result.columns[index];
                 const raw = result.rows[row.index]?.[index];
                 return (
                   <TableCell
@@ -168,12 +201,15 @@ export function ResultTable({ result }: { result: RunOut }) {
                     title={typeof raw === "string" ? raw : undefined}
                     className={
                       "h-8 max-w-64 truncate py-0 font-mono " +
-                      (col.type === "number" || typeof raw === "number"
-                        ? "text-right tabular-nums"
-                        : "")
+                      (highlight?.(raw) ? "bg-warning/15 font-semibold " : "") +
+                      (align && align !== "auto"
+                        ? alignment[align]
+                        : col.type === "number" || typeof raw === "number"
+                          ? "text-right tabular-nums"
+                          : "")
                     }
                   >
-                    {display(raw, col.type, number)}
+                    {render ? render(raw) : display(raw, col.type, number)}
                   </TableCell>
                 );
               })}
@@ -182,6 +218,36 @@ export function ResultTable({ result }: { result: RunOut }) {
           {spacer(after)}
         </TableBody>
       </Table>
+    </div>
+  );
+}
+
+export function ResultMetadata({
+  data,
+  context,
+  children,
+}: {
+  data: RunOut;
+  context?: string;
+  children?: ReactNode;
+}) {
+  const { l, locale } = useLabels();
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-muted-foreground tabular-nums">
+      <h2 className="mr-1 font-semibold text-foreground">{l("results")}</h2>
+      {context && (
+        <span className="rounded-md border px-2 py-1">{context}</span>
+      )}
+      <span>
+        {l("returned")} <b>{data.row_count.toLocaleString(locale)}</b>
+      </span>
+      <span>
+        {data.duration_ms.toLocaleString(locale)} {l("ms")}
+      </span>
+      {data.cached && (
+        <span className="rounded-md bg-muted px-2 py-1">{l("cached")}</span>
+      )}
+      {children}
     </div>
   );
 }
@@ -203,7 +269,7 @@ export function Results({
   context?: string;
   canRun?: boolean;
 }) {
-  const { l, locale } = useLabels();
+  const { l } = useLabels();
   if (!result)
     return (
       !busy && (
@@ -223,30 +289,17 @@ export function Results({
       className="min-w-0 space-y-3 rounded-lg border bg-surface p-4"
       aria-label={l("results")}
     >
-      <div className="flex flex-wrap items-center gap-3 text-muted-foreground tabular-nums">
-        <h2 className="mr-1 font-semibold text-foreground">{l("results")}</h2>
-        {context && (
-          <span className="rounded-md border px-2 py-1">{context}</span>
-        )}
-        <span>
-          {l("returned")} <b>{data.row_count.toLocaleString(locale)}</b>
-        </span>
-        <span>
-          {data.duration_ms.toLocaleString(locale)} {l("ms")}
-        </span>
-        {data.cached && (
-          <span className="rounded-md bg-muted px-2 py-1">{l("cached")}</span>
-        )}
+      <ResultMetadata data={data} context={context}>
         <Button
           variant="outline"
           size="sm"
           className="ml-auto"
           onClick={visualize}
-          disabled={stale || busy || !data.row_count}
+          disabled={busy}
         >
           {l("visualize")}
         </Button>
-      </div>
+      </ResultMetadata>
       {stale && (
         <Alert tone="warning">
           <p>{l("stale")}</p>

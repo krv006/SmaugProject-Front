@@ -22,6 +22,16 @@ export default defineConfig(({ command, mode, isPreview }) => {
       define: {
         "import.meta.env.VITE_API_BASE_URL": JSON.stringify("/api/v1"),
       },
+      optimizeDeps: {
+        include: [
+          "echarts/core",
+          "echarts/charts",
+          "echarts/components",
+          "echarts/renderers",
+          "echarts-for-react/lib/core",
+          "react-grid-layout/legacy",
+        ],
+      },
       server: {
         proxy: {
           "^/api/v1(?:/|\\?|$)": {

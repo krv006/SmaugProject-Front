@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { hierarchy, maxDepth } from "@/core/collection";
 import { useQuery } from "@tanstack/react-query";
 import { matchPath, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -27,6 +29,7 @@ export const paths = {
   questionEdit: "/questions/:id/edit",
   newDashboard: "/dashboards/new",
   dashboard: "/dashboards/:id",
+  dashboardEdit: "/dashboards/:id/edit",
   explorer: "/data",
   files: "/files",
   upload: "/files/import",
@@ -49,14 +52,7 @@ export function restricted(error: unknown) {
 }
 
 export function ancestors(items: CollectionOut[], id: string | null) {
-  const trail: CollectionOut[] = [];
-  while (id && trail.length < 10) {
-    const item = items.find((row) => row.id === id);
-    if (!item || trail.includes(item)) break;
-    trail.unshift(item);
-    id = item.parent_id;
-  }
-  return trail;
+  return hierarchy(items).trail(id).path;
 }
 
 export function useNavigation(user: UserOut) {
@@ -78,6 +74,10 @@ export function useNavigation(user: UserOut) {
     queryFn: ({ signal }) => listDataSources({ signal }),
   });
   const items = collections.isError ? [] : (collections.data ?? []);
+  const collectionTree = useMemo(
+    () => hierarchy(collections.isError ? [] : (collections.data ?? [])),
+    [collections.data, collections.isError],
+  );
   const grants = sources.isError ? [] : (sources.data ?? []);
   const allowed: Record<Destination, boolean> = {
     home: true,
@@ -87,6 +87,7 @@ export function useNavigation(user: UserOut) {
     collection: true,
     question: true,
     dashboard: true,
+    dashboardEdit: author,
     profile: true,
     explorer: author,
     files: author,
@@ -96,10 +97,15 @@ export function useNavigation(user: UserOut) {
     newCollection:
       admin ||
       items.some(
-        (item) => canEdit(user, item) && ancestors(items, item.id).length < 10,
+        (item) =>
+          canEdit(user, item) &&
+          collectionTree.trail(item.id).path.length < maxDepth,
       ),
     visual: grants.some((source) => canQuery(user, source, "builder")),
-    questionEdit: grants.some((source) => canQuery(user, source, "builder")),
+    questionEdit: grants.some(
+      (source) =>
+        canQuery(user, source, "builder") || canQuery(user, source, "sql"),
+    ),
     sql: grants.some((source) => canQuery(user, source, "sql")),
     administration: admin,
     sources: admin,
@@ -113,8 +119,13 @@ export function useNavigation(user: UserOut) {
     queryKey:
       route === "question"
         ? ["question-editor", user.id, id]
-        : ["navigation", user.id, route, id],
-    enabled: !!id && (route === "question" || route === "dashboard"),
+        : ["dashboard", user.id, id],
+    enabled:
+      !!id &&
+      (route === "dashboard" ||
+        (route === "dashboardEdit" && author) ||
+        (route === "question" &&
+          /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id))),
     queryFn: ({ signal }) =>
       route === "question"
         ? readQuestion(id!, { signal })
@@ -123,7 +134,7 @@ export function useNavigation(user: UserOut) {
   const resource = detail.isError ? undefined : detail.data;
   const activeCollection =
     route === "collection" ? id : resource?.collection_id;
-  const chain = ancestors(items, activeCollection ?? null);
+  const chain = collectionTree.trail(activeCollection ?? null).path;
   const crumbs: Crumb[] = [];
   const add = (key: Destination) =>
     crumbs.push({ name: t(key), to: paths[key] });
@@ -150,7 +161,12 @@ export function useNavigation(user: UserOut) {
       route === "sql"
     )
       add("questions");
-    if (route === "dashboard" || route === "newDashboard") add("dashboards");
+    if (
+      route === "dashboard" ||
+      route === "dashboardEdit" ||
+      route === "newDashboard"
+    )
+      add("dashboards");
     if (route === "collection" || route === "newCollection") add("collections");
   }
   if (
@@ -168,31 +184,28 @@ export function useNavigation(user: UserOut) {
       to: pathname,
     });
   const dependency =
-    route === "collection" || (route === "newCollection" && author && !admin)
+    route === "newCollection" && author && !admin
       ? collections
       : author &&
           (route === "sql" || route === "visual" || route === "questionEdit")
         ? sources
-        : route === "question" || route === "dashboard"
-          ? detail
-          : null;
+        : null;
   return {
     user,
     sources,
     allowed,
     collections,
     items,
+    hierarchy: collectionTree,
     chain,
     crumbs,
     route,
     dependency,
-    denied:
-      !(route === "visual"
-        ? author
-        : route === "sql" && admin && grants.length === 0
-          ? true
-          : allowed[route]) ||
-      (route === "collection" && !chain.length),
+    denied: !(route === "visual"
+      ? author
+      : route === "sql" && admin && grants.length === 0
+        ? true
+        : allowed[route]),
   };
 }
 export type Navigation = ReturnType<typeof useNavigation>;

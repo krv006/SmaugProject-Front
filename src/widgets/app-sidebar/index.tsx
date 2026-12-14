@@ -1,3 +1,5 @@
+import { canEdit } from "@/core/auth";
+import { maxDepth } from "@/core/collection";
 import { useState, type ReactElement } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -64,9 +66,10 @@ function TreeNode({
   const personal = item.is_personal && !item.parent_id;
   const label = personal ? t("personal") : item.name;
   const children = branches.get(item.id) ?? [];
-  const [open, setOpen] = useState(
-    nav.chain.some((node) => node.id === item.id),
-  );
+  const active = nav.chain.some((node) => node.id === item.id);
+  const [override, setOverride] = useState<{ path: string; open: boolean }>();
+  const path = nav.chain.at(-1)?.id ?? "";
+  const open = override?.path === path ? override.open : active;
   return (
     <li>
       <div className="flex items-center">
@@ -75,7 +78,7 @@ function TreeNode({
             className="grid size-6 shrink-0 place-items-center rounded-sm hover:bg-elevated"
             aria-expanded={open}
             aria-label={label}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOverride({ path, open: !open })}
           >
             <ChevronRight className={cn("size-3.5", open && "rotate-90")} />
           </button>
@@ -94,6 +97,22 @@ function TreeNode({
             <span className="truncate">{label}</span>
           </NavLink>
         </Hint>
+        {canEdit(nav.user, item) &&
+          nav.hierarchy.trail(item.id).path.length < maxDepth && (
+            <Hint label={t("newCollection")}>
+              <Link
+                className="grid size-6 shrink-0 place-items-center rounded-sm text-muted-foreground hover:bg-elevated"
+                to={
+                  paths.newCollection +
+                  "?" +
+                  new URLSearchParams({ parent: item.id }).toString()
+                }
+                aria-label={t("newCollection") + " · " + label}
+              >
+                <Plus className="size-3.5" />
+              </Link>
+            </Hint>
+          )}
       </div>
       {open && depth < 9 && children.length > 0 && (
         <ul className={depth < 4 ? "ml-3.5 border-l pl-1" : ""}>
@@ -114,7 +133,12 @@ function TreeNode({
 
 function Tree({ nav }: { nav: Navigation }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(true);
+  const [sharedOverride, setSharedOverride] = useState<{
+    path: string;
+    open: boolean;
+  }>();
+  const path = nav.chain.at(-1)?.id ?? "";
+  const open = sharedOverride?.path === path ? sharedOverride.open : true;
   const { collections, items } = nav;
   if (collections.isPending)
     return (
@@ -142,16 +166,7 @@ function Tree({ nav }: { nav: Navigation }) {
     );
   if (!items.length)
     return <p className="p-2 text-muted-foreground">{t("empty")}</p>;
-  const ids = new Set(items.map((item) => item.id));
-  // A visible child may have a parent hidden by independent collection grants.
-  const branches: Branches = new Map();
-  for (const item of items) {
-    const parent =
-      item.parent_id && ids.has(item.parent_id) ? item.parent_id : null;
-    const siblings = branches.get(parent) ?? [];
-    siblings.push(item);
-    branches.set(parent, siblings);
-  }
+  const branches = nav.hierarchy.children;
   const roots = branches.get(null) ?? [];
   const shared = roots.filter((item) => !item.is_personal);
   return (
@@ -166,7 +181,7 @@ function Tree({ nav }: { nav: Navigation }) {
           <button
             aria-expanded={open}
             className={cn(row, "h-7 w-full gap-1.5 px-2 font-medium")}
-            onClick={() => setOpen(!open)}
+            onClick={() => setSharedOverride({ path, open: !open })}
           >
             <ChevronRight className={cn("size-3.5", open && "rotate-90")} />
             <FolderOpen className="size-4 text-primary" />

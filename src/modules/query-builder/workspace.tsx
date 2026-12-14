@@ -13,10 +13,8 @@ import {
   type UserOut,
 } from "@/shared/api";
 import { Button } from "@/shared/ui/button";
-import {
-  VisualizationPreview,
-  type VisualizationInput,
-} from "@/core/query/visualization";
+import type { Settings } from "@/core/visualization";
+import { useQuestionVisualization, type VisualizationSlot } from "@/core/query";
 import { QuestionToolbar } from "@/core/query/toolbar";
 import { Alert } from "@/shared/ui/feedback";
 import {
@@ -51,6 +49,7 @@ export type WorkspaceSnapshot = {
   saved?: QuestionOut;
   result?: ExecutionResult;
   baseline: string;
+  visualization?: Settings;
 };
 export type Transfer = {
   returnTo: string;
@@ -71,18 +70,22 @@ export function QueryWorkspace({
   user,
   sources,
   collections,
+  initialCollection,
   initial,
   initialSource,
   savedQuestion,
+  renderVisualization,
   resume,
   sqlPath,
 }: {
   user: UserOut;
   sources: DataSourceOut[];
   collections: CollectionOut[];
+  initialCollection?: string;
   initial?: StartingData;
   initialSource?: string;
   savedQuestion?: QuestionOut;
+  renderVisualization: VisualizationSlot;
   resume?: WorkspaceSnapshot;
   sqlPath: string;
 }) {
@@ -104,7 +107,6 @@ export function QueryWorkspace({
   const [baseline, setBaseline] = useState(
     () => resume?.baseline ?? draftKey(title, data, draft),
   );
-  const dirty = draftKey(title, data, draft) !== baseline;
   const workspaceTop = useRef<HTMLElement>(null);
   const [picker, showPicker] = useState(false);
   const [switchTo, setSwitchTo] = useState<StartingData>();
@@ -112,15 +114,22 @@ export function QueryWorkspace({
   const [collapsed, collapse] = useState(false);
   const [sql, setSql] = useState<CompileRequest>();
   const [save, showSave] = useState(false);
-  const [viz, setViz] = useState<VisualizationInput>();
+  const [viz, setViz] = useState(false);
   const execution = useExecution();
-  const { leaving, blocker } = useDraftNavigation(dirty, !!execution.running);
 
   const lastResult = execution.result ?? resume?.result;
   const result =
     lastResult && sources.some((s) => s.id === lastResult.query.data_source_id)
       ? lastResult
       : undefined;
+  const visualization = useQuestionVisualization(
+    saved,
+    result,
+    resume?.visualization,
+  );
+  const dirty =
+    draftKey(title, data, draft) !== baseline || visualization.dirty;
+  const { leaving, blocker } = useDraftNavigation(dirty, !!execution.running);
   const allowed = data && sources.some((s) => s.id === data.source.id);
   const sqlGrant =
     data &&
@@ -219,6 +228,7 @@ export function QueryWorkspace({
       saved,
       result,
       baseline,
+      visualization: visualization.draft,
     };
     client.setQueryDefaults(["question-transfer"], { gcTime: 30 * 60_000 });
     const transfer: Transfer = {
@@ -241,7 +251,11 @@ export function QueryWorkspace({
   return (
     <main
       ref={workspaceTop}
-      className="mx-auto min-w-0 max-w-[1120px] space-y-4 p-5 md:p-6"
+      className={
+        viz
+          ? "flex min-h-[calc(100dvh-var(--header-height))] min-w-0 flex-col"
+          : "mx-auto min-w-0 max-w-[1120px] space-y-4 p-5 md:p-6"
+      }
     >
       <QuestionToolbar
         title={title}
@@ -272,7 +286,12 @@ export function QueryWorkspace({
         )}
         <Button
           variant="outline"
-          disabled={!query || stale || !!execution.running}
+          disabled={
+            !query ||
+            stale ||
+            !!execution.running ||
+            (visualization.dirty && !visualization.payload)
+          }
           onClick={() => showSave(true)}
         >
           <Save />
@@ -287,135 +306,157 @@ export function QueryWorkspace({
         </Button>
       </QuestionToolbar>
 
-      {[...new Set(errors)].length > 0 && (
-        <Alert tone="danger">
-          <div className="flex flex-wrap gap-2">
-            <strong>{l("invalid")}</strong>
-            {[...new Set(errors)].map((section) => (
-              <button
-                key={section}
-                type="button"
-                className="underline"
-                onClick={() => {
-                  const step = document.getElementById("qb-" + section);
-                  step?.scrollIntoView({ block: "center" });
-                  step
-                    ?.querySelector<HTMLElement>("input, select, button")
-                    ?.focus({ preventScroll: true });
-                }}
-              >
-                {l(section)}
-              </button>
-            ))}
-          </div>
-        </Alert>
+      {viz &&
+        renderVisualization({
+          ...visualization,
+          title,
+          result,
+          stale,
+          failure: failure?.error,
+          running: !!execution.running,
+          cancel:
+            execution.running && !execution.cancel
+              ? () => void execution.stop()
+              : undefined,
+          canRun: !!data && !execution.running,
+          run: () => void run(),
+          close: () => setViz(false),
+        })}
+      {!viz && !result && data && (
+        <Button variant="outline" onClick={() => setViz(true)}>
+          {l("visualize")}
+        </Button>
       )}
-      {!data && (
-        <section className="max-w-4xl space-y-4 rounded-lg border bg-surface p-5">
-          <h2 className="text-lg font-semibold">{l("starting")}</h2>
-          <SourcePicker
-            sources={sources}
-            user={user}
-            initial={initialSource}
-            exclude={saved?.id}
-            select={choose}
-          />
-        </section>
-      )}
-      {data && draft && (
-        <div className="grid min-w-0 items-start gap-4">
-          <div className="min-w-0 space-y-3">
-            <section
-              id="qb-source"
-              className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border bg-surface p-4"
-            >
-              <Database className="size-4 shrink-0 text-primary" />
-              <h2 className="font-semibold">{l("source")}</h2>
-              <span
-                title={data.label}
-                className="min-w-0 flex-1 truncate font-mono"
-              >
-                {data.label}
-              </span>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => showPicker(true)}
-              >
-                {l("change")}
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => collapse(!collapsed)}
-              >
-                {l(collapsed ? "configure" : "hide")}
-              </Button>
-              {errors.includes("source") && (
-                <p className="w-full text-destructive">{l("invalidStep")}</p>
-              )}
-            </section>
-            {!collapsed && (
-              <Configuration
-                key={data.spec.table_id ?? data.spec.question_id}
-                data={data}
-                draft={draft}
-                change={setDraft}
-                errors={errors}
-                user={user.id}
-              />
-            )}
-          </div>
-          <div className="min-w-0 space-y-3">
-            {execution.running && (
-              <div className="space-y-3 rounded-lg border bg-surface p-5">
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2"
-                  role="status"
+      <div hidden={viz} className="space-y-4">
+        {[...new Set(errors)].length > 0 && (
+          <Alert tone="danger">
+            <div className="flex flex-wrap gap-2">
+              <strong>{l("invalid")}</strong>
+              {[...new Set(errors)].map((section) => (
+                <button
+                  key={section}
+                  type="button"
+                  className="underline"
+                  onClick={() => {
+                    const step = document.getElementById("qb-" + section);
+                    step?.scrollIntoView({ block: "center" });
+                    step
+                      ?.querySelector<HTMLElement>("input, select, button")
+                      ?.focus({ preventScroll: true });
+                  }}
                 >
-                  <b>{l("running")}</b>
-                  <Elapsed
-                    key={execution.running.id}
-                    started={execution.running.started}
-                  />
-                </div>
-                {execution.cancel ? (
-                  <p role="status">{l(execution.cancel)}</p>
-                ) : (
-                  <Button
-                    variant="outline"
-                    onClick={() => void execution.stop()}
-                  >
-                    {l("cancelRequest")}
-                  </Button>
-                )}
-              </div>
-            )}
-            {execution.completed && <Alert tone="info">{l("completed")}</Alert>}
-            {failure && (
-              <div className="space-y-1">
-                <Problem
-                  error={failure.error}
-                  retry={query ? () => void run() : undefined}
-                />
-                <p className="wrap-anywhere px-1 font-mono text-xs text-muted-foreground">
-                  {l("execution")} {failure.id}
-                </p>
-              </div>
-            )}
-            <Results
-              result={result}
-              stale={stale}
-              run={() => void run()}
-              busy={!!execution.running}
-              visualize={() => {
-                if (result)
-                  setViz({ title, execution: result, question: saved });
-              }}
+                  {l(section)}
+                </button>
+              ))}
+            </div>
+          </Alert>
+        )}
+        {!data && (
+          <section className="max-w-4xl space-y-4 rounded-lg border bg-surface p-5">
+            <h2 className="text-lg font-semibold">{l("starting")}</h2>
+            <SourcePicker
+              sources={sources}
+              user={user}
+              initial={initialSource}
+              exclude={saved?.id}
+              select={choose}
             />
+          </section>
+        )}
+        {data && draft && (
+          <div className="grid min-w-0 items-start gap-4">
+            <div className="min-w-0 space-y-3">
+              <section
+                id="qb-source"
+                className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border bg-surface p-4"
+              >
+                <Database className="size-4 shrink-0 text-primary" />
+                <h2 className="font-semibold">{l("source")}</h2>
+                <span
+                  title={data.label}
+                  className="min-w-0 flex-1 truncate font-mono"
+                >
+                  {data.label}
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => showPicker(true)}
+                >
+                  {l("change")}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => collapse(!collapsed)}
+                >
+                  {l(collapsed ? "configure" : "hide")}
+                </Button>
+                {errors.includes("source") && (
+                  <p className="w-full text-destructive">{l("invalidStep")}</p>
+                )}
+              </section>
+              {!collapsed && (
+                <Configuration
+                  key={data.spec.table_id ?? data.spec.question_id}
+                  data={data}
+                  draft={draft}
+                  change={setDraft}
+                  errors={errors}
+                  user={user.id}
+                />
+              )}
+            </div>
+            <div className="min-w-0 space-y-3">
+              {execution.running && (
+                <div className="space-y-3 rounded-lg border bg-surface p-5">
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-2"
+                    role="status"
+                  >
+                    <b>{l("running")}</b>
+                    <Elapsed
+                      key={execution.running.id}
+                      started={execution.running.started}
+                    />
+                  </div>
+                  {execution.cancel ? (
+                    <p role="status">{l(execution.cancel)}</p>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      onClick={() => void execution.stop()}
+                    >
+                      {l("cancelRequest")}
+                    </Button>
+                  )}
+                </div>
+              )}
+              {execution.completed && (
+                <Alert tone="info">{l("completed")}</Alert>
+              )}
+              {failure && (
+                <div className="space-y-1">
+                  <Problem
+                    error={failure.error}
+                    retry={query ? () => void run() : undefined}
+                  />
+                  <p className="wrap-anywhere px-1 font-mono text-xs text-muted-foreground">
+                    {l("execution")} {failure.id}
+                  </p>
+                </div>
+              )}
+              <Results
+                result={result}
+                stale={stale}
+                run={() => void run()}
+                busy={!!execution.running}
+                visualize={() => setViz(true)}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
       <Dialog open={picker} onOpenChange={showPicker}>
         <DialogContent className="sm:max-w-3xl">
           <DialogTitle>{l("starting")}</DialogTitle>
@@ -469,20 +510,20 @@ export function QueryWorkspace({
           title={title}
           saved={saved}
           query={query}
+          visualization={visualization.payload}
           user={user}
           collections={collections}
+          initialCollection={initialCollection}
           close={() => showSave(false)}
           success={(item) => {
             setSaved(item);
+            visualization.accept();
             setTitle(item.name);
             setBaseline(draftKey(item.name, data, draft));
             showSave(false);
             toast.success(l("saved"));
           }}
         />
-      )}
-      {viz && (
-        <VisualizationPreview value={viz} close={() => setViz(undefined)} />
       )}
       <DiscardDraft blocker={blocker} />
     </main>

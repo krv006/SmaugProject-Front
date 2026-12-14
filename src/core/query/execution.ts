@@ -35,10 +35,6 @@ export function useExecution<Q extends AnalyticalQuery = CompileRequest>() {
     mutationFn: ({ query, id }: { query: Q; id: string }) =>
       runQuery({ ...queryBody(query), execution_id: id }),
   });
-  const cancellation = useMutation({
-    mutationFn: (id: string) => cancelQuery(id),
-    retry: false,
-  });
   const requested = useRef<string>();
   async function run(query: Q, selection?: { editorText: string }) {
     if (active.current) return;
@@ -78,22 +74,32 @@ export function useExecution<Q extends AnalyticalQuery = CompileRequest>() {
     if (!id || requested.current === id) return;
     requested.current = id;
     setCancel("cancelling");
-    // The synchronous run registers on the server before it can be cancelled.
-    // Retry registration races only, with bounded waits and a terminal check after each.
-    for (const delay of [0, 200, 500, 900]) {
-      if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
-      if (active.current !== id) return;
-      try {
-        await cancellation.mutateAsync(id);
-        if (active.current === id) setCancel("accepted");
-        return;
-      } catch (error) {
-        if (active.current !== id) return;
-        if (terminalStatus(error, 404) && delay !== 900) continue;
-        setCancel(terminalStatus(error, 409) ? "terminal" : "cancelFailed");
-        return;
-      }
-    }
+    const status = await requestQueryCancellation(
+      id,
+      () => active.current === id,
+    );
+    if (status && active.current === id) setCancel(status);
   }
   return { run, stop, result, running, cancel, completed, failure };
+}
+
+// A synchronous analytical request can still be registering when Cancel is pressed.
+export async function requestQueryCancellation(
+  id: string,
+  isActive: () => boolean,
+) {
+  for (const delay of [0, 200, 500, 900]) {
+    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+    if (!isActive()) return;
+    try {
+      await cancelQuery(id);
+      return "accepted" as const;
+    } catch (error) {
+      if (!isActive()) return;
+      if (terminalStatus(error, 404) && delay !== 900) continue;
+      return terminalStatus(error, 409)
+        ? ("terminal" as const)
+        : ("cancelFailed" as const);
+    }
+  }
 }

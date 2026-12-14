@@ -133,6 +133,9 @@ async function setup(page: Page, role: Role = "admin", locale: Locale = "en") {
     wide: false,
     schemaWait: Promise.resolve(),
     noSources: false,
+    visualizationResult: undefined as
+      Pick<RunOut, "columns" | "rows" | "suggested_viz"> | undefined,
+    updated: undefined as QuestionOut | undefined,
   };
   await page.route("**/api/v1/**", async (route) => {
     const path = new URL(route.request().url()).pathname.slice(8);
@@ -202,10 +205,12 @@ async function setup(page: Page, role: Role = "admin", locale: Locale = "en") {
     if (path.includes("city") && path.endsWith("values"))
       return send({ column_id: "city", values: ["Toshkent", "Samarqand", ""] });
     if (path === "questions" && method === "GET") return send([saved]);
-    if (path === "questions/daily" && method === "GET") return send(saved);
+    if (path === "questions/daily" && method === "GET")
+      return send(state.updated ?? saved);
     if (path === "questions" || path === "questions/daily") {
       const body = route.request().postDataJSON();
       state.saves.push(body);
+      if (method === "PATCH") state.updated = { ...saved, ...body };
       return send(
         {
           ...saved,
@@ -270,7 +275,15 @@ async function setup(page: Page, role: Role = "admin", locale: Locale = "en") {
         sql: null,
         suggested_viz: "bar",
       };
-      return send(payload);
+      return send(
+        state.visualizationResult
+          ? {
+              ...payload,
+              ...state.visualizationResult,
+              row_count: state.visualizationResult.rows.length,
+            }
+          : payload,
+      );
     }
     return send([]);
   });
@@ -405,9 +418,10 @@ test("typed conditions, grouped analytical query and outdated results", async ({
   await shot(page, "qb-15-results");
   await page.getByRole("button", { name: "Visualize", exact: true }).click();
   await expect(
-    page.getByRole("dialog").getByText("bar", { exact: true }),
+    page.getByRole("region", { name: "Visualization", exact: true }),
   ).toBeVisible(ready);
-  await page.keyboard.press("Escape");
+  await expect(page.getByText("Suggested · Vertical Bar")).toBeVisible(ready);
+  await page.getByRole("button", { name: "Query", exact: true }).click();
   await page.getByRole("button", { name: "Edit query" }).click();
   await page.getByLabel("Row limit").fill("500");
   await expect(
@@ -517,7 +531,9 @@ test("imported context, permission-filtered save, edit, and unsaved guard", asyn
   page,
 }) => {
   const api = await setup(page, "analyst");
-  await page.goto("/questions/new?source=files&table=imported");
+  await page.goto(
+    "/questions/new?source=files&table=imported&collection=editable",
+  );
   await expect(
     step(page, "source").getByText("uploads.imported_sales"),
   ).toBeVisible(ready);
@@ -537,9 +553,9 @@ test("imported context, permission-filtered save, edit, and unsaved guard", asyn
   await expect(
     save.getByRole("option", { name: "Read only reports" }),
   ).toHaveCount(0);
-  await save
-    .getByRole("combobox", { name: "Destination collection" })
-    .selectOption("editable");
+  await expect(
+    save.getByRole("combobox", { name: "Destination collection" }),
+  ).toHaveValue("editable");
   await save.getByLabel(/Cache lifetime/).fill("0");
   await shot(page, "qb-19-save");
   await save
@@ -666,4 +682,399 @@ test("Global New and Data Explorer enter the same Questions workspace", async ({
       (request) => request === "GET data-sources/sales/schema",
     ).length,
   ).toBeLessThanOrEqual(3);
+});
+
+const vizShot = (page: Page, name: string) =>
+  page.screenshot({
+    path: "test-results/visualization/" + name + ".png",
+    animations: "disabled",
+  });
+
+const vizColumns: RunOut["columns"] = [
+  { name: "region", type: "category" },
+  { name: "period", type: "date" },
+  { name: "revenue", type: "number" },
+  { name: "target", type: "number" },
+];
+
+const vizRows = [
+  ["Toshkent", "2026-01-01", 18900, 20000],
+  ["Samarqand", "2026-02-01", 14000, 16000],
+  ["Buxoro", "2026-03-01", 9800, 12000],
+  ["Farg‘ona", "2026-04-01", 16600, 17000],
+];
+
+const visualize = (page: Page) =>
+  page.getByRole("button", { name: "Visualize", exact: true }).click();
+const chooseViz = async (page: Page, variant: string) => {
+  await page
+    .getByRole("button", { name: "Choose visualization", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: new RegExp("^" + variant + "(?: |$)") })
+    .click();
+};
+const chooseTab = (page: Page, tab: string) =>
+  page.getByRole("button", { name: tab, exact: true }).click();
+
+test("visualization variants, formatting, expanded canvas and table configuration", async ({
+  page,
+}) => {
+  const api = await setup(page);
+  api.visualizationResult = {
+    columns: vizColumns,
+    rows: vizRows,
+    suggested_viz: "bar",
+  };
+  await page.goto(context);
+  await page.getByLabel("Question name").fill("Regional revenue");
+  await visualize(page);
+  await expect(
+    page.getByText("Run the query to preview its results."),
+  ).toBeVisible(ready);
+  await page
+    .getByRole("button", { name: "Run Query", exact: true })
+    .last()
+    .click();
+  await expect(page.locator("canvas").first()).toBeVisible(ready);
+  await vizShot(page, "viz-01-workspace");
+  await page
+    .getByRole("button", { name: "Choose visualization", exact: true })
+    .click();
+  await vizShot(page, "viz-02-picker");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Table", exact: true })
+    .click();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await vizShot(page, "viz-03-table");
+  const revenue = page
+    .locator("details")
+    .filter({ has: page.locator("summary", { hasText: /^revenue$/ }) });
+  await revenue.locator("summary").click();
+  await revenue.getByLabel("Display label").fill("Actual revenue");
+  await revenue.getByLabel("Alignment").selectOption("center");
+  await revenue.getByLabel("Conditional color").check();
+  await revenue.getByLabel("Threshold").fill("15000");
+  await revenue.getByRole("button", { name: "Move up" }).click();
+  await expect(
+    page.getByRole("columnheader", { name: "Actual revenue" }),
+  ).toBeVisible();
+  await vizShot(page, "viz-04-table-columns");
+  for (const [variant, id] of [
+    ["Vertical Bar", "07"],
+    ["Horizontal Bar", "08"],
+    ["Stacked Bar", "09"],
+    ["Line", "10"],
+    ["Area", "11"],
+    ["Pie", "12"],
+    ["Donut", "13"],
+  ]) {
+    await chooseViz(page, variant);
+    await expect(page.locator("canvas").first()).toBeVisible(ready);
+    await vizShot(
+      page,
+      "viz-" + id + "-" + variant.toLowerCase().replaceAll(" ", "-"),
+    );
+  }
+  await chooseViz(page, "Pivot Table");
+  await expect(
+    page.getByRole("columnheader", { name: "2026-01-01" }),
+  ).toBeVisible();
+  await vizShot(page, "viz-14-pivot");
+  await page.getByLabel("Column dimension").selectOption("");
+  await expect(
+    page.getByText("Select distinct compatible dimensions."),
+  ).toBeVisible();
+  await vizShot(page, "viz-15-fields");
+  await chooseViz(page, "Line");
+  await chooseTab(page, "Display");
+  await page.getByLabel("Chart title").fill("Revenue trajectory");
+  await page.getByLabel("Y-axis label").fill("Revenue");
+  await page.getByLabel("Legend position").selectOption("top");
+  await vizShot(page, "viz-16-display");
+  await chooseTab(page, "Format");
+  await page.getByLabel("Currency suffix").fill(" UZS");
+  await page.getByLabel("Decimal precision").fill("0");
+  await page.getByLabel("Date format").selectOption("medium");
+  await vizShot(page, "viz-17-format");
+  await chooseTab(page, "Display");
+  await page.getByText("Series colors", { exact: true }).click();
+  await page.getByLabel("Color palette").selectOption("sequential");
+  await page.locator("input[type=color]").fill("#365bd8");
+  await vizShot(page, "viz-18-colors");
+  await page.getByRole("button", { name: "Expand preview" }).click();
+  const chart = page.getByRole("dialog").locator("canvas").first();
+  await expect(chart).toBeVisible(ready);
+  await vizShot(page, "viz-19-expanded");
+  const box = await chart.boundingBox();
+  if (!box) throw new Error("Expanded preview has no bounds");
+  await page.mouse.move(box.x + box.width * 0.45, box.y + box.height * 0.35);
+  await vizShot(page, "viz-19-tooltip");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Collapse settings" }).click();
+  await expect(
+    page.getByRole("button", { name: "Visualization settings" }),
+  ).toBeVisible();
+  expect(api.runs).toHaveLength(1);
+});
+
+test("visualization incompatibility, revalidation, KPI edge states and stale preview", async ({
+  page,
+}) => {
+  const api = await setup(page);
+  api.visualizationResult = {
+    columns: vizColumns,
+    rows: vizRows,
+    suggested_viz: "pie",
+  };
+  await page.goto(context);
+  await run(page);
+  await visualize(page);
+  await chooseViz(page, "KPI");
+  await expect(
+    page.getByText("KPI requires one row and one numeric measure."),
+  ).toBeVisible();
+  await vizShot(page, "viz-21-incompatible");
+  await page.getByRole("button", { name: "Query", exact: true }).click();
+  await page.getByRole("button", { name: "Edit query" }).click();
+  await page.getByLabel("Row limit").fill("200");
+  await visualize(page);
+  await chooseViz(page, "Line");
+  await expect(page.getByText(/Outdated results/)).toBeVisible();
+  await vizShot(page, "viz-22-outdated");
+  await chooseViz(page, "KPI");
+  api.visualizationResult = {
+    columns: vizColumns,
+    rows: [["Toshkent", "2026-01-01", 350, 100]],
+    suggested_viz: "kpi",
+  };
+  await page.getByRole("button", { name: "Run Again", exact: true }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "350.00" }),
+  ).toBeVisible(ready);
+  await page.getByLabel("Previous-period measure").selectOption("3");
+  await expect(
+    page.getByText("Previous period · 100.00 · +250%"),
+  ).toBeVisible();
+  await vizShot(page, "viz-05-kpi");
+  api.visualizationResult.rows = [["Toshkent", "2026-01-01", -8, 100]];
+  await page
+    .getByRole("button", { name: "Run query", exact: true })
+    .first()
+    .click();
+  await expect(page.getByText("Negative", { exact: true })).toBeVisible(ready);
+  await vizShot(page, "viz-06-kpi-negative");
+  api.visualizationResult.rows = [["Toshkent", "2026-01-01", 0, 100]];
+  await page
+    .getByRole("button", { name: "Run query", exact: true })
+    .first()
+    .click();
+  await expect(page.getByText("Zero", { exact: true })).toBeVisible(ready);
+  await vizShot(page, "viz-06-kpi-zero");
+  api.visualizationResult.rows = [["Toshkent", "2026-01-01", null, 100]];
+  await page
+    .getByRole("button", { name: "Run query", exact: true })
+    .first()
+    .click();
+  await expect(page.getByText("Unavailable", { exact: true })).toBeVisible(
+    ready,
+  );
+  await vizShot(page, "viz-06-kpi-null");
+  api.visualizationResult.rows = [];
+  await page
+    .getByRole("button", { name: "Run query", exact: true })
+    .first()
+    .click();
+  await expect(page.getByText(/No rows to visualize/)).toBeVisible(ready);
+  await vizShot(page, "viz-20-empty");
+});
+
+test("saved visualization settings persist and reopen without an extra run on save", async ({
+  page,
+}) => {
+  const api = await setup(page);
+  api.visualizationResult = {
+    columns: vizColumns,
+    rows: vizRows,
+    suggested_viz: "bar",
+  };
+  await page.goto("/questions/daily/edit");
+  await run(page);
+  await visualize(page);
+  await chooseViz(page, "Donut");
+  await chooseTab(page, "Display");
+  await page.getByLabel("Chart title").fill("Actual revenue distribution");
+  await page
+    .getByRole("button", { name: "Save question", exact: true })
+    .click();
+  await vizShot(page, "viz-23-save");
+  await page
+    .getByRole("button", { name: "Update question", exact: true })
+    .click();
+  await expect
+    .poll(() => api.saves[0])
+    .toMatchObject({
+      viz_type: "pie",
+      viz_settings: {
+        version: 1,
+        variant: "donut",
+        display: { title: "Actual revenue distribution" },
+      },
+    });
+  expect(api.runs).toHaveLength(1);
+  await expect(page.getByRole("dialog")).toHaveCount(0, ready);
+  await page.reload();
+  await run(page);
+  await visualize(page);
+  await expect(
+    page.getByRole("heading", { name: "Actual revenue distribution" }),
+  ).toBeVisible(ready);
+  await expect(page.locator("canvas").first()).toBeVisible(ready);
+});
+
+for (const locale of ["uz", "ru"] as const) {
+  test("visualization dark 1280 " + locale, async ({ page }) => {
+    const api = await setup(page, "admin", locale);
+    api.visualizationResult = {
+      columns: vizColumns,
+      rows: vizRows,
+      suggested_viz: "line",
+    };
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto(context);
+    const name = locale === "uz" ? "Vizualizatsiya" : "Визуализация";
+    await page.getByRole("button", { name, exact: true }).click();
+    await page
+      .getByRole("button", {
+        name: locale === "uz" ? "So‘rovni bajarish" : "Выполнить запрос",
+        exact: true,
+      })
+      .last()
+      .click();
+    await expect(page.locator("canvas").first()).toBeVisible(ready);
+    await expect(
+      page.getByRole("heading", {
+        name:
+          locale === "uz"
+            ? "Vizualizatsiya sozlamalari"
+            : "Настройки визуализации",
+      }),
+    ).toBeVisible();
+    await vizShot(page, "viz-24-dark-1280-" + locale);
+  });
+}
+
+test("visualization keeps unknown settings and protects changed settings on navigation", async ({
+  page,
+}) => {
+  const api = await setup(page);
+  api.updated = {
+    ...saved,
+    viz_type: "line",
+    viz_settings: { version: 99, variant: "line", extra: "keep" },
+  };
+  api.visualizationResult = {
+    columns: vizColumns,
+    rows: vizRows,
+    suggested_viz: "line",
+  };
+  await page.goto("/questions/daily/edit");
+  await run(page);
+  await visualize(page);
+  await expect(
+    page.getByText(/Saved settings could not be read/),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("columnheader", { name: "region" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Save question", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Update question", exact: true })
+    .click();
+  await expect
+    .poll(() => api.saves[0]?.viz_settings)
+    .toEqual({ version: 99, variant: "line", extra: "keep" });
+  await expect(page.getByRole("dialog")).toHaveCount(0, ready);
+  await page
+    .getByRole("button", { name: "Reset settings", exact: true })
+    .first()
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Reset settings" })
+    .click();
+  await expect(page.locator("canvas").first()).toBeVisible(ready);
+  await page.getByRole("link", { name: "Home", exact: true }).click();
+  await expect(
+    page.getByRole("dialog").getByText("Discard changes?"),
+  ).toBeVisible(ready);
+  await vizShot(page, "viz-23-unsaved");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Cancel" })
+    .click();
+  await expect(page.locator("canvas").first()).toBeVisible();
+  expect(api.saves).toHaveLength(1);
+});
+
+test("visualization loading, lazy chart module and canvas failure recovery", async ({
+  page,
+}) => {
+  const api = await setup(page);
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: unknown[]
+    ) {
+      if (document.documentElement.dataset.failVizCanvas) return null;
+      return Reflect.apply(getContext, this, args);
+    } as typeof getContext;
+  });
+  api.visualizationResult = {
+    columns: vizColumns,
+    rows: vizRows,
+    suggested_viz: "table",
+  };
+  let resolveRun = () => {};
+  api.wait = new Promise<void>((resolve) => {
+    resolveRun = resolve;
+  });
+  const chartRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/echarts-preview|[/.]echarts[_-]/.test(request.url()))
+      chartRequests.push(request.url());
+  });
+  await page.goto(context);
+  await visualize(page);
+  await page
+    .getByRole("button", { name: "Run Query", exact: true })
+    .last()
+    .click();
+  await expect(
+    page.getByText("Query running…", { exact: true }).last(),
+  ).toBeVisible(ready);
+  await vizShot(page, "viz-20-loading");
+  resolveRun();
+  await expect(page.getByRole("columnheader", { name: "region" })).toBeVisible(
+    ready,
+  );
+  expect(chartRequests).toHaveLength(0);
+  await page.evaluate(() => {
+    document.documentElement.dataset.failVizCanvas = "true";
+  });
+  await chooseViz(page, "Vertical Bar");
+  await expect(page.getByText("Chart failed to render.")).toBeVisible(ready);
+  await vizShot(page, "viz-20-render-failure");
+  await page.evaluate(() => {
+    delete document.documentElement.dataset.failVizCanvas;
+  });
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.locator("canvas").first()).toBeVisible(ready);
+  expect(api.runs).toHaveLength(1);
 });

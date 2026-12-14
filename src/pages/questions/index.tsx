@@ -1,8 +1,6 @@
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Link,
-  generatePath,
   useLocation,
   useOutletContext,
   useParams,
@@ -21,16 +19,50 @@ import {
   transferKey,
   type Transfer,
 } from "@/modules/query-builder";
-import { readQuestion } from "@/shared/api";
-import { Button } from "@/shared/ui/button";
+import { readCollection, readQuestion, type CollectionOut } from "@/shared/api";
 import { Problem, useSchema } from "@/core/query";
+import type { VisualizationSlot } from "@/core/query";
+const VisualizationWorkspace = lazy(async () => ({
+  default: (await import("@/modules/visualization")).VisualizationWorkspace,
+}));
+
+const renderVisualization: VisualizationSlot = (props) => (
+  <Suspense fallback={<VisualizationLoading />}>
+    <VisualizationWorkspace {...props} />
+  </Suspense>
+);
+function VisualizationLoading() {
+  const { t } = useTranslation();
+  return (
+    <p role="status" className="p-6">
+      {t("loading")}
+    </p>
+  );
+}
 const SqlWorkspace = lazy(async () => ({
   default: (await import("@/modules/sql-workspace")).SqlWorkspace,
 }));
 
-export default function QuestionPage({ fallback }: { fallback: ReactNode }) {
+export default function QuestionPage() {
   const nav = useOutletContext<Navigation>();
   const [params] = useSearchParams();
+  const collectionId = params.get("collection");
+  const destination = useQuery({
+    queryKey: ["collection", nav.user.id, collectionId],
+    queryFn: ({ signal }) => readCollection(collectionId!, { signal }),
+    enabled:
+      nav.route !== "questionEdit" &&
+      !!collectionId &&
+      /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(collectionId) &&
+      nav.collections.isSuccess &&
+      !nav.items.some((item) => item.id === collectionId),
+  });
+  const scoped =
+    destination.isSuccess &&
+    canEdit(nav.user, destination.data) &&
+    !nav.items.some((item) => item.id === collectionId)
+      ? [...nav.items, destination.data]
+      : nav.items;
   const location = useLocation();
   const client = useQueryClient();
   const { t } = useTranslation();
@@ -65,9 +97,11 @@ export default function QuestionPage({ fallback }: { fallback: ReactNode }) {
       >
         <SqlWorkspace
           key={location.key}
+          renderVisualization={renderVisualization}
           user={nav.user}
           sources={sources}
-          collections={nav.items}
+          collections={scoped}
+          initialCollection={params.get("collection") ?? undefined}
           initialSource={requested ?? undefined}
           initialSql={transfer?.value.sql}
           returnTo={transfer?.returnTo}
@@ -75,51 +109,16 @@ export default function QuestionPage({ fallback }: { fallback: ReactNode }) {
       </Suspense>
     );
   }
-  if (nav.route === "question")
-    return <QuestionEntry nav={nav} fallback={fallback} />;
-  return <BuilderEntry nav={nav} transfer={transfer} />;
-}
-
-function QuestionEntry({
-  nav,
-  fallback,
-}: {
-  nav: Navigation;
-  fallback: ReactNode;
-}) {
-  const { id } = useParams();
-  const { t } = useTranslation();
-  const question = useQuery({
-    queryKey: ["question-editor", nav.user.id, id],
-    queryFn: ({ signal }) => readQuestion(id!, { signal }),
-    enabled: !!id && nav.user.role !== "viewer" && nav.allowed.visual,
-  });
-  const item = question.isSuccess ? question.data : undefined;
-  return (
-    <>
-      {fallback}
-      {item &&
-        (item.mode === "builder" ? item.query_spec : item.sql) &&
-        canEdit(nav.user, item) &&
-        nav.sources.data?.some(
-          (s) =>
-            s.id === item.data_source_id && canQuery(nav.user, s, item.mode),
-        ) && (
-          <Button asChild variant="outline" className="mx-6">
-            <Link to={generatePath(paths.questionEdit, { id: item.id })}>
-              {t("questionEdit")}
-            </Link>
-          </Button>
-        )}
-    </>
-  );
+  return <BuilderEntry nav={nav} transfer={transfer} collections={scoped} />;
 }
 
 function BuilderEntry({
   nav,
   transfer,
+  collections,
 }: {
   nav: Navigation;
+  collections: CollectionOut[];
   transfer?: Transfer;
 }) {
   const { key } = useLocation();
@@ -171,9 +170,11 @@ function BuilderEntry({
   const workspace = (
     <QueryWorkspace
       key={key}
+      renderVisualization={renderVisualization}
       user={nav.user}
       sources={sources}
-      collections={nav.items}
+      collections={collections}
+      initialCollection={params.get("collection") ?? undefined}
       initial={initial}
       initialSource={source?.id}
       savedQuestion={item}
@@ -219,9 +220,11 @@ function BuilderEntry({
       >
         <SqlWorkspace
           key={key}
+          renderVisualization={renderVisualization}
           user={nav.user}
           sources={sqlSources}
-          collections={nav.items}
+          collections={collections}
+          initialCollection={params.get("collection") ?? undefined}
           initialSource={item.data_source_id ?? undefined}
           initialSql={item.sql}
           savedQuestion={item}
