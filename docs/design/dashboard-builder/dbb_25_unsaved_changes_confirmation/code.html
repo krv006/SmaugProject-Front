@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBB-25 — Unsaved Changes Confirmation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-semibold">Editing</span>
+        <span class="font-semibold text-[14px] text-[#18181B]">Sales Overview Dashboard</span>
+        <span class="px-2 py-0.5 rounded bg-[#FFFBEB] text-[#92400E] text-[11px] font-medium">Unsaved changes</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium whitespace-nowrap shrink-0">Cancel</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] whitespace-nowrap shrink-0">Save</button>
+      </div>
+    </header>
+    <main class="flex-1 p-5 bg-[#F7F8FA]"></main>
+  </div>
+
+  <!-- SYS-09 Unsaved Changes Confirmation Modal -->
+  <div class="fixed inset-0 bg-[#18181B]/45 flex items-center justify-center p-4 z-40">
+    <div role="dialog" aria-modal="true" aria-labelledby="sys09-title" class="w-full max-w-[540px] bg-white border border-[#E4E4E7] rounded-[10px] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#D97706]"></span>
+          <h2 id="sys09-title" class="font-semibold text-[15px] text-[#18181B]">Unsaved Dashboard Changes</h2>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#63636E] text-[11px] font-medium">SYS-09</span>
+      </div>
+
+      <div class="p-5 space-y-3">
+        <p class="text-[13px] text-[#52525B] text-balance">
+          You have unsaved layout, card, and filter mapping edits on <strong class="text-[#18181B]">Sales Overview Dashboard</strong>. Leaving now or opening a Saved Question will discard these changes unless you save first.
+        </p>
+        <div class="p-3 rounded-[6px] bg-[#FFFBEB] border border-[#FDE68A] text-[12px] text-[#92400E]">
+          Pending edits: 2 card positions resized, 1 filter mapping updated.
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-[#F7F8FA] border-t border-[#E4E4E7] flex items-center justify-between gap-2">
+        <button class="h-[34px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[12.5px] font-medium text-[#18181B] whitespace-nowrap shrink-0">Continue Editing</button>
+        <div class="flex items-center gap-2">
+          <button class="h-[34px] px-3 rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] text-[12.5px] font-medium whitespace-nowrap shrink-0">Discard Changes</button>
+          <button class="h-[34px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white text-[12.5px] font-medium whitespace-nowrap shrink-0">Save &amp; Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

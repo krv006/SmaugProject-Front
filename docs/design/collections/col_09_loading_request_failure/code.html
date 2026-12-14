@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COL-09 — Loading &amp; Request Failure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sidebar Preserved + Tree Loading Skeleton -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Questions</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5 flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase text-[#63636E]">Collections</span>
+          <span class="text-[10.5px] text-[#63636E]">Loading</span>
+        </div>
+        <div class="px-2 space-y-2">
+          <div class="h-[24px] rounded bg-[#F4F4F5] w-full"></div>
+          <div class="h-[24px] rounded bg-[#F4F4F5] w-4/5 ml-3"></div>
+          <div class="h-[24px] rounded bg-[#F4F4F5] w-3/4 ml-3"></div>
+          <div class="h-[24px] rounded bg-[#F4F4F5] w-5/6"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Collections</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Sales &amp; Distribution</span>
+      </nav>
+      <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white font-medium text-[12.5px]">Retry</button>
+    </header>
+
+    <main class="flex-1 p-6 overflow-y-auto">
+      <div class="max-w-[1140px] mx-auto space-y-5">
+        <!-- Independent Content Request Failure Banner (Navigation Remains Accessible) -->
+        <div role="alert" class="bg-white border border-[#FECACA] rounded-[8px] p-5 flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#FEF2F2] text-[#B91C1C] font-mono text-[11px] font-semibold">503 · Partial Request Failure</span>
+              <span class="font-mono text-[11px] text-[#63636E]">req_col_84f1a</span>
+            </div>
+            <h1 class="text-[15px] font-semibold text-[#18181B]">Unable to load Collection contents</h1>
+            <p class="text-[12.5px] text-[#52525B] text-balance">The Collection tree and primary navigation remain available. Retry loading items for Sales &amp; Distribution.</p>
+          </div>
+          <button class="h-[34px] px-4 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[12.5px] whitespace-nowrap shrink-0">Retry Request</button>
+        </div>
+
+        <!-- Content Table Skeleton Placeholder -->
+        <div class="bg-white border border-[#E4E4E7] rounded-[8px] overflow-hidden">
+          <div class="h-[36px] bg-[#F7F8FA] border-b border-[#E4E4E7] px-4 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase text-[#63636E]">Content Loading Skeleton</span>
+          </div>
+          <div class="divide-y divide-[#E4E4E7] p-4 space-y-3">
+            <div class="grid grid-cols-4 gap-4 items-center">
+              <div class="h-4 rounded bg-[#F4F4F5] col-span-2"></div>
+              <div class="h-4 rounded bg-[#F4F4F5]"></div>
+              <div class="h-4 rounded bg-[#F4F4F5]"></div>
+            </div>
+            <div class="grid grid-cols-4 gap-4 items-center pt-3">
+              <div class="h-4 rounded bg-[#F4F4F5] col-span-2"></div>
+              <div class="h-4 rounded bg-[#F4F4F5]"></div>
+              <div class="h-4 rounded bg-[#F4F4F5]"></div>
+            </div>
+            <div class="grid grid-cols-4 gap-4 items-center pt-3">
+              <div class="h-4 rounded bg-[#F4F4F5] col-span-2"></div>
+              <div class="h-4 rounded bg-[#F4F4F5]"></div>
+              <div class="h-4 rounded bg-[#F4F4F5]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

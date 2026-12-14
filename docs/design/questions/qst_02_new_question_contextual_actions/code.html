@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QST-02 — New Question &amp; Contextual Actions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col relative">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0 relative">
+      <span class="font-semibold text-[14px] text-[#18181B]">Questions</span>
+      <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">+ New Question ▾</button>
+
+      <!-- New Question Dropdown -->
+      <div class="absolute right-5 top-[48px] w-[264px] bg-white border border-[#E4E4E7] rounded-[8px] shadow-xl p-1.5 z-20 space-y-1">
+        <a href="#" class="block p-2.5 rounded-[6px] hover:bg-[#EEF2FF]">
+          <div class="font-semibold text-[13px] text-[#18181B]">Visual Question</div>
+          <div class="text-[11.5px] text-[#52525B]">No-code query builder over permitted tables</div>
+        </a>
+        <a href="#" class="block p-2.5 rounded-[6px] hover:bg-[#EEF2FF]">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[13px] text-[#18181B]">SQL Question</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#166534] text-[10.5px] font-medium">sql grant</span>
+          </div>
+          <div class="text-[11.5px] text-[#52525B]">Monaco SQL editor for read-only SELECT</div>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="max-w-[1140px] mx-auto space-y-4">
+        <h1 class="text-[20px] font-semibold text-[#18181B]">Saved Questions</h1>
+        <div class="bg-white border border-[#E4E4E7] rounded-[8px] relative">
+          <table class="w-full border-collapse text-left text-[12.5px]">
+            <thead class="bg-[#F7F8FA] border-b border-[#E4E4E7]">
+              <tr class="h-[36px] text-[11px] font-semibold uppercase text-[#52525B]">
+                <th class="px-4">Question</th><th class="px-4">Type</th><th class="px-4">Collection</th><th class="px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7]">
+              <tr class="h-[44px] bg-[#EEF2FF]/35">
+                <td class="px-4 font-medium">Monthly Revenue &amp; YoY Delta</td>
+                <td class="px-4">SQL</td>
+                <td class="px-4 text-[#52525B]">Finance Analytics</td>
+                <td class="px-4 text-right"><button class="h-[28px] px-2 rounded bg-[#EEF2FF] text-[#4F46E5] font-semibold">⋯</button></td>
+              </tr>
+              <tr class="h-[44px]">
+                <td class="px-4 font-medium">Q4 Net Revenue (UZS)</td>
+                <td class="px-4">Visual</td>
+                <td class="px-4 text-[#52525B]">Executive KPIs</td>
+                <td class="px-4 text-right"><button class="h-[28px] px-2 rounded text-[#52525B]">⋯</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Contextual Row Action Menu -->
+          <div class="absolute right-4 top-[84px] w-[228px] bg-white border border-[#E4E4E7] rounded-[8px] shadow-xl p-1.5 z-20 text-[12.5px] space-y-0.5">
+            <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5] font-medium">Open Question</a>
+            <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5]">Edit Query &amp; Visualization</a>
+            <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5]">Rename &amp; Edit Metadata</a>
+            <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5]">Duplicate (Save as New)</a>
+            <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5]">Move to Collection…</a>
+            <div class="my-1 border-t border-[#E4E4E7]"></div>
+            <a href="#" class="flex items-center justify-between px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5] text-[#52525B]">
+              <span>Add to Dashboard</span>
+              <span class="text-[10.5px] px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#63636E]">Next phase</span>
+            </a>
+            <div class="my-1 border-t border-[#E4E4E7]"></div>
+            <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#FEE2E2] text-[#DC2626] font-medium">Delete Question</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

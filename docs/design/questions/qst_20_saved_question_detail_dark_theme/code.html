@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QST-20 — Saved Question Detail Dark Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #111113; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-[#18181B] border-r border-[#2C2C30] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#2C2C30] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#818CF8] flex items-center justify-center text-[#111113]">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#F4F4F5]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#818CF8]/15 text-[#818CF8] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Dark App Header -->
+    <header class="h-[52px] bg-[#18181B] border-b border-[#2C2C30] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#A1A1AA]">
+        <span>Questions</span><span>/</span><span>Finance Analytics</span><span>/</span><span class="font-semibold text-[#F4F4F5]">Monthly Revenue &amp; YoY Delta</span>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] font-medium text-[12.5px]">Info</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] font-medium text-[12.5px]">Refresh</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#818CF8] text-[#111113] font-semibold text-[12.5px]">Edit Question</button>
+      </div>
+    </header>
+
+    <!-- Dark Question Metadata Bar -->
+    <div class="bg-[#18181B] border-b border-[#2C2C30] px-5 py-3 flex items-center justify-between gap-4 shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-[16px] font-semibold text-[#F4F4F5] truncate">Monthly Revenue &amp; YoY Delta</h1>
+          <span class="px-2 py-0.5 rounded bg-[#818CF8]/15 text-[#818CF8] text-[11px] font-medium">SQL</span>
+          <span class="px-2 py-0.5 rounded bg-[#14532D] text-[#86EFAC] text-[11px] font-medium">Cached · 15m TTL</span>
+        </div>
+        <p class="text-[12px] text-[#A1A1AA] mt-0.5">Net UZS revenue grouped by month and region excluding refunded orders.</p>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex items-center gap-1 bg-[#111113] border border-[#2C2C30] p-0.5 rounded-[6px] text-[12px]">
+          <button class="h-[26px] px-2.5 rounded-[4px] bg-[#27272A] text-[#818CF8] font-semibold">Chart</button>
+          <button class="h-[26px] px-2.5 rounded-[4px] text-[#A1A1AA] font-medium">Table</button>
+        </div>
+        <button class="h-[30px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[12px] font-medium">Export CSV</button>
+        <button class="h-[30px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[12px] font-medium">Export XLSX</button>
+        <button class="h-[30px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] text-[#F4F4F5] text-[12px] font-medium">⋯</button>
+      </div>
+    </div>
+
+    <!-- Dark Visualization Workspace -->
+    <main class="flex-1 p-5 flex flex-col bg-[#111113]">
+      <div class="flex-1 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-[12px] text-[#A1A1AA]">
+          <span class="tabular-nums"><strong class="text-[#F4F4F5]">18 rows</strong> · 184 ms · Last run 14.12.2026 09:20</span>
+          <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1.5 text-[#F4F4F5]"><span class="w-2.5 h-2.5 rounded-full bg-[#818CF8]"></span>Tashkent</span>
+            <span class="flex items-center gap-1.5 text-[#F4F4F5]"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>Samarqand</span>
+            <span class="flex items-center gap-1.5 text-[#F4F4F5]"><span class="w-2.5 h-2.5 rounded-full bg-[#2DD4BF]"></span>Buxoro</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 1040 340" class="w-full h-[360px]">
+          <g stroke="#2C2C30" stroke-dasharray="3 3">
+            <line x1="64" y1="30" x2="1000" y2="30"></line><line x1="64" y1="105" x2="1000" y2="105"></line><line x1="64" y1="180" x2="1000" y2="180"></line><line x1="64" y1="255" x2="1000" y2="255"></line>
+          </g>
+          <line x1="64" y1="300" x2="1000" y2="300" stroke="#3F3F46"></line>
+          <g fill="#A1A1AA" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">
+            <text x="56" y="34">400M</text><text x="56" y="109">300M</text><text x="56" y="184">200M</text><text x="56" y="259">100M</text><text x="56" y="304">0</text>
+          </g>
+          <polyline fill="none" stroke="#818CF8" stroke-width="2.75" points="100,150 280,130 460,96 640,112 820,70 980,50"></polyline>
+          <polyline fill="none" stroke="#38BDF8" stroke-width="2.75" points="100,224 280,210 460,192 640,198 820,174 980,160"></polyline>
+          <polyline fill="none" stroke="#2DD4BF" stroke-width="2.75" points="100,264 280,256 460,248 640,252 820,238 980,226"></polyline>
+          <g fill="#A1A1AA" font-size="11.5" text-anchor="middle">
+            <text x="100" y="324">Jan 2026</text><text x="280" y="324">Feb 2026</text><text x="460" y="324">Mar 2026</text><text x="640" y="324">Apr 2026</text><text x="820" y="324">May 2026</text><text x="980" y="324">Jun 2026</text>
+          </g>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

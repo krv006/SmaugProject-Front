@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COL-01 — Collections Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2 rounded-[6px]">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+      </a>
+      <button class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5]" aria-label="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5" aria-label="Primary">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Dashboards</a>
+      </nav>
+
+      <div>
+        <div class="px-2.5 pb-1.5 flex items-center justify-between">
+          <a href="#" class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#4F46E5]" aria-current="page">Collections</a>
+          <button class="w-5 h-5 rounded-[4px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5]" title="New collection">+</button>
+        </div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2 px-2.5 h-[28px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="truncate">Personal Collection</span>
+          </a>
+          <a href="#" class="flex items-center gap-1.5 px-2 h-[28px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"></path></svg>
+            <span class="truncate">Shared Collections</span>
+          </a>
+          <div class="ml-3.5 pl-2.5 border-l border-[#E4E4E7] space-y-0.5">
+            <a href="#" class="flex items-center px-2 h-[28px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5]"><span class="truncate">Finance Analytics</span></a>
+            <a href="#" class="flex items-center px-2 h-[28px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5]"><span class="truncate">Sales &amp; Distribution</span></a>
+            <a href="#" class="flex items-center px-2 h-[28px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5]"><span class="truncate">Ishlab chiqarish va ta’minot</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Data Explorer</a>
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-2 border-t border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] text-[#18181B] bg-[#F7F8FA] border border-[#E4E4E7] font-medium">
+        <span>Administration</span>
+        <span class="text-[10.5px] font-mono text-[#63636E]">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <span class="font-semibold text-[14px] text-[#18181B]">Collections</span>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button class="w-[220px] h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12.5px] text-[#63636E]">
+          <span>Search...</span>
+          <kbd class="font-mono text-[10px] bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[12.5px] whitespace-nowrap shrink-0">+ New Collection</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 overflow-y-auto">
+      <div class="max-w-[1140px] mx-auto space-y-5">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h1 class="text-[20px] font-semibold tracking-tight text-[#18181B]">Collections</h1>
+            <p class="text-[13px] text-[#52525B] mt-0.5">Organize saved Questions and Dashboards into your Personal Collection or authorized shared folders.</p>
+          </div>
+        </div>
+
+        <!-- Search Collections -->
+        <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3 flex items-center gap-3">
+          <input type="text" placeholder="Filter accessible Collections by name..." aria-label="Filter Collections" class="flex-1 h-[34px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]">
+          <select aria-label="Scope filter" class="h-[34px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[12.5px]">
+            <option selected>Scope: All Accessible</option>
+            <option>Shared Only</option>
+            <option>Editable Only</option>
+          </select>
+        </div>
+
+        <!-- Personal Collection Entry -->
+        <section class="space-y-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Personal Workspace</h2>
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] px-4 py-3 flex items-center justify-between gap-4 hover:bg-[#F7F8FA]">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <a href="#" class="font-semibold text-[13.5px] text-[#18181B] hover:text-[#4F46E5]">Personal Collection</a>
+                  <span class="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#52525B] text-[11px] font-medium">Private</span>
+                </div>
+                <p class="text-[12px] text-[#63636E] truncate">Your private workspace for exploratory Questions and draft Dashboards.</p>
+              </div>
+            </div>
+            <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[12px] font-medium whitespace-nowrap shrink-0">Open</button>
+          </div>
+        </section>
+
+        <!-- Shared Collections Table -->
+        <section class="space-y-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Shared Collections</h2>
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] overflow-x-auto">
+            <table class="w-full border-collapse text-left text-[12.5px]">
+              <thead class="bg-[#F7F8FA] border-b border-[#E4E4E7]">
+                <tr class="h-[36px] text-[11px] font-semibold uppercase text-[#52525B]">
+                  <th class="px-4">Collection</th>
+                  <th class="px-4">Description</th>
+                  <th class="px-4">Access</th>
+                  <th class="px-4">Updated</th>
+                  <th class="px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E4E4E7]">
+                <tr class="h-[46px] hover:bg-[#F7F8FA]">
+                  <td class="px-4 font-medium text-[#18181B]">
+                    <div class="flex items-center gap-2.5">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.75"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+                      <span>Finance Analytics</span>
+                    </div>
+                  </td>
+                  <td class="px-4 text-[#52525B]">Monthly revenue, P&amp;L, and regional margin reports.</td>
+                  <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-medium">Edit</span></td>
+                  <td class="px-4 font-mono tabular-nums text-[#63636E]">14.12.2026</td>
+                  <td class="px-4 text-right"><button aria-label="Collection actions" class="h-[28px] px-2 rounded hover:bg-[#E4E4E7] text-[#52525B]">⋯</button></td>
+                </tr>
+                <tr class="h-[46px] hover:bg-[#F7F8FA]">
+                  <td class="px-4 font-medium text-[#18181B]">
+                    <div class="flex items-center gap-2.5">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.75"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+                      <span>Sales &amp; Distribution</span>
+                    </div>
+                  </td>
+                  <td class="px-4 text-[#52525B]">Regional distributor quotas, order velocity, and SLA tracking.</td>
+                  <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-medium">Edit</span></td>
+                  <td class="px-4 font-mono tabular-nums text-[#63636E]">13.12.2026</td>
+                  <td class="px-4 text-right"><button aria-label="Collection actions" class="h-[28px] px-2 rounded hover:bg-[#E4E4E7] text-[#52525B]">⋯</button></td>
+                </tr>
+                <tr class="h-[46px] hover:bg-[#F7F8FA]">
+                  <td class="px-4 font-medium text-[#18181B]">
+                    <div class="flex items-center gap-2.5">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="1.75"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+                      <span>Ishlab chiqarish va ta’minot bo‘limi</span>
+                    </div>
+                  </td>
+                  <td class="px-4 text-[#52525B]">Zavodlar bo‘yicha kunlik ishlab chiqarish va ombor qoldiqlari.</td>
+                  <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#52525B] text-[11px] font-medium">View</span></td>
+                  <td class="px-4 font-mono tabular-nums text-[#63636E]">12.12.2026</td>
+                  <td class="px-4 text-right"><button aria-label="Collection actions" class="h-[28px] px-2 rounded hover:bg-[#E4E4E7] text-[#52525B]">⋯</button></td>
+                </tr>
+                <tr class="h-[46px] hover:bg-[#F7F8FA]">
+                  <td class="px-4 font-medium text-[#18181B]">
+                    <div class="flex items-center gap-2.5">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.75"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+                      <span>Финансовая аналитика Q1–Q2</span>
+                    </div>
+                  </td>
+                  <td class="px-4 text-[#52525B]">Сводные отчёты по расходам и маржинальности.</td>
+                  <td class="px-4"><span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-medium">Edit</span></td>
+                  <td class="px-4 font-mono tabular-nums text-[#63636E]">11.12.2026</td>
+                  <td class="px-4 text-right"><button aria-label="Collection actions" class="h-[28px] px-2 rounded hover:bg-[#E4E4E7] text-[#52525B]">⋯</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QST-12 — Execution Failure &amp; Unavailable Source</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <span class="font-semibold text-[14px] text-[#18181B]">Saved Question Execution Failures</span>
+      <span class="text-[12px] text-[#63636E]">Recoverable error states</span>
+    </header>
+
+    <main class="flex-1 p-6 grid grid-cols-2 gap-5">
+      <!-- 1. Missing Source (QST-08) -->
+      <section class="bg-white border border-[#FECACA] rounded-[8px] p-5 flex flex-col justify-between space-y-3">
+        <div class="space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-mono text-[11px] font-semibold">SOURCE_UNAVAILABLE</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Data Source Missing or Deleted</h2>
+          <p class="text-[12.5px] text-[#52525B]">Question &#34;Monthly Revenue &amp; YoY Delta&#34; references a data source that is no longer available. Editors can rebind to another source.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-[30px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium">Edit &amp; Rebind Source</button>
+          <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12px] font-medium">Back to Questions</button>
+        </div>
+      </section>
+
+      <!-- 2. Query Timeout -->
+      <section class="bg-white border border-[#FDE68A] rounded-[8px] p-5 flex flex-col justify-between space-y-3">
+        <div class="space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-mono text-[11px] font-semibold">QUERY_TIMEOUT</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Execution Timed Out (60s)</h2>
+          <p class="text-[12.5px] text-[#52525B]">The saved query exceeded the 60s execution timeout. Retry or edit the query to narrow the date range.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-[30px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium">Retry Refresh</button>
+          <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12px] font-medium">Edit Question</button>
+        </div>
+      </section>
+
+      <!-- 3. Missing Table / Column -->
+      <section class="bg-white border border-[#FECACA] rounded-[8px] p-5 flex flex-col justify-between space-y-3">
+        <div class="space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-mono text-[11px] font-semibold">42703 · SCHEMA_DRIFT</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Column &#34;gross_margin_uzs&#34; Not Found</h2>
+          <p class="text-[12.5px] text-[#52525B]">The underlying table schema changed since this Question was saved. Update the query in the editor.</p>
+        </div>
+        <button class="h-[30px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium w-fit">Open in Editor</button>
+      </section>
+
+      <!-- 4. Source Connection Failure -->
+      <section class="bg-white border border-[#FECACA] rounded-[8px] p-5 flex flex-col justify-between space-y-3">
+        <div class="space-y-1.5">
+          <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-mono text-[11px] font-semibold">503 · CONN_FAILED</span>
+          <h2 class="font-semibold text-[14px] text-[#18181B]">Database Connection Unreachable</h2>
+          <p class="text-[12.5px] text-[#52525B]">Could not connect to <code class="font-mono text-[#18181B]">warehouse_mysql</code>. Check Data Sources health or retry later.</p>
+        </div>
+        <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12px] font-medium w-fit">Retry</button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

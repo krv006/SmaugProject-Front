@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-22 — Delete Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <h1 class="font-semibold text-[14.5px] text-[#18181B]">Sales Overview Dashboard — Delete Confirmation</h1>
+    </header>
+
+    <main class="flex-1 p-6 bg-[#F7F8FA] grid grid-cols-2 gap-6 items-start">
+      <!-- Primary Destructive Confirmation (Initial focus on Cancel) -->
+      <section role="dialog" aria-labelledby="del-title" class="bg-white border border-[#E4E4E7] rounded-[10px] shadow-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-[#E4E4E7]">
+          <h2 id="del-title" class="font-semibold text-[15px] text-[#18181B]">Delete Dashboard?</h2>
+        </div>
+        <div class="p-5 space-y-3">
+          <p class="text-[13px] text-[#52525B] text-balance">
+            You are about to permanently delete <strong class="text-[#18181B]">Sales Overview Dashboard</strong> from <strong class="text-[#18181B]">Commercial Analytics / Q4 Reporting</strong>.
+          </p>
+          <div class="p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] text-[12px] text-[#18181B]">
+            <strong>Saved Questions are preserved:</strong> Deleting this dashboard removes its layout, Markdown cards, and filters, but does not delete any referenced Saved Questions.
+          </div>
+        </div>
+        <div class="px-5 py-3.5 bg-[#F7F8FA] border-t border-[#E4E4E7] flex items-center justify-end gap-2">
+          <button autofocus class="h-[34px] px-4 rounded-[6px] border-2 border-[#4F46E5] bg-white text-[12.5px] font-semibold text-[#18181B]">Cancel (Initial Focus)</button>
+          <button class="h-[34px] px-4 rounded-[6px] bg-[#B91C1C] text-white text-[12.5px] font-medium">Delete Dashboard</button>
+        </div>
+      </section>
+
+      <!-- Pending & Failure Recovery States -->
+      <div class="space-y-4">
+        <section class="bg-white border border-[#E4E4E7] rounded-[10px] p-5 space-y-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#52525B]">Pending Deletion State</div>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] text-[#52525B]">Deleting Sales Overview Dashboard…</span>
+            <button disabled class="h-[32px] px-4 rounded-[6px] bg-[#B91C1C]/70 text-white text-[12px] font-medium cursor-wait">Deleting…</button>
+          </div>
+        </section>
+
+        <section class="bg-white border border-[#FECACA] rounded-[10px] p-5 space-y-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#B91C1C]">Deletion Failure Recovery</div>
+          <div class="p-3 rounded-[6px] bg-[#FEF2F2] text-[#B91C1C] text-[12.5px]">
+            Unable to delete dashboard (500 / 403). The dashboard remains intact.
+          </div>
+          <div class="flex justify-end gap-2">
+            <button class="h-[30px] px-3 rounded-[6px] border border-[#E4E4E7] text-[12px] font-medium">Cancel</button>
+            <button class="h-[30px] px-3 rounded-[6px] bg-[#B91C1C] text-white text-[12px] font-medium">Retry Delete</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-06 — KPI &amp; Chart Card Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <h1 class="font-semibold text-[14.5px] text-[#18181B]">KPI &amp; Chart Card Presentation</h1>
+      <span class="text-[12px] text-[#52525B]">Visualization Renderer Reuse (MVP Variants)</span>
+    </header>
+
+    <main class="flex-1 p-5 overflow-y-auto bg-[#F7F8FA] grid grid-cols-12 gap-4 content-start">
+      <!-- KPI Variants Row -->
+      <div class="col-span-3 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="text-[12px] font-medium text-[#52525B]">Gross Revenue (Compact)</div>
+        <div class="text-[24px] font-semibold text-[#18181B] tabular-nums mt-1.5">1,84B UZS</div>
+        <div class="text-[11px] text-[#166534] mt-1 font-medium">+14.2% vs prior period</div>
+      </div>
+
+      <div class="col-span-3 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="text-[12px] font-medium text-[#52525B]">Net Margin Variance</div>
+        <div class="text-[24px] font-semibold text-[#B91C1C] tabular-nums mt-1.5">-42 800 000</div>
+        <div class="text-[11px] text-[#52525B] mt-1">Negative value · UZS</div>
+      </div>
+
+      <div class="col-span-3 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="text-[12px] font-medium text-[#52525B]">Unfulfilled Refunds</div>
+        <div class="text-[24px] font-semibold text-[#18181B] tabular-nums mt-1.5">0</div>
+        <div class="text-[11px] text-[#52525B] mt-1">Zero value</div>
+      </div>
+
+      <div class="col-span-3 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="text-[12px] font-medium text-[#52525B]">Long Label: Quarterly Wholesale Rebate Ratio</div>
+        <div class="text-[24px] font-semibold text-[#71717A] tabular-nums mt-1.5">—</div>
+        <div class="text-[11px] text-[#52525B] mt-1">Unavailable (NULL)</div>
+      </div>
+
+      <!-- Vertical Bar & Horizontal Bar -->
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="font-semibold text-[13px] text-[#18181B] mb-2">Vertical Bar — Monthly Units</div>
+        <svg viewBox="0 0 280 120" class="w-full h-[120px]">
+          <rect x="20" y="34" width="32" height="70" rx="2" fill="#4F46E5"></rect>
+          <rect x="72" y="22" width="32" height="82" rx="2" fill="#4F46E5"></rect>
+          <rect x="124" y="48" width="32" height="56" rx="2" fill="#4F46E5"></rect>
+          <rect x="176" y="18" width="32" height="86" rx="2" fill="#4F46E5"></rect>
+          <rect x="228" y="30" width="32" height="74" rx="2" fill="#4F46E5"></rect>
+        </svg>
+      </div>
+
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="font-semibold text-[13px] text-[#18181B] mb-2">Horizontal Bar — Top Distributors</div>
+        <div class="space-y-2.5 pt-1 text-[11.5px]">
+          <div><div class="flex justify-between mb-0.5"><span>Apex Trade</span><span class="tabular-nums">410M</span></div><div class="h-2.5 bg-[#EEF2FF] rounded"><div class="h-2.5 bg-[#4F46E5] rounded w-[85%]"></div></div></div>
+          <div><div class="flex justify-between mb-0.5"><span>SilkRoad Dist</span><span class="tabular-nums">295M</span></div><div class="h-2.5 bg-[#EEF2FF] rounded"><div class="h-2.5 bg-[#0284C7] rounded w-[64%]"></div></div></div>
+          <div><div class="flex justify-between mb-0.5"><span>Navoi Retail</span><span class="tabular-nums">180M</span></div><div class="h-2.5 bg-[#EEF2FF] rounded"><div class="h-2.5 bg-[#0D9488] rounded w-[42%]"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Stacked Bar -->
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="font-semibold text-[13px] text-[#18181B] mb-2">Stacked Bar — Channel Mix</div>
+        <svg viewBox="0 0 280 120" class="w-full h-[120px]">
+          <rect x="25" y="54" width="36" height="50" fill="#4F46E5"></rect><rect x="25" y="28" width="36" height="26" fill="#0284C7"></rect>
+          <rect x="90" y="42" width="36" height="62" fill="#4F46E5"></rect><rect x="90" y="18" width="36" height="24" fill="#0284C7"></rect>
+          <rect x="155" y="48" width="36" height="56" fill="#4F46E5"></rect><rect x="155" y="22" width="36" height="26" fill="#0284C7"></rect>
+          <rect x="220" y="36" width="36" height="68" fill="#4F46E5"></rect><rect x="220" y="14" width="36" height="22" fill="#0284C7"></rect>
+        </svg>
+      </div>
+
+      <!-- Line, Area, Pie & Donut -->
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="font-semibold text-[13px] text-[#18181B] mb-2">Line — Daily Order Velocity</div>
+        <svg viewBox="0 0 280 110" class="w-full h-[110px]">
+          <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="14,88 66,64 118,72 170,40 222,48 268,20"></polyline>
+        </svg>
+      </div>
+
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4">
+        <div class="font-semibold text-[13px] text-[#18181B] mb-2">Area — Cumulative Q4 Cashflow</div>
+        <svg viewBox="0 0 280 110" class="w-full h-[110px]">
+          <polygon fill="#EEF2FF" points="14,102 66,80 118,64 170,50 222,34 268,18 268,102"></polygon>
+          <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="14,102 66,80 118,64 170,50 222,34 268,18"></polyline>
+        </svg>
+      </div>
+
+      <div class="col-span-4 bg-white border border-[#E4E4E7] rounded-[8px] p-4 flex items-center justify-between">
+        <div>
+          <div class="font-semibold text-[13px] text-[#18181B]">Pie &amp; Donut</div>
+          <p class="text-[11.5px] text-[#52525B] mt-1">Shared pie enum with optional inner cutout.</p>
+        </div>
+        <svg viewBox="0 0 100 100" class="w-[88px] h-[88px] shrink-0">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#4F46E5" stroke-width="16" stroke-dasharray="115 112" transform="rotate(-90 50 50)"></circle>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#0D9488" stroke-width="16" stroke-dasharray="111 116" stroke-dashoffset="-115" transform="rotate(-90 50 50)"></circle>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

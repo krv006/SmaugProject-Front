@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBB-14 — Global Dashboard Filter Bar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <span class="font-semibold text-[14px] text-[#18181B]">Sales Overview Dashboard — Global Filter Bar</span>
+      <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">Save</button>
+    </header>
+
+    <!-- Wrapping Global Filter Bar (No Horizontal Overflow at 1280px+) -->
+    <div class="bg-white border-b border-[#E4E4E7] px-5 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="h-[32px] px-3 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF]/60 flex items-center gap-2 text-[12px]">
+          <span class="font-semibold text-[#18181B]">Date Range:</span>
+          <span class="text-[#4F46E5] font-medium tabular-nums">01.11.2026 – 14.12.2026</span>
+          <span class="px-1.5 py-0.5 rounded bg-white text-[#52525B] text-[10.5px]">4 mapped</span>
+          <button aria-label="Clear Date Range" class="text-[#63636E] hover:text-[#18181B]">✕</button>
+          <button aria-label="Configure Date Range" class="text-[#4F46E5]">⚙</button>
+        </div>
+
+        <div class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] flex items-center gap-2 text-[12px]">
+          <span class="font-semibold text-[#18181B]">Region:</span>
+          <span class="text-[#52525B]">Tashkent, Samarqand</span>
+          <span class="px-1.5 py-0.5 rounded bg-white border border-[#E4E4E7] text-[#52525B] text-[10.5px]">3 mapped</span>
+          <button aria-label="Clear Region" class="text-[#63636E]">✕</button>
+          <button aria-label="Configure Region" class="text-[#52525B]">⚙</button>
+        </div>
+
+        <div class="h-[32px] px-3 rounded-[6px] border border-[#FDE68A] bg-[#FFFBEB] flex items-center gap-2 text-[12px]">
+          <span class="font-semibold text-[#92400E]">Order Amount:</span>
+          <span class="text-[#92400E]">≥ 5 000 000</span>
+          <span class="px-1.5 py-0.5 rounded bg-white text-[#92400E] text-[10.5px]">0 mapped</span>
+          <button aria-label="Configure Order Amount" class="text-[#92400E]">⚙</button>
+        </div>
+
+        <button class="h-[32px] px-3 rounded-[6px] border border-dashed border-[#D4D4D8] text-[#52525B] text-[12px] font-medium hover:bg-[#F7F8FA]">+ Add Filter</button>
+      </div>
+
+      <button class="h-[30px] px-2.5 rounded-[6px] text-[12px] text-[#52525B] hover:bg-[#F4F4F5] font-medium whitespace-nowrap shrink-0">Reset all</button>
+    </div>
+
+    <main class="flex-1 p-5 bg-[#F7F8FA]">
+      <div class="max-w-[760px] bg-white border border-[#E4E4E7] rounded-[8px] p-5 text-[12.5px] text-[#52525B] space-y-1.5">
+        <div class="font-semibold text-[#18181B]">Filter Bar Behavior in Edit Mode</div>
+        <p>Filters wrap cleanly across lines at 1280px without horizontal overflow. Each chip shows its active temporary value, mapping status count, quick clear (✕), and configuration gear (⚙).</p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

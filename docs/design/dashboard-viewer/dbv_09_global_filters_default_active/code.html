@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBV-09 — Global Filters: Default &amp; Active</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center py-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <h1 class="font-semibold text-[14.5px] text-[#18181B]">Global Filters — Default, Draft &amp; Applied URL State</h1>
+      <span class="font-mono text-[11.5px] text-[#52525B]">/dashboards/42?date=2026-11-01..2026-12-14&amp;region=tashkent</span>
+    </header>
+
+    <main class="flex-1 p-5 bg-[#F7F8FA] space-y-5">
+      <!-- State 1: Default Filter Bar -->
+      <section class="bg-white border border-[#E4E4E7] rounded-[8px] overflow-hidden">
+        <div class="px-4 py-2 bg-[#F7F8FA] border-b border-[#E4E4E7] text-[11.5px] font-semibold uppercase tracking-wider text-[#52525B]">1. Default State (Saved Dashboard Defaults)</div>
+        <div class="px-5 py-3 flex items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] text-[12px]">
+              <span class="font-medium text-[#18181B]">Date Range:</span> <span class="text-[#52525B] tabular-nums">Last 30 days (Default)</span>
+            </button>
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] text-[12px]">
+              <span class="font-medium text-[#18181B]">Region:</span> <span class="text-[#52525B]">All values</span>
+            </button>
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] text-[12px]">
+              <span class="font-medium text-[#18181B]">Order Amount:</span> <span class="text-[#52525B]">Any</span>
+            </button>
+          </div>
+          <span class="text-[12px] text-[#71717A]">No unapplied changes</span>
+        </div>
+      </section>
+
+      <!-- State 2: Active Filters with Pending Draft Changes -->
+      <section class="bg-white border border-[#4F46E5] rounded-[8px] overflow-hidden">
+        <div class="px-4 py-2 bg-[#EEF2FF] border-b border-[#C7D2FE] flex items-center justify-between">
+          <span class="text-[11.5px] font-semibold uppercase tracking-wider text-[#4F46E5]">2. Active &amp; Pending Draft Filter Values</span>
+          <span class="text-[11.5px] text-[#4F46E5]">Changes apply to mapped cards on Apply</span>
+        </div>
+        <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF]/60 text-[12px] flex items-center gap-1.5">
+              <span class="font-medium text-[#18181B]">Date Range:</span>
+              <span class="text-[#4F46E5] font-semibold tabular-nums">01.11.2026 – 14.12.2026</span>
+              <span class="text-[#52525B]">×</span>
+            </button>
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#D97706] bg-[#FFFBEB] text-[12px] flex items-center gap-1.5">
+              <span class="font-medium text-[#18181B]">Region (Draft):</span>
+              <span class="text-[#92400E] font-semibold">Tashkent City, Samarqand</span>
+            </button>
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF]/60 text-[12px] flex items-center gap-1.5">
+              <span class="font-medium text-[#18181B]">Order Amount:</span>
+              <span class="text-[#4F46E5] font-semibold tabular-nums">≥ 500 000 UZS</span>
+              <span class="text-[#52525B]">×</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] font-medium text-[#52525B]">Reset all</button>
+            <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white text-[12px] font-medium">Apply Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- State 3: Invalid / Obsolete URL Parameter Warning -->
+      <section class="bg-white border border-[#FDE68A] rounded-[8px] p-4 flex items-center justify-between gap-4">
+        <div class="text-[#92400E] text-[12.5px]">
+          <span class="font-semibold">Ignored invalid URL filter:</span> Parameter <span class="font-mono">region=unknown_id</span> is no longer valid and was reset to default.
+        </div>
+        <button class="h-[28px] px-3 rounded-[6px] border border-[#FDE68A] bg-[#FFFBEB] text-[#92400E] text-[12px] font-medium whitespace-nowrap">Dismiss</button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

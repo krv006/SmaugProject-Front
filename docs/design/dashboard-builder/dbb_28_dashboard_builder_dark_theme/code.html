@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBB-28 — Dashboard Builder Dark Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #111113; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Collapsed Dark Sidebar -->
+  <aside class="w-[56px] shrink-0 bg-[#18181B] border-r border-[#2C2C30] min-h-[1024px] flex flex-col items-center py-3 gap-3 select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-7 h-7 rounded-[6px] bg-[#818CF8] flex items-center justify-center text-[#111113]">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+    </div>
+    <nav class="flex flex-col gap-1.5 mt-2">
+      <a href="#" title="Home" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#A1A1AA] hover:bg-[#27272A]">H</a>
+      <a href="#" title="Questions" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#A1A1AA] hover:bg-[#27272A]">Q</a>
+      <a href="#" title="Dashboards" class="w-9 h-9 rounded-[6px] flex items-center justify-center bg-[#818CF8]/20 text-[#C7D2FE] font-semibold" aria-current="page">D</a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Dark Editing Toolbar -->
+    <header class="h-[52px] bg-[#18181B] border-b border-[#2C2C30] px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 rounded bg-[#818CF8]/20 text-[#C7D2FE] text-[11px] font-semibold shrink-0">Editing</span>
+        <h1 class="font-semibold text-[14px] text-[#F4F4F5] truncate">Sales Overview Dashboard</h1>
+        <span class="px-2 py-0.5 rounded bg-[#422006] text-[#FBBF24] text-[11px] font-medium shrink-0">Unsaved changes</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#18181B] hover:bg-[#27272A] text-[#F4F4F5] font-medium text-[12.5px] whitespace-nowrap shrink-0">+ Add Card</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#18181B] hover:bg-[#27272A] text-[#F4F4F5] font-medium text-[12.5px] whitespace-nowrap shrink-0">+ Add Filter</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#18181B] hover:bg-[#27272A] text-[#F4F4F5] font-medium text-[12.5px] whitespace-nowrap shrink-0">Refresh: 5m</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#18181B] hover:bg-[#27272A] text-[#F4F4F5] font-medium text-[12.5px] whitespace-nowrap shrink-0">Settings</button>
+        <div class="w-px h-5 bg-[#2C2C30] mx-0.5"></div>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#2C2C30] bg-[#18181B] hover:bg-[#27272A] text-[#A1A1AA] font-medium text-[12.5px] whitespace-nowrap shrink-0">Cancel</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#818CF8] text-[#111113] font-semibold text-[12.5px] whitespace-nowrap shrink-0">Save</button>
+      </div>
+    </header>
+
+    <!-- Dark Global Filter Bar -->
+    <div class="bg-[#18181B] border-b border-[#2C2C30] px-5 py-2.5 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2">
+        <div class="h-[30px] px-2.5 rounded-[6px] border border-[#818CF8] bg-[#818CF8]/15 flex items-center gap-2 text-[12px]">
+          <span class="font-medium text-[#F4F4F5]">Date Range:</span>
+          <span class="text-[#818CF8] font-medium tabular-nums">01.11.2026 – 14.12.2026</span>
+        </div>
+        <div class="h-[30px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#111113] flex items-center gap-2 text-[12px]">
+          <span class="font-medium text-[#F4F4F5]">Region:</span>
+          <span class="text-[#A1A1AA]">2 selected</span>
+        </div>
+      </div>
+      <span class="text-[11.5px] text-[#A1A1AA]">12-column grid · Dark theme</span>
+    </div>
+
+    <!-- Dark 12-Column Grid -->
+    <main class="flex-1 p-5 bg-[#111113] grid grid-cols-12 gap-4 content-start">
+      <div class="col-span-4 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-4 relative">
+        <div class="flex items-center justify-between text-[12px] text-[#A1A1AA]">
+          <span class="font-medium text-[#F4F4F5]">Net Revenue (UZS)</span>
+          <span>⋮⋮ ⋯</span>
+        </div>
+        <div class="text-[24px] font-semibold text-[#F4F4F5] tabular-nums mt-2">1 842 500 000</div>
+        <div class="text-[11.5px] text-[#4ADE80] mt-1 font-medium">+14.2% vs prior period</div>
+      </div>
+
+      <div class="col-span-4 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-4 relative">
+        <div class="flex items-center justify-between text-[12px] text-[#A1A1AA]">
+          <span class="font-medium text-[#F4F4F5]">Total Orders</span>
+          <span>⋮⋮ ⋯</span>
+        </div>
+        <div class="text-[24px] font-semibold text-[#F4F4F5] tabular-nums mt-2">18 420</div>
+        <div class="text-[11.5px] text-[#4ADE80] mt-1 font-medium">+8.6% vs prior period</div>
+      </div>
+
+      <div class="col-span-4 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-4 relative">
+        <div class="flex items-center justify-between text-[12px] text-[#A1A1AA]">
+          <span class="font-medium text-[#F4F4F5]">Average Order Value</span>
+          <span>⋮⋮ ⋯</span>
+        </div>
+        <div class="text-[24px] font-semibold text-[#F4F4F5] tabular-nums mt-2">100 027</div>
+        <div class="text-[11.5px] text-[#A1A1AA] mt-1">UZS · 14.12.2026</div>
+      </div>
+
+      <div class="col-span-7 bg-[#18181B] border border-[#818CF8] ring-2 ring-[#818CF8]/20 rounded-[8px] p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="font-semibold text-[13px] text-[#F4F4F5]">Monthly Revenue Trend</div>
+          <span class="text-[#818CF8] font-medium">⋮⋮ ⋯</span>
+        </div>
+        <svg viewBox="0 0 540 150" class="w-full h-[150px]">
+          <g stroke="#2C2C30" stroke-dasharray="3 3">
+            <line x1="30" y1="20" x2="520" y2="20"></line><line x1="30" y1="70" x2="520" y2="70"></line><line x1="30" y1="120" x2="520" y2="120"></line>
+          </g>
+          <polyline fill="none" stroke="#818CF8" stroke-width="2.5" points="45,105 140,86 235,70 330,74 425,42 510,28"></polyline>
+          <g fill="#A1A1AA" font-size="10" text-anchor="middle">
+            <text x="45" y="140">Jul</text><text x="140" y="140">Aug</text><text x="235" y="140">Sep</text><text x="330" y="140">Oct</text><text x="425" y="140">Nov</text><text x="510" y="140">Dec</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="col-span-5 bg-[#18181B] border border-[#2C2C30] rounded-[8px] p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="font-semibold text-[13px] text-[#F4F4F5]">Recent High-Value Orders</div>
+          <span class="text-[#A1A1AA]">⋮⋮ ⋯</span>
+        </div>
+        <table class="w-full border-collapse text-left text-[12px]">
+          <thead class="border-b border-[#2C2C30] text-[10.5px] uppercase text-[#A1A1AA]">
+            <tr class="h-[28px]"><th class="pr-3">Order</th><th class="pr-3">Region</th><th class="text-right">Amount</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#2C2C30] text-[#F4F4F5]">
+            <tr class="h-[30px]"><td class="font-mono">ORD-9041</td><td>Tashkent</td><td class="text-right font-mono tabular-nums">48 500 000</td></tr>
+            <tr class="h-[30px]"><td class="font-mono">ORD-9040</td><td>Samarqand</td><td class="text-right font-mono tabular-nums">31 200 000</td></tr>
+            <tr class="h-[30px]"><td class="font-mono">ORD-9039</td><td>Farg‘ona</td><td class="text-right font-mono tabular-nums">24 900 000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
