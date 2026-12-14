@@ -30,7 +30,26 @@ function Shell({ user }: { user: UserOut }) {
       return false;
     }
   });
+  const [tablet, setTablet] = useState(
+    () => window.matchMedia("(max-width: 1100px)").matches,
+  );
+  const [tabletExpanded, setTabletExpanded] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1100px)");
+    const resize = (event: MediaQueryListEvent) => {
+      setTablet(event.matches);
+      setTabletExpanded(false);
+    };
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
+  const tabletDashboard =
+    tablet && (nav.route === "dashboards" || nav.route === "dashboard");
   function toggle() {
+    if (tabletDashboard) {
+      setTabletExpanded((value) => !value);
+      return;
+    }
     setCollapsed(!collapsed);
     try {
       localStorage.setItem(key, collapsed ? "expanded" : "collapsed");
@@ -42,7 +61,11 @@ function Shell({ user }: { user: UserOut }) {
   return (
     <TooltipProvider delayDuration={250}>
       <div className="flex h-dvh overflow-hidden text-[13px] leading-[18px]">
-        <AppSidebar nav={nav} collapsed={collapsed} toggle={toggle} />
+        <AppSidebar
+          nav={nav}
+          collapsed={tabletDashboard ? !tabletExpanded : collapsed}
+          toggle={toggle}
+        />
         <div className="flex min-w-0 flex-1 flex-col">
           <AppHeader user={user} nav={nav} />
           <div key={crumbs.at(-1)?.to} className="min-h-0 flex-1 overflow-auto">

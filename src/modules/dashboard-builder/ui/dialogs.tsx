@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -10,46 +10,13 @@ import {
   collectionPath,
   hierarchy,
 } from "@/core/collection";
-import { intervals, Markdown, type Draft } from "@/core/dashboard";
+import { intervals, Markdown, Panel, type Draft } from "@/core/dashboard";
 import { Problem } from "@/core/query";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/shared/ui/dialog";
 import type { CollectionOut, QuestionOut, UserOut } from "@/shared/api";
 import { dashboardQuestions } from "../api/dashboard";
 import { useDashboardLabels } from "../model/labels";
-
-export function Panel({
-  title,
-  close,
-  children,
-  busy = false,
-}: {
-  title: string;
-  close: () => void;
-  children: ReactNode;
-  busy?: boolean;
-}) {
-  return (
-    <Dialog
-      open
-      onOpenChange={(open) => {
-        if (!open && !busy) close();
-      }}
-    >
-      <DialogContent className="max-h-[85vh] overflow-auto">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription className="sr-only">{title}</DialogDescription>
-        {children}
-      </DialogContent>
-    </Dialog>
-  );
-}
 
 const metadataSchema = z.object({
   name: z.string().trim().min(1).max(200),

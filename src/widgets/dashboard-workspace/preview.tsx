@@ -2,10 +2,10 @@ import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { restore } from "@/core/visualization";
 import { Problem, ResultMetadata } from "@/core/query";
-import { executeCard } from "@/core/dashboard/execution";
+import { executeCard, useDashboardLabels } from "@/core/dashboard";
 import type { ActiveFilters } from "@/core/dashboard";
-import { useDashboardLabels } from "@/modules/dashboard-builder/entry";
-import { HttpError, type CardOut } from "@/shared/api";
+import { CardWorkspace } from "@/modules/dashboard-viewer";
+import { HttpError, type CardOut, type RunOut } from "@/shared/api";
 import { Alert } from "@/shared/ui/feedback";
 import { useTheme } from "@/shared/theme";
 
@@ -19,6 +19,7 @@ export type PreviewProps = {
   filters: ActiveFilters;
   cycle: number;
   height: number;
+  viewer?: boolean;
 };
 export function DashboardPreview({
   dashboardId,
@@ -27,10 +28,21 @@ export function DashboardPreview({
   filters,
   cycle,
   height,
+  viewer = false,
 }: PreviewProps) {
   const { t, l, locale } = useDashboardLabels();
   const { resolved: theme } = useTheme();
-  const [terminal, setTerminal] = useState<HttpError>();
+  const [terminal, setTerminal] = useState<{
+    error: HttpError;
+    cycle: number;
+    filters: ActiveFilters;
+  }>();
+  const [last, setLast] = useState<RunOut>();
+  const deny = (error: HttpError) => {
+    setTerminal({ error, cycle, filters });
+    setLast(undefined);
+  };
+  const [revision, setRevision] = useState(0);
   const result = useQuery({
     queryKey: [
       "dashboard-card",
@@ -39,24 +51,28 @@ export function DashboardPreview({
       card.id,
       card.question_id,
       card.filter_mappings,
-      filters,
-      cycle,
+      terminal?.filters ?? filters,
+      terminal?.cycle ?? cycle,
+      revision,
     ],
     queryFn: async ({ signal }) => {
       try {
-        return await executeCard(
+        const data = await executeCard(
           dashboardId,
           card.id,
           filters,
           signal,
-          cycle === 0,
+          cycle === 0 && revision === 0,
         );
+        if (!signal.aborted) setLast(data);
+        return data;
       } catch (error) {
         if (
+          !signal.aborted &&
           error instanceof HttpError &&
           [401, 403, 404].includes(error.status ?? 0)
         )
-          setTerminal(error);
+          deny(error);
         throw error;
       }
     },
@@ -68,14 +84,15 @@ export function DashboardPreview({
     refetchOnReconnect: false,
     placeholderData: (previous) => previous,
   });
-  const error = terminal ?? result.error;
+  const error = terminal?.error ?? result.error;
   const denied =
     error instanceof HttpError && [401, 403, 404].includes(error.status ?? 0);
-  const data = denied ? undefined : result.data;
-  if (!card.question)
+  const data = denied ? undefined : (result.data ?? last);
+  const question = card.question;
+  if (!question)
     return <p className="p-3 text-muted-foreground">{l("unavailable")}</p>;
-  const { settings, invalid } = restore(card.question);
-  return (
+  const { settings, invalid } = restore(question);
+  const content = (expandedHeight?: number) => (
     <div className="min-w-0 space-y-2 p-2">
       {result.isFetching && <p role="status">{t("loading")}</p>}
       {error && (
@@ -89,7 +106,9 @@ export function DashboardPreview({
       )}
       {data && (
         <>
-          <ResultMetadata data={data} />
+          {(!viewer || expandedHeight || settings.variant !== "kpi") && (
+            <ResultMetadata data={data} />
+          )}
           {data.truncated && <Alert tone="warning">{l("truncated")}</Alert>}
           {invalid && <Alert tone="warning">{l("invalidSettings")}</Alert>}
           {data.row_count === 0 ? (
@@ -101,8 +120,8 @@ export function DashboardPreview({
                 settings={settings}
                 locale={locale}
                 theme={theme}
-                title={card.question.name}
-                height={Math.max(100, height - 54)}
+                title={question.name}
+                height={expandedHeight ?? Math.max(100, height - 54)}
               />
             </Suspense>
           )}
@@ -110,4 +129,24 @@ export function DashboardPreview({
       )}
     </div>
   );
+  if (!viewer) return content();
+  return (
+    <CardWorkspace
+      dashboardId={dashboardId}
+      userId={userId}
+      card={card}
+      filters={filters}
+      busy={result.isFetching}
+      ready={
+        !!data && !error && !result.isPlaceholderData && !result.isFetching
+      }
+      canExpand={!!data}
+      deny={deny}
+      refresh={denied ? undefined : () => setRevision((value) => value + 1)}
+      content={content}
+    />
+  );
+}
+export function ViewerCard(props: PreviewProps) {
+  return <DashboardPreview {...props} viewer />;
 }

@@ -1,24 +1,26 @@
 import { lazy, Suspense, useRef } from "react";
 import {
-  Link,
   useNavigate,
+  useLocation,
   useOutletContext,
   useParams,
   useSearchParams,
 } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { canEdit } from "@/core/auth";
-import { Markdown, initialize, useDashboardRefresh } from "@/core/dashboard";
-import { Problem } from "@/core/query";
 import {
-  MetadataForm,
   dashboardDetail,
-  dashboardList,
   reconcile,
   useDashboardLabels,
-} from "@/modules/dashboard-builder/entry";
+} from "@/core/dashboard";
+import { DashboardList, DashboardViewer } from "@/modules/dashboard-viewer";
+import { Problem } from "@/core/query";
+import { MetadataForm } from "@/modules/dashboard-builder/entry";
 import { paths, type Navigation } from "@/modules/navigation";
-import { DashboardPreview } from "@/widgets/dashboard-workspace/preview";
+import {
+  DashboardPreview,
+  ViewerCard,
+} from "@/widgets/dashboard-workspace/preview";
 import {
   createDashboard,
   readQuestion,
@@ -26,7 +28,6 @@ import {
   type DashboardCreate,
   type QuestionOut,
 } from "@/shared/api";
-import { Button } from "@/shared/ui/button";
 
 const Builder = lazy(async () => ({
   default: (await import("@/modules/dashboard-builder")).DashboardBuilder,
@@ -58,7 +59,14 @@ export default function Dashboards() {
         questionId={questionId}
       />
     );
-  return <Listing nav={nav} questionId={questionId} />;
+  return (
+    <DashboardList
+      user={nav.user}
+      items={nav.items}
+      canCreate={nav.allowed.newDashboard}
+      questionId={questionId}
+    />
+  );
 }
 
 function Loading() {
@@ -67,63 +75,6 @@ function Loading() {
     <p className="p-5" role="status">
       {t("loading")}
     </p>
-  );
-}
-
-function Listing({
-  nav,
-  questionId,
-}: {
-  nav: Navigation;
-  questionId: string | null;
-}) {
-  const { t, l } = useDashboardLabels();
-  const list = useQuery(dashboardList(nav.user.id));
-  const add = !!questionId && nav.allowed.newDashboard;
-  const query = add
-    ? "?" + new URLSearchParams({ question: questionId }).toString()
-    : "";
-  const items =
-    list.data?.filter((item) => !add || canEdit(nav.user, item)) ?? [];
-  return (
-    <main className="mx-auto max-w-[1500px] space-y-4 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">
-          {add ? l("chooseDashboard") : t("dashboards")}
-        </h1>
-        {nav.allowed.newDashboard && (
-          <Button asChild>
-            <Link to={paths.newDashboard + query}>{t("newDashboard")}</Link>
-          </Button>
-        )}
-      </div>
-      {list.isPending ? (
-        <Loading />
-      ) : list.isError ? (
-        <Problem error={list.error} retry={() => void list.refetch()} />
-      ) : (
-        <ul className="divide-y rounded-md border bg-surface">
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center justify-between gap-3 p-3"
-            >
-              <Link
-                className="wrap-anywhere font-medium hover:underline"
-                to={add ? editPath(item.id) + query : detailPath(item.id)}
-              >
-                {item.name}
-              </Link>
-              {!add && canEdit(nav.user, item) && (
-                <Button variant="outline" asChild>
-                  <Link to={editPath(item.id)}>{l("edit")}</Link>
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
   );
 }
 
@@ -238,6 +189,11 @@ function Detail({
   const { t, l } = useDashboardLabels();
   const navigate = useNavigate();
   const editing = nav.route === "dashboardEdit";
+  const location = useLocation();
+  const [params] = useSearchParams();
+  const filterParams = new URLSearchParams(
+    [...params].filter(([key]) => key.startsWith("filter.")),
+  ).toString();
   const detail = useQuery({
     ...dashboardDetail(nav.user.id, id),
     enabled: validId(id),
@@ -261,16 +217,29 @@ function Detail({
         {t("forbidden")}
       </main>
     );
+  const returnPath = detailPath(id) + (filterParams ? "?" + filterParams : "");
   if (editing)
     return (
       <Editable
         dashboard={detail.data}
         nav={nav}
         questionId={questionId}
-        close={() => void navigate(detailPath(id))}
+        close={() => void navigate(returnPath)}
+        afterSave={
+          location.state?.fromDashboardViewer === true && !questionId
+            ? () => void navigate(returnPath, { replace: true })
+            : undefined
+        }
       />
     );
-  return <ReadOnly dashboard={detail.data} nav={nav} />;
+  return (
+    <DashboardViewer
+      dashboard={detail.data}
+      user={nav.user}
+      items={nav.items}
+      Card={ViewerCard}
+    />
+  );
 }
 
 function Editable({
@@ -278,11 +247,13 @@ function Editable({
   nav,
   questionId,
   close,
+  afterSave,
 }: {
   dashboard: DashboardOut;
   nav: Navigation;
   questionId: string | null;
   close: () => void;
+  afterSave?: () => void;
 }) {
   const { l } = useDashboardLabels();
   const navigate = useNavigate();
@@ -316,79 +287,9 @@ function Editable({
         onSaved={
           questionId
             ? () => void navigate(editPath(dashboard.id), { replace: true })
-            : undefined
+            : afterSave
         }
       />
     </Suspense>
-  );
-}
-
-function ReadOnly({
-  dashboard,
-  nav,
-}: {
-  dashboard: DashboardOut;
-  nav: Navigation;
-}) {
-  const { l } = useDashboardLabels();
-  const { cycle } = useDashboardRefresh(
-    nav.user.id,
-    dashboard.id,
-    dashboard.refresh_interval,
-  );
-  const layouts = initialize(dashboard);
-  return (
-    <main className="min-w-0 space-y-4 p-6">
-      <div className="flex flex-wrap justify-between gap-3">
-        <div>
-          <h1 className="wrap-anywhere text-xl font-semibold">
-            {dashboard.name}
-          </h1>
-          {dashboard.description && (
-            <p className="wrap-anywhere text-muted-foreground">
-              {dashboard.description}
-            </p>
-          )}
-        </div>
-        {canEdit(nav.user, dashboard) && (
-          <Button asChild>
-            <Link to={editPath(dashboard.id)}>{l("edit")}</Link>
-          </Button>
-        )}
-      </div>
-      <div className="grid grid-cols-12 gap-3" style={{ gridAutoRows: 32 }}>
-        {dashboard.cards.map((card, index) => {
-          const layout = layouts.cards[index].value.layout;
-          return (
-            <article
-              key={card.id}
-              className="min-w-0 overflow-auto rounded-lg border bg-surface p-3"
-              style={{
-                gridColumn: layout.x + 1 + " / span " + layout.w,
-                gridRow: layout.y + 1 + " / span " + layout.h,
-              }}
-            >
-              {card.card_type === "text" ? (
-                <Markdown text={card.text ?? ""} />
-              ) : (
-                <>
-                  <h2 className="wrap-anywhere font-medium">
-                    {card.question?.name ?? l("unavailable")}
-                  </h2>
-                  <DashboardPreview
-                    dashboardId={dashboard.id}
-                    userId={nav.user.id}
-                    card={card}
-                    filters={{}}
-                    cycle={cycle}
-                    height={Math.max(100, layout.h * 44 - 64)}
-                  />
-                </>
-              )}
-            </article>
-          );
-        })}
-      </div>
-    </main>
   );
 }

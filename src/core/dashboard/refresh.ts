@@ -21,8 +21,9 @@ export function useDashboardRefresh(
         !cards.length ||
         cards.every(
           (card) =>
-            card.state.error instanceof HttpError &&
-            [401, 403, 404].includes(card.state.error.status ?? 0),
+            card.isDisabled() ||
+            (card.state.error instanceof HttpError &&
+              [401, 403, 404].includes(card.state.error.status ?? 0)),
         )
       )
         return;
@@ -30,5 +31,11 @@ export function useDashboardRefresh(
     }, minutes * 60_000);
     return () => window.clearInterval(timer);
   }, [client, id, minutes, userId]);
-  return { cycle, refresh: () => setCycle((previous) => previous + 1) };
+  return {
+    cycle,
+    refresh: () => {
+      if (!client.isFetching({ queryKey: ["dashboard-card", userId, id] }))
+        setCycle((previous) => previous + 1);
+    },
+  };
 }

@@ -570,3 +570,23 @@ Backend main f45a378 va api-docs 3d72539. Kolleksiya yaratish va tahrirlashda ta
 | DBB-21–28 | Yangilash oralig‘i, karta natijalari, xatolar, saqlash, draft himoyasi, sozlamalar va rol cheklovi |
 
 Dashboard PATCH metadata, filtrlar va kartalarni bitta tranzaksiyada saqlaydi. Karta ro‘yxati berilganda u to‘liq almashtiriladi. Yangi kartalarda frontend kaliti faqat grid uchun, backend identifikatorni saqlaganda beradi. Saqlanmagan karta uchun Dashboard results endpointi mavjud emas: preview saqlagandan keyin olinadi. Har bir karta alohida so‘rovdan foydalanadi. Category qiymatlari faqat keshlangan manba ustunlaridan keladi; javob null bo‘lishi mumkin. SQL filtrlar oxirgi bajarilgan savolning natija ustunlariga, Visual filtrlar manba jadvali yoki manba savolining ustunlariga qo‘llanadi. Ruxsatli metadata bo‘lmasa bog‘lash ro‘yxati mavjud bo‘lmaydi. Card CSV/XLSX backendda mavjud, to‘liq dashboard eksporti yo‘q. Goal 16 uchun umumiy grid modeli, Markdown, karta ijrosi va yangilash sikli core/dashboard qatlamida, renderer kompozitsiyasi widgets/dashboard-workspace qatlamida.
+
+## Goal 16 · Dashboard Viewer
+
+| Stitch frames        | Route and implementation                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DBV-01–03, 25        | `/dashboards` — authorized table, local name/description search, collection filter, name/date sorting, loading, error/retry and empty states.                                 |
+| DBV-04–08, 16–18, 26 | `/dashboards/:id` — normalized 12-column grid, safe Markdown, shared visualization renderer, independent result and refresh states, and expanded cards using the same result. |
+| DBV-09–15            | Viewer filter bar — saved defaults, date/category/number controls, partial mapping coverage, URL overrides, manual refresh and local auto-refresh.                            |
+| DBV-19               | Card actions — expansion, refresh, permitted Question link and server-backed CSV/XLSX download.                                                                               |
+| DBV-20–22            | Metadata, move, duplicate and delete dialogs — available when both the role and backend `can_edit` permit management.                                                         |
+| DBV-23–24            | Viewer permissions, empty dashboard, and restricted/unavailable dashboard and card states.                                                                                    |
+| DBV-27–28            | Landscape two-column reflow and portrait single-column reflow at tablet widths. Neither writes grid changes.                                                                  |
+
+The routes `/dashboards/new` and `/dashboards/:id/edit` use the existing Builder. From the Viewer, editing preserves valid URL overrides for the return route. The Builder saves persisted definitions independently.
+
+The local OpenAPI blob `c4d2313878e5853bd0c3972cb64973902dc8a7c4` matches backend `api-docs@3d72539`. Backend `main@f45a378` lists dashboards by view permission and permits writes for Admin or Analyst with collection edit access. It does not expose owner names, pagination, a whole-dashboard export, or a dedicated duplication operation. A single create request duplicates cards, mappings, and filters atomically. Card IDs are server-assigned and filter IDs are local to each dashboard. The backend can reject inaccessible Question references or invalid mappings. Deleting the dashboard removes its cards and preserves the Questions.
+
+`GET /dashboards/{dashboard_id}/cards/{card_id}/export` receives `format=csv|xlsx` and the JSON override map in `filters`. It uses the same card execution and source row limit as on-screen results, with server-side CSV/XLSX formula protection. The generated client returns the binary body. The browser uses a sanitized Question name and the selected extension for the download.
+
+URL overrides use one `filter.<id>` parameter per changed filter. Saved defaults apply when a parameter is absent, explicit JSON `null` clears a default, and invalid or obsolete values are ignored. URLs can contain chosen category values or ranges and may appear in browser history and shared links. Avoid sharing URLs containing confidential filter values.
