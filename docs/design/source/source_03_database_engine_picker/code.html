@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOURCE-03 — Database Engine Picker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Background Shell (Dimmed) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none opacity-60" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7]">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px]">Smaug</span>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col opacity-60">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between">
+      <span class="font-semibold text-[#18181B]">Administration / Data Sources</span>
+    </header>
+    <main class="flex-1 p-6"></main>
+  </div>
+
+  <!-- Modal Backdrop & Engine Picker Dialog (DS-02) -->
+  <div class="fixed inset-0 bg-[#18181B]/45 flex items-center justify-center p-6 z-50" role="dialog" aria-modal="true" aria-labelledby="engine-dialog-title">
+    <div class="w-full max-w-[640px] bg-white border border-[#E4E4E7] rounded-[8px] shadow-xl overflow-hidden">
+
+      <!-- Dialog Header -->
+      <div class="px-6 py-4 border-b border-[#E4E4E7] flex items-start justify-between gap-4">
+        <div>
+          <h1 id="engine-dialog-title" class="text-[18px] font-semibold tracking-[-0.015em] text-[#18181B]">Connect a database</h1>
+          <p class="text-[13px] text-[#52525B] mt-0.5">Select a supported SQL engine to configure connection credentials.</p>
+        </div>
+        <button class="w-8 h-8 rounded-[6px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5] hover:text-[#18181B]" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Supported MVP Engines (2x2 Grid) -->
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-3.5">
+
+          <!-- PostgreSQL (Selected) -->
+          <button type="button" class="text-left p-4 rounded-[8px] border-2 border-[#4F46E5] bg-[#EEF2FF]/50 space-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-[6px] bg-[#4F46E5] text-white flex items-center justify-center font-mono font-bold text-[12px]">PG</div>
+              <span class="px-2 py-0.5 rounded-[4px] bg-white border border-[#4F46E5]/30 text-[#4F46E5] font-mono text-[11px] font-medium">PostgreSQL 12+</span>
+            </div>
+            <div>
+              <div class="font-semibold text-[14px] text-[#18181B]">PostgreSQL</div>
+              <p class="text-[12.5px] text-[#52525B] mt-0.5">Relational analytics, ERP, and warehouse databases.</p>
+            </div>
+          </button>
+
+          <!-- MySQL -->
+          <button type="button" class="text-left p-4 rounded-[8px] border border-[#E4E4E7] hover:border-[#D4D4D8] bg-white space-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-[6px] bg-[#F4F4F5] text-[#18181B] flex items-center justify-center font-mono font-bold text-[12px]">MY</div>
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#F7F8FA] border border-[#E4E4E7] text-[#52525B] font-mono text-[11px]">MySQL 8.0+</span>
+            </div>
+            <div>
+              <div class="font-semibold text-[14px] text-[#18181B]">MySQL</div>
+              <p class="text-[12.5px] text-[#52525B] mt-0.5">Operational, e-commerce, and WMS transactional stores.</p>
+            </div>
+          </button>
+
+          <!-- MariaDB -->
+          <button type="button" class="text-left p-4 rounded-[8px] border border-[#E4E4E7] hover:border-[#D4D4D8] bg-white space-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-[6px] bg-[#F4F4F5] text-[#18181B] flex items-center justify-center font-mono font-bold text-[12px]">MD</div>
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#F7F8FA] border border-[#E4E4E7] text-[#52525B] font-mono text-[11px]">MariaDB 10.5+</span>
+            </div>
+            <div>
+              <div class="font-semibold text-[14px] text-[#18181B]">MariaDB</div>
+              <p class="text-[12.5px] text-[#52525B] mt-0.5">Open-source MySQL-compatible relational databases.</p>
+            </div>
+          </button>
+
+          <!-- Microsoft SQL Server -->
+          <button type="button" class="text-left p-4 rounded-[8px] border border-[#E4E4E7] hover:border-[#D4D4D8] bg-white space-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-[6px] bg-[#F4F4F5] text-[#18181B] flex items-center justify-center font-mono font-bold text-[12px]">MS</div>
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#F7F8FA] border border-[#E4E4E7] text-[#52525B] font-mono text-[11px]">MSSQL 2016+</span>
+            </div>
+            <div>
+              <div class="font-semibold text-[14px] text-[#18181B]">Microsoft SQL Server</div>
+              <p class="text-[12.5px] text-[#52525B] mt-0.5">Enterprise finance, accounting, and ledger systems.</p>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Separate File Import Reminder -->
+        <div class="p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] text-[12.5px] text-[#52525B] flex items-center justify-between">
+          <span>Looking to analyze CSV, TSV, or Excel spreadsheets?</span>
+          <a href="#" class="font-medium text-[#4F46E5] hover:underline">Go to File Import →</a>
+        </div>
+      </div>
+
+      <!-- Dialog Footer -->
+      <div class="px-6 py-3.5 border-t border-[#E4E4E7] bg-[#F7F8FA] flex items-center justify-end gap-2.5">
+        <button class="h-[36px] px-4 rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] text-[#18181B] font-medium text-[13px]">Cancel</button>
+        <button class="h-[36px] px-4 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[13px]">Continue with PostgreSQL</button>
+      </div>
+
+    </div>
+  </div>
+
+
+</body></html>

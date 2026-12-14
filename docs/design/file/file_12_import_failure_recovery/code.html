@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FILE-12 — Import Failure &amp; Recovery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] tracking-[-0.015em] text-[#18181B]">Smaug</span>
+      </a>
+      <button class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5]" title="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Data Explorer</a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Files</a>
+        </div>
+      </div>
+    </div>
+    <div class="p-2 border-t border-[#E4E4E7]">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] font-medium">
+        <span>Administration</span><span class="text-[10.5px] font-mono text-[#63636E]">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <a href="#" class="hover:text-[#18181B]">Files</a>
+        <span class="text-[#A1A1AA]">/</span>
+        <span>xarajatlar_nov_2026.xls</span>
+        <span class="text-[#A1A1AA]">/</span>
+        <span class="font-semibold text-[#18181B]">Import Failed</span>
+      </nav>
+      <span class="px-2 py-0.5 rounded-[4px] bg-[#FEE2E2] text-[#B91C1C] font-mono text-[11px] font-semibold">JOB FAILED</span>
+    </header>
+
+    <main class="flex-1 p-6 overflow-y-auto">
+      <div class="max-w-[780px] mx-auto space-y-5">
+        <section class="bg-white border border-[#FECACA] rounded-[8px] p-6 space-y-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-[8px] bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+            </div>
+            <div class="space-y-1">
+              <h1 class="text-[16px] font-semibold text-[#18181B]">Import job failed for sheet <span class="font-mono">Xarajatlar_2026</span></h1>
+              <p class="text-[13px] text-[#52525B] text-balance">No analytical table was created for this sheet. Review the diagnostic details below and adjust your inspection or column configuration.</p>
+            </div>
+          </div>
+
+          <div class="bg-[#F7F8FA] border border-[#E4E4E7] rounded-[6px] p-3.5 space-y-2 text-[12.5px]">
+            <div class="flex justify-between">
+              <span class="text-[#63636E]">Error Code</span>
+              <span class="font-mono font-semibold text-[#B91C1C]">IMPORT_PARSE_FAILED</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#63636E]">Detail</span>
+              <span class="font-mono text-[#18181B]">Invalid date/encoding sequence at row 412</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#63636E]">Job ID</span>
+              <span class="font-mono text-[#18181B]">job_8849_xarajatlar</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#63636E]">Request ID</span>
+              <span class="font-mono text-[#18181B] select-all">req_71c9e04a2b</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-1">
+            <button class="h-[36px] px-4 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[13px]">Adjust Settings &amp; Re-import</button>
+            <button class="h-[36px] px-4 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] font-medium text-[13px]">Upload New File</button>
+            <button class="h-[36px] px-4 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#52525B] font-medium text-[13px]">Return to Files</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

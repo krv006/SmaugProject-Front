@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOURCE-09 — Schema Synchronization States</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7]">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Questions</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+    <div class="p-2 border-t border-[#E4E4E7]">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25 font-medium">
+        <span>Administration</span><span class="text-[10.5px] font-mono">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Administration</span><span class="text-[#A1A1AA]">/</span>
+        <span>Data Sources</span><span class="text-[#A1A1AA]">/</span>
+        <span class="font-semibold text-[#18181B]">Schema Synchronization Lifecycle</span>
+      </nav>
+      <span class="text-[11.5px] font-mono text-[#63636E]">DS-07 · Job Lifecycle (Indeterminate)</span>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="max-w-[1120px] mx-auto space-y-5">
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-[20px] font-semibold tracking-[-0.015em] text-[#18181B]">Schema Synchronization States</h1>
+            <p class="text-[13px] text-[#52525B] mt-0.5">Existing cached schema metadata remains accessible while synchronization runs or recovers from failure.</p>
+          </div>
+          <span class="text-[11.5px] font-mono text-[#63636E]">409 Conflict blocks duplicate sync triggers</span>
+        </div>
+
+        <!-- 5 Lifecycle States -->
+        <div class="grid grid-cols-2 gap-4">
+
+          <!-- 1. Queued -->
+          <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#F4F4F5] text-[#52525B] font-mono text-[11px] font-semibold">QUEUED</span>
+              <span class="text-[11.5px] font-mono text-[#63636E]">job_719a02 · 202 Accepted</span>
+            </div>
+            <div class="font-semibold text-[14px] text-[#18181B]">Waiting for synchronization worker</div>
+            <p class="text-[12.5px] text-[#52525B]">Sync job is queued. Duplicate manual triggers are disabled (409) until this job completes.</p>
+            <div class="h-1.5 w-full rounded-full bg-[#F4F4F5] overflow-hidden">
+              <div class="h-full w-1/3 rounded-full bg-[#A1A1AA]"></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[12px] text-[#63636E] tabular-nums">Previous sync: 12.12.2026 09:00</span>
+              <button disabled class="h-[32px] px-3 rounded-[6px] bg-[#F4F4F5] text-[#63636E] font-medium text-[12px] cursor-not-allowed">Sync Queued</button>
+            </div>
+          </section>
+
+          <!-- 2. Running (Indeterminate — No Fake % or ETA) -->
+          <section class="bg-white border border-[#4F46E5]/40 rounded-[8px] p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-semibold flex items-center gap-1.5">
+                <svg class="animate-spin w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+                <span>RUNNING</span>
+              </span>
+              <span class="text-[11.5px] font-mono text-[#63636E]">Indeterminate progress</span>
+            </div>
+            <div class="font-semibold text-[14px] text-[#18181B]">Synchronizing schemas &amp; columns...</div>
+            <p class="text-[12.5px] text-[#52525B]">Inspecting tables, views, and column types. Previously synced tables remain browsable in Data Explorer.</p>
+            <div class="h-1.5 w-full rounded-full bg-[#EEF2FF] overflow-hidden">
+              <div class="h-full w-2/5 rounded-full bg-[#4F46E5] animate-pulse"></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[12px] text-[#63636E] tabular-nums">Previous sync: 12.12.2026 09:00</span>
+              <button disabled class="h-[32px] px-3 rounded-[6px] bg-[#F4F4F5] text-[#63636E] font-medium text-[12px] cursor-not-allowed">Syncing...</button>
+            </div>
+          </section>
+
+          <!-- 3. Successful -->
+          <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#DCFCE7] text-[#15803D] font-mono text-[11px] font-semibold">✓ SUCCEEDED</span>
+              <span class="text-[11.5px] font-mono text-[#63636E] tabular-nums">12.12.2026 14:20</span>
+            </div>
+            <div class="font-semibold text-[14px] text-[#18181B]">Schema metadata up to date</div>
+            <p class="text-[12.5px] text-[#52525B]">Discovered 4 schemas, 48 tables, and 6 views. All column metadata is ready for Query Builder and SQL.</p>
+            <div class="flex items-center justify-between pt-2 border-t border-[#E4E4E7]">
+              <a href="#" class="text-[12.5px] font-medium text-[#4F46E5] hover:underline">Open Data Explorer →</a>
+              <button class="h-[32px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F7F8FA] text-[#18181B] font-medium text-[12px]">Sync Schema</button>
+            </div>
+          </section>
+
+          <!-- 4. Failed (Preserves Previous Sync Timestamp + Retry) -->
+          <section class="bg-white border border-[#FECACA] rounded-[8px] p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#FEE2E2] text-[#B91C1C] font-mono text-[11px] font-semibold">! FAILED</span>
+              <span class="text-[11.5px] font-mono text-[#63636E] tabular-nums">Last valid: 10.12.2026 18:45</span>
+            </div>
+            <div role="alert" class="p-2.5 rounded-[6px] bg-[#FEE2E2] text-[#B91C1C] text-[12.5px]">
+              <strong>Synchronization failed:</strong> Connection lost during metadata scan. Previous schema from <span class="font-mono">10.12.2026 18:45</span> is preserved.
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <a href="#" class="text-[12.5px] font-medium text-[#52525B] hover:text-[#18181B]">Edit connection</a>
+              <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[12px]">Retry Sync</button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- 5. Stale Metadata Banner -->
+        <section class="bg-[#FEF3C7] border border-[#FDE68A] rounded-[8px] p-4 text-[#78350F] flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded-[4px] bg-white/80 font-mono text-[11px] font-semibold">STALE METADATA</span>
+            <span class="text-[13px]">Schema has not been synchronized since <span class="font-mono font-semibold tabular-nums">08.12.2026 16:30</span>. Recent database tables or columns may not appear yet.</span>
+          </div>
+          <button class="h-[32px] px-3.5 rounded-[6px] bg-white border border-[#F59E0B]/40 text-[#78350F] font-medium text-[12.5px] shrink-0">Sync Now</button>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

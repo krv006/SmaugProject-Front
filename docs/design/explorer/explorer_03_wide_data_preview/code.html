@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPLORER-03 — Wide Data Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] tracking-[-0.015em] text-[#18181B]">Smaug</span>
+      </a>
+      <button class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5]" title="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Collections</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[28px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5]">Personal</a>
+          <a href="#" class="flex items-center px-2.5 h-[28px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5]">Shared</a>
+        </div>
+      </div>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+            <span>Data Explorer</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+    <div class="p-2 border-t border-[#E4E4E7]">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] font-medium">
+        <span>Administration</span><span class="text-[10.5px] font-mono text-[#63636E]">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B] min-w-0">
+        <a href="#" class="hover:text-[#18181B]">Data Explorer</a>
+        <span class="text-[#A1A1AA]">/</span>
+        <span class="font-mono text-[12.5px] truncate">production_analytics_pg</span>
+        <span class="text-[#A1A1AA]">/</span>
+        <span class="font-semibold text-[#18181B] font-mono text-[12.5px] truncate">public.orders_ledger</span>
+      </nav>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button class="w-[220px] h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12.5px] text-[#63636E]">
+          <span>Search...</span><kbd class="font-mono text-[10px] bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">+ New</button>
+        <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#E4E4E7] bg-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-semibold text-[10.5px] flex items-center justify-center">DK</span>
+          <span class="text-[12.5px] font-medium">Dilshod K.</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 min-h-0 flex">
+      <!-- Compact 240px Left Explorer Panel -->
+      <section class="w-[240px] shrink-0 bg-white border-r border-[#E4E4E7] flex flex-col">
+        <div class="p-3 border-b border-[#E4E4E7] space-y-2">
+          <button class="w-full h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between gap-2 text-left">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-[#15803D] shrink-0"></span>
+              <span class="font-mono text-[12px] font-medium truncate">production_analytics_pg</span>
+            </span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-[#63636E] shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <input type="text" placeholder="Filter schemas, tables..." class="w-full h-[32px] px-2.5 rounded-[6px] bg-white border border-[#E4E4E7] text-[12.5px] placeholder-[#63636E]">
+        </div>
+        <div class="flex-1 overflow-y-auto p-2 space-y-1 font-mono text-[12px]">
+          <div class="px-2 h-[28px] flex items-center text-[#52525B]">▸ analytics</div>
+          <div class="px-2 h-[28px] flex items-center text-[#18181B] font-medium">▾ public</div>
+          <div class="ml-3 pl-2 border-l border-[#E4E4E7] space-y-0.5">
+            <div class="px-2 h-[28px] flex items-center text-[#52525B] truncate">customers</div>
+            <div class="px-2 h-[28px] flex items-center text-[#52525B] truncate">daily_revenue_summary</div>
+            <div class="px-2 h-[28px] flex items-center justify-between rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium">
+              <span class="truncate">orders_ledger</span><span>12</span>
+            </div>
+            <div class="px-2 h-[28px] flex items-center text-[#52525B] truncate">order_items</div>
+            <div class="px-2 h-[28px] flex items-center text-[#52525B] truncate">regional_branches</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wide Table Container (min-w-0 prevents whole-page horizontal overflow) -->
+      <section class="flex-1 min-w-0 flex flex-col bg-[#F7F8FA]">
+        <div class="bg-white border-b border-[#E4E4E7] px-5 py-3 flex items-center justify-between gap-4 shrink-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-[16px] font-semibold font-mono text-[#18181B] truncate">public.orders_ledger</h1>
+              <span class="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-medium">Wide Preview · 12 columns</span>
+            </div>
+            <p class="text-[12px] text-[#63636E] mt-0.5">Horizontal scroll contained inside table viewport · Sticky header &amp; primary key column</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium">Open SQL</button>
+            <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12.5px] font-medium">+ New Question</button>
+          </div>
+        </div>
+
+        <div class="bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-5">
+            <button class="h-[38px] text-[13px] font-medium text-[#4F46E5] border-b-2 border-[#4F46E5]">Preview</button>
+            <button class="h-[38px] text-[13px] font-medium text-[#52525B]">Columns <span class="ml-1 px-1.5 py-0.5 rounded-[4px] bg-[#F4F4F5] font-mono text-[11px]">12</span></button>
+          </div>
+          <span class="text-[12px] font-mono text-[#63636E] tabular-nums">Showing 100 preview rows (limit 100)</span>
+        </div>
+
+        <div class="flex-1 min-h-0 p-4 flex flex-col">
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] overflow-hidden flex-1 flex flex-col">
+            <div class="overflow-x-auto flex-1">
+              <table class="min-w-[1480px] w-full border-collapse text-left text-[12.5px]">
+                <thead class="bg-[#F7F8FA] border-b border-[#E4E4E7] sticky top-0 z-10">
+                  <tr class="h-[34px] text-[#52525B]">
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] sticky left-0 bg-[#F7F8FA] z-20">id <span class="text-[10px] text-[#4F46E5]">bigint</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">order_code <span class="text-[10px] text-[#63636E]">varchar</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">customer_id <span class="text-[10px] text-[#63636E]">bigint</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">customer_name <span class="text-[10px] text-[#63636E]">varchar</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">region_uz <span class="text-[10px] text-[#63636E]">varchar</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">payment_method <span class="text-[10px] text-[#63636E]">varchar</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">currency <span class="text-[10px] text-[#63636E]">char(3)</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap text-right">gross_amount <span class="text-[10px] text-[#63636E]">numeric</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap text-right">discount_pct <span class="text-[10px] text-[#63636E]">numeric</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap text-right">net_amount <span class="text-[10px] text-[#63636E]">numeric</span></th>
+                    <th class="px-3 font-mono text-[#18181B] border-r border-[#E4E4E7] whitespace-nowrap">is_settled <span class="text-[10px] text-[#63636E]">bool</span></th>
+                    <th class="px-3 font-mono text-[#18181B] whitespace-nowrap">settled_at <span class="text-[10px] text-[#63636E]">date</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E4E4E7]">
+                  <tr class="h-[32px] hover:bg-[#F7F8FA]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7] sticky left-0 bg-white">104821</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7] whitespace-nowrap">ORD-2026-8841</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7]">4412</td>
+                    <td class="px-3 border-r border-[#E4E4E7] truncate max-w-[160px]" title="Baraka Savdo MChJ">Baraka Savdo MChJ</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Toshkent sh.</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Bank transfer</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7]">UZS</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">12 450 000.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">5.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">11 827 500.00</td>
+                    <td class="px-3 font-mono text-[#15803D] border-r border-[#E4E4E7]">true</td>
+                    <td class="px-3 font-mono tabular-nums text-[#52525B]">13.12.2026</td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#F7F8FA]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7] sticky left-0 bg-white">104820</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7] whitespace-nowrap">ORD-2026-8840</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7]">1920</td>
+                    <td class="px-3 border-r border-[#E4E4E7] truncate max-w-[160px]" title="Sharq Distribution Group LLC">Sharq Distribution Group LLC</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Samarqand</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Corporate card</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7]">UZS</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">3 820 500.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">0.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">3 820 500.00</td>
+                    <td class="px-3 font-mono text-[#15803D] border-r border-[#E4E4E7]">true</td>
+                    <td class="px-3 font-mono tabular-nums text-[#52525B]">13.12.2026</td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#F7F8FA]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7] sticky left-0 bg-white">104819</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7] whitespace-nowrap">ORD-2026-8839</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7]">7831</td>
+                    <td class="px-3 border-r border-[#E4E4E7] truncate max-w-[160px]" title="Navoiy Agro Ta&#39;minot AJ">Navoiy Agro Ta’minot AJ</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Buxoro</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Invoice</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7]">UZS</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">950 000.00</td>
+                    <td class="px-3 text-right border-r border-[#E4E4E7]"><span class="px-1.5 py-0.5 rounded-[4px] bg-[#F4F4F5] border border-[#E4E4E7] font-mono text-[10.5px] text-[#63636E]">NULL</span></td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">950 000.00</td>
+                    <td class="px-3 font-mono text-[#B91C1C] border-r border-[#E4E4E7]">false</td>
+                    <td class="px-3"><span class="px-1.5 py-0.5 rounded-[4px] bg-[#F4F4F5] border border-[#E4E4E7] font-mono text-[10.5px] text-[#63636E]">NULL</span></td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#F7F8FA]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7] sticky left-0 bg-white">104818</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7] whitespace-nowrap">ORD-2026-8838</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7]">3044</td>
+                    <td class="px-3 border-r border-[#E4E4E7] truncate max-w-[160px]" title="Vodiy Tekstil Eksport">Vodiy Tekstil Eksport</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Farg‘ona</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Bank transfer</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7]">USD</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">4 250.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">2.50</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">4 143.75</td>
+                    <td class="px-3 font-mono text-[#15803D] border-r border-[#E4E4E7]">true</td>
+                    <td class="px-3 font-mono tabular-nums text-[#52525B]">12.12.2026</td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#F7F8FA]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7] sticky left-0 bg-white">104817</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7] whitespace-nowrap">ORD-2026-8837</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#E4E4E7]">5519</td>
+                    <td class="px-3 border-r border-[#E4E4E7] truncate max-w-[160px]" title="Mega Market Retail">Mega Market Retail</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Namangan</td>
+                    <td class="px-3 border-r border-[#E4E4E7] whitespace-nowrap">Cash</td>
+                    <td class="px-3 font-mono border-r border-[#E4E4E7]">UZS</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">2 340 000.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">0.00</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#E4E4E7]">2 340 000.00</td>
+                    <td class="px-3 font-mono text-[#15803D] border-r border-[#E4E4E7]">true</td>
+                    <td class="px-3 font-mono tabular-nums text-[#52525B]">12.12.2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Scrollbar Indicator & Preview Limit Bar -->
+            <div class="px-4 py-2 bg-[#F7F8FA] border-t border-[#E4E4E7] flex items-center justify-between text-[12px] text-[#63636E] shrink-0">
+              <span class="tabular-nums">Preview limited to 100 rows · 12 of 12 columns</span>
+              <span class="font-mono text-[11px]">Scroll horizontally inside table →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

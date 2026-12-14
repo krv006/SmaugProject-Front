@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTH — Application Initialization</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col justify-between p-6 text-[14px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Neutral Bootstrap Header (No Protected Sidebar or Navigation Exposed) -->
+  <header class="w-full max-w-[1392px] mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[15px] tracking-[-0.015em]">Smaug</span>
+    </div>
+    <span class="text-[11.5px] font-mono text-[#63636E]">SH-08 / AUTH-03 · Neutral Bootstrap</span>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center gap-8 py-8">
+
+    <!-- State A: Setup Status Loading -->
+    <section class="w-[420px] bg-white border border-[#E4E4E7] rounded-[8px] p-7 space-y-6">
+      <div class="space-y-1">
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5]">Bootstrap · Setup Check</div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <svg class="animate-spin w-5 h-5 text-[#4F46E5] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+          <h1 class="text-[18px] font-semibold tracking-[-0.015em] text-[#18181B]">Initializing Smaug...</h1>
+        </div>
+        <p class="text-[13px] text-[#52525B]">Checking workspace installation status before rendering access controls.</p>
+      </div>
+
+      <!-- Neutral Skeleton Placeholders (No Protected UI Exposed) -->
+      <div class="space-y-3 pt-1" aria-hidden="true">
+        <div class="h-3.5 w-28 rounded-[4px] bg-[#E4E4E7]"></div>
+        <div class="h-[36px] w-full rounded-[6px] bg-[#F4F4F5] border border-[#E4E4E7]"></div>
+        <div class="h-3.5 w-24 rounded-[4px] bg-[#E4E4E7] mt-2"></div>
+        <div class="h-[36px] w-full rounded-[6px] bg-[#F4F4F5] border border-[#E4E4E7]"></div>
+        <div class="h-[36px] w-full rounded-[6px] bg-[#EEF2FF] mt-2"></div>
+      </div>
+
+      <div class="pt-3 border-t border-[#E4E4E7] flex items-center justify-between text-[12px] font-mono text-[#63636E]">
+        <span>GET /api/setup/status</span>
+        <span>Pending...</span>
+      </div>
+    </section>
+
+    <!-- State B: Session Restoration -->
+    <section class="w-[420px] bg-white border border-[#E4E4E7] rounded-[8px] p-7 space-y-6">
+      <div class="space-y-1">
+        <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5]">Bootstrap · Session Restoration</div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <svg class="animate-spin w-5 h-5 text-[#4F46E5] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+          <h2 class="text-[18px] font-semibold tracking-[-0.015em] text-[#18181B]">Restoring your session...</h2>
+        </div>
+        <p class="text-[13px] text-[#52525B]">Verifying active credentials and role permissions.</p>
+      </div>
+
+      <div class="space-y-2.5 bg-[#F7F8FA] border border-[#E4E4E7] rounded-[6px] p-4 text-[13px]">
+        <div class="flex items-center justify-between">
+          <span class="text-[#15803D] font-medium">✓ Workspace initialized</span>
+          <span class="text-[11.5px] font-mono text-[#63636E]">200 OK</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#4F46E5] font-medium">◌ Validating session</span>
+          <span class="text-[11.5px] font-mono text-[#63636E]">GET /api/auth/me</span>
+        </div>
+        <div class="flex items-center justify-between text-[#63636E]">
+          <span>○ Loading role navigation</span>
+          <span class="text-[11.5px] font-mono">Queued</span>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#E4E4E7] text-[12px] text-[#63636E]">
+        Protected application routes remain hidden until session verification completes.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-[12px] text-[#63636E]">
+    Smaug BI · Self-Hosted Analytics Workspace
+  </footer>
+
+
+</body></html>

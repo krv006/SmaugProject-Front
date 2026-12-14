@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOURCE-07 — Connection Test — Errors &amp; Read-only Warning</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7]">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Questions</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+    <div class="p-2 border-t border-[#E4E4E7]">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25 font-medium">
+        <span>Administration</span><span class="text-[10.5px] font-mono">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Administration</span><span class="text-[#A1A1AA]">/</span>
+        <span>Data Sources</span><span class="text-[#A1A1AA]">/</span>
+        <span class="font-semibold text-[#18181B]">Test Errors &amp; Read-Only Warning</span>
+      </nav>
+      <span class="text-[11.5px] font-mono text-[#63636E]">DS-06 · Error &amp; Warning Matrix</span>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="max-w-[1120px] mx-auto space-y-5">
+
+        <!-- Read-only Connection Warning (Separate from connection success/failure) -->
+        <section role="alert" class="bg-[#FEF3C7] border border-[#FDE68A] rounded-[8px] p-4 text-[#78350F] flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 mt-0.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
+            <div class="space-y-1">
+              <div class="font-semibold text-[13.5px]">Read-only permissions could not be guaranteed</div>
+              <p class="text-[12.5px]">Connection succeeded, but the database user may have write privileges. Smaug enforces read-only SQL execution, and recommends configuring a dedicated read-only role (<code class="font-mono text-[11.5px] bg-[#FDE68A]/70 px-1 rounded">GRANT SELECT</code> only) on your database.</p>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-[4px] bg-white/80 font-mono text-[11px] font-semibold shrink-0">WARNING</span>
+        </section>
+
+        <!-- Error Scenarios Grid (Entered form values always preserved) -->
+        <div class="grid grid-cols-2 gap-4">
+
+          <!-- 1. Invalid Credentials -->
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#B91C1C]">1 · Invalid Credentials</span>
+              <span class="text-[11px] font-mono text-[#63636E]">Inputs preserved</span>
+            </div>
+            <div role="alert" class="p-3 rounded-[6px] bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] text-[12.5px] space-y-1">
+              <div class="font-semibold">Authentication failed for user &#34;smaug_readonly&#34;</div>
+              <div>Verify the database username and password, then re-test.</div>
+            </div>
+            <button class="h-[32px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] text-[12.5px] font-medium text-[#18181B]">Edit credentials &amp; re-test</button>
+          </div>
+
+          <!-- 2. Connection Timeout -->
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#B91C1C]">2 · Connection Timeout</span>
+              <span class="text-[11px] font-mono text-[#63636E]">ETIMEDOUT (10s)</span>
+            </div>
+            <div role="alert" class="p-3 rounded-[6px] bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] text-[12.5px] space-y-1">
+              <div class="font-semibold">Connection timed out after 10 seconds</div>
+              <div>Check firewall allowlists, VPN routing, and confirm port <span class="font-mono">5432</span> accepts traffic from Smaug.</div>
+            </div>
+            <button class="h-[32px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] text-[12.5px] font-medium text-[#18181B]">Retry test</button>
+          </div>
+
+          <!-- 3. Unreachable Host -->
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#B91C1C]">3 · Unreachable Host</span>
+              <span class="text-[11px] font-mono text-[#63636E]">ENOTFOUND / ECONNREFUSED</span>
+            </div>
+            <div role="alert" class="p-3 rounded-[6px] bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] text-[12.5px] space-y-1">
+              <div class="font-semibold">Unable to reach host &#34;erp-db.internal:5432&#34;</div>
+              <div>Verify DNS hostname resolution and confirm the database server is listening.</div>
+            </div>
+            <button class="h-[32px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] text-[12.5px] font-medium text-[#18181B]">Check host &amp; port</button>
+          </div>
+
+          <!-- 4. SSL Configuration Failure -->
+          <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#B91C1C]">4 · SSL Configuration Failure</span>
+              <span class="text-[11px] font-mono text-[#63636E]">TLS Handshake Error</span>
+            </div>
+            <div role="alert" class="p-3 rounded-[6px] bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] text-[12.5px] space-y-1">
+              <div class="font-semibold">SSL/TLS handshake failed</div>
+              <div>The server rejected the SSL mode or certificate. Try switching SSL mode between <span class="font-mono">require</span> and <span class="font-mono">prefer</span>.</div>
+            </div>
+            <button class="h-[32px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] text-[12.5px] font-medium text-[#18181B]">Adjust SSL mode</button>
+          </div>
+
+        </div>
+
+        <!-- 5. Generic Connection Failure -->
+        <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-4 flex items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded-[4px] bg-[#FEE2E2] text-[#B91C1C] font-mono text-[11px] font-semibold mt-0.5">500</span>
+            <div>
+              <div class="font-semibold text-[13.5px] text-[#18181B]">Generic Connection Failure</div>
+              <p class="text-[12.5px] text-[#52525B]">An unexpected error occurred while testing the connection. All entered form values remain preserved. <span class="font-mono text-[#63636E]">Request ID: req_4a91c2</span></p>
+            </div>
+          </div>
+          <button class="h-[34px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0">Retry Test</button>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

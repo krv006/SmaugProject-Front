@@ -1,3 +1,4 @@
+import { updateMe, type Locale } from "@/shared/api";
 import {
   createContext,
   useContext,
@@ -24,6 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export function useAuth() {
+  const client = useQueryClient();
   const auth = useContext(AuthContext);
   const { data: session = { status: "initializing" } } = useQuery<Session>({
     queryKey: sessionKey,
@@ -35,6 +37,14 @@ export function useAuth() {
     login: auth.login,
     setup: auth.setup,
     logout: auth.logout,
+    async setLocale(locale: Locale) {
+      const updated = await updateMe({ locale });
+      client.setQueryData<Session>(sessionKey, (previous) =>
+        previous?.status === "authenticated" && previous.user.id === updated.id
+          ? { ...previous, user: { ...previous.user, locale: updated.locale } }
+          : previous,
+      );
+    },
     retry: auth.initialize,
   };
 }

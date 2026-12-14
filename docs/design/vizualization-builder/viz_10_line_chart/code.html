@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIZ-10 — Line Chart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Daily Active Buyers Trend</span>
+      </nav>
+      <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">Save Question</button>
+    </header>
+
+    <div class="flex-1 min-h-0 flex">
+      <div class="flex-1 p-5 flex flex-col bg-[#F7F8FA]">
+        <div class="flex-1 bg-white border border-[#E4E4E7] rounded-[8px] p-5 flex flex-col">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h2 class="font-semibold text-[15px] text-[#18181B]">Daily Active Buyers (New vs. Returning)</h2>
+              <p class="text-[12px] text-[#63636E]">Ordered date X-axis · Multi-series comparison</p>
+            </div>
+            <div class="flex items-center gap-4 text-[12px] text-[#52525B]">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#4F46E5]"></span>Returning Buyers</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#D97706]"></span>New Buyers</span>
+            </div>
+          </div>
+          <div class="flex-1 flex items-center justify-center">
+            <svg viewBox="0 0 740 320" class="w-full h-full max-h-[360px]">
+              <g stroke="#E4E4E7" stroke-dasharray="3 3">
+                <line x1="60" y1="40" x2="710" y2="40"></line><line x1="60" y1="100" x2="710" y2="100"></line><line x1="60" y1="160" x2="710" y2="160"></line><line x1="60" y1="220" x2="710" y2="220"></line>
+              </g>
+              <line x1="60" y1="280" x2="710" y2="280" stroke="#D4D4D8"></line>
+              <g fill="#63636E" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">
+                <text x="52" y="44">4,000</text><text x="52" y="104">3,000</text><text x="52" y="164">2,000</text><text x="52" y="224">1,000</text><text x="52" y="284">0</text>
+              </g>
+              <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="80,150 185,135 290,115 395,125 500,90 605,76 695,62"></polyline>
+              <polyline fill="none" stroke="#D97706" stroke-width="2.5" points="80,220 185,208 290,198 395,212 500,185 605,176 695,168"></polyline>
+              <g fill="#63636E" font-size="11" text-anchor="middle">
+                <text x="80" y="302">08 Dec</text><text x="185" y="302">09 Dec</text><text x="290" y="302">10 Dec</text><text x="395" y="302">11 Dec</text><text x="500" y="302">12 Dec</text><text x="605" y="302">13 Dec</text><text x="695" y="302">14 Dec</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <aside class="w-[320px] shrink-0 bg-white border-l border-[#E4E4E7] p-4 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
+          <span class="font-semibold text-[13.5px]">Line Settings</span>
+          <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-medium">line</span>
+        </div>
+        <div class="space-y-3">
+          <div class="space-y-1">
+            <label class="block text-[12px] font-medium text-[#18181B]">X-Axis (Date)</label>
+            <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px]"><option selected>activity_date (date)</option></select>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[12px] font-medium text-[#18181B]">Y-Axis (Measure)</label>
+            <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px]"><option selected>active_buyers (integer)</option></select>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[12px] font-medium text-[#18181B]">Series</label>
+            <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px]"><option selected>buyer_segment (text)</option></select>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

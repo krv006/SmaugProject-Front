@@ -1,3 +1,4 @@
+import { AuthLayout, Bootstrap } from "@/app/layouts/auth-layout";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { hasRole, useAuth } from "@/core/auth";
@@ -29,18 +30,16 @@ export function safeReturnTo(value: unknown) {
 }
 
 export function SessionGate() {
-  const { session, retry } = useAuth();
-  const { t } = useTranslation();
-  if (session.status === "initializing")
-    return <p role="status">{t("initializing")}</p>;
-  if (session.status === "initialization-failed") {
+  const { session } = useAuth();
+  if (
+    session.status === "initializing" ||
+    session.status === "initialization-failed"
+  )
     return (
-      <main>
-        <p role="alert">{t("sessionFailed")}</p>
-        <button onClick={() => void retry()}>{t("retry")}</button>
-      </main>
+      <AuthLayout>
+        <Bootstrap />
+      </AuthLayout>
     );
-  }
   return <Outlet />;
 }
 
@@ -49,7 +48,13 @@ export function ProtectedRoute({ roles }: { roles?: readonly Role[] }) {
   const { pathname, search, hash } = useLocation();
   const { t } = useTranslation();
   if (session.status === "setup-required")
-    return <Navigate to="/setup" replace />;
+    return (
+      <Navigate
+        to="/setup"
+        state={{ returnTo: pathname + search + hash }}
+        replace
+      />
+    );
   if (session.status === "expired" || session.status === "unauthenticated") {
     return (
       <Navigate

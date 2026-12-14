@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIZ-02 — Visualization Type Picker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Select Visualization Type</span>
+      </nav>
+      <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Save Question</button>
+    </header>
+
+    <div class="flex-1 min-h-0 flex">
+      <!-- Left: Chart Preview stays visible -->
+      <div class="flex-1 p-5 flex flex-col bg-[#F7F8FA]">
+        <div class="flex-1 bg-white border border-[#E4E4E7] rounded-[8px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold text-[15px] text-[#18181B]">Revenue by Region (Q1–Q2 2026)</h2>
+              <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11.5px] font-medium">Preview remains live during type selection</span>
+            </div>
+            <p class="text-[12px] text-[#63636E] mt-0.5">Columns detected: <code class="font-mono text-[#18181B]">region (text)</code>, <code class="font-mono text-[#18181B]">revenue_uzs (numeric)</code>, <code class="font-mono text-[#18181B]">order_count (int)</code> · 5 rows</p>
+          </div>
+          <svg viewBox="0 0 640 240" class="w-full h-[260px]">
+            <line x1="48" y1="210" x2="610" y2="210" stroke="#E4E4E7"></line>
+            <rect x="85" y="45" width="56" height="165" rx="4" fill="#4F46E5"></rect>
+            <rect x="195" y="95" width="56" height="115" rx="4" fill="#4F46E5"></rect>
+            <rect x="305" y="125" width="56" height="85" rx="4" fill="#4F46E5"></rect>
+            <rect x="415" y="145" width="56" height="65" rx="4" fill="#4F46E5"></rect>
+            <rect x="525" y="168" width="56" height="42" rx="4" fill="#4F46E5"></rect>
+            <g fill="#52525B" font-size="11" text-anchor="middle">
+              <text x="113" y="228">Tashkent</text><text x="223" y="228">Samarqand</text><text x="333" y="228">Buxoro</text><text x="443" y="228">Farg&#39;ona</text><text x="553" y="228">Namangan</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: 340px Type Picker Panel (All 10 MVP Variants) -->
+      <aside class="w-[340px] shrink-0 bg-white border-l border-[#E4E4E7] flex flex-col">
+        <div class="px-4 py-3 border-b border-[#E4E4E7] flex items-center justify-between">
+          <div>
+            <h2 class="font-semibold text-[14px] text-[#18181B]">Choose Visualization</h2>
+            <p class="text-[11.5px] text-[#63636E]">10 MVP types · Compatible vs. Incompatible</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-medium">Auto-checked</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- Compatible & Selected Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- 1. Table -->
+            <button class="p-3 rounded-[8px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-left space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-[12.5px] text-[#18181B]">Table</span>
+              </div>
+              <div class="text-[11px] text-[#63636E]">Always compatible</div>
+            </button>
+
+            <!-- 2. Vertical Bar (Selected + Suggested) -->
+            <button class="p-3 rounded-[8px] border-2 border-[#4F46E5] bg-[#EEF2FF] text-left space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-[12.5px] text-[#4F46E5]">Vertical Bar</span>
+              </div>
+              <div class="text-[11px] text-[#4F46E5] font-medium">Suggested · Selected</div>
+            </button>
+
+            <!-- 3. Horizontal Bar -->
+            <button class="p-3 rounded-[8px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-left space-y-1">
+              <div class="font-medium text-[12.5px] text-[#18181B]">Horizontal Bar</div>
+              <div class="text-[11px] text-[#63636E]">Bar variant</div>
+            </button>
+
+            <!-- 4. Stacked Bar -->
+            <button class="p-3 rounded-[8px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-left space-y-1">
+              <div class="font-medium text-[12.5px] text-[#18181B]">Stacked Bar</div>
+              <div class="text-[11px] text-[#63636E]">2 measures ready</div>
+            </button>
+
+            <!-- 5. Pie -->
+            <button class="p-3 rounded-[8px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-left space-y-1">
+              <div class="font-medium text-[12.5px] text-[#18181B]">Pie</div>
+              <div class="text-[11px] text-[#63636E]">5 of 7 max slices</div>
+            </button>
+
+            <!-- 6. Donut -->
+            <button class="p-3 rounded-[8px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-left space-y-1">
+              <div class="font-medium text-[12.5px] text-[#18181B]">Donut</div>
+              <div class="text-[11px] text-[#63636E]">Pie variant</div>
+            </button>
+
+            <!-- 7. Pivot Table -->
+            <button class="p-3 rounded-[8px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] text-left space-y-1 col-span-2">
+              <div class="font-medium text-[12.5px] text-[#18181B]">Pivot Table</div>
+              <div class="text-[11px] text-[#63636E]">Row dimension + numeric measure ready</div>
+            </button>
+          </div>
+
+          <!-- Incompatible Types with Explicit Explanations -->
+          <div class="pt-3 border-t border-[#E4E4E7] space-y-2">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-[#63636E]">Incompatible with Current Result</div>
+
+            <!-- 8. KPI -->
+            <div class="p-2.5 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] space-y-0.5">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-[12.5px] text-[#52525B]">KPI</span>
+                <span class="text-[11px] text-[#991B1B] font-medium">Incompatible</span>
+              </div>
+              <p class="text-[11px] text-[#63636E]">Requires a single-row result (returned 5 rows).</p>
+            </div>
+
+            <!-- 9. Line -->
+            <div class="p-2.5 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] space-y-0.5">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-[12.5px] text-[#52525B]">Line</span>
+                <span class="text-[11px] text-[#991B1B] font-medium">Incompatible</span>
+              </div>
+              <p class="text-[11px] text-[#63636E]">Requires a date/time or ordered numeric X-axis.</p>
+            </div>
+
+            <!-- 10. Area -->
+            <div class="p-2.5 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] space-y-0.5">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-[12.5px] text-[#52525B]">Area</span>
+                <span class="text-[11px] text-[#991B1B] font-medium">Incompatible</span>
+              </div>
+              <p class="text-[11px] text-[#63636E]">Requires a date/time or ordered numeric X-axis.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

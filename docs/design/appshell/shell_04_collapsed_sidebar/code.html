@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHELL-04 — Collapsed Sidebar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Collapsed Sidebar (56px) -->
+  <aside class="w-[56px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col items-center justify-between py-2.5 select-none relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full flex flex-col items-center gap-2">
+      <!-- Brand Mark -->
+      <div class="h-[40px] w-full flex items-center justify-center border-b border-[#E4E4E7] pb-2">
+        <div class="w-7 h-7 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+      </div>
+
+      <!-- Expand Trigger -->
+      <button class="w-9 h-8 rounded-[6px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5]" title="Expand sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg>
+      </button>
+
+      <!-- Nav Icons -->
+      <nav class="flex flex-col items-center gap-1 w-full px-2 pt-1">
+        <a href="#" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]" aria-label="Home">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        </a>
+        <a href="#" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]" aria-label="Questions">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+        </a>
+        <a href="#" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]" aria-label="Dashboards">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+        </a>
+
+        <!-- Active Collections Icon with Visible Tooltip -->
+        <div class="relative flex items-center">
+          <a href="#" class="w-9 h-9 rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center ring-2 ring-[#4F46E5]/30" aria-label="Collections">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>
+          </a>
+          <div class="absolute left-[48px] z-20 px-2.5 py-1.5 rounded-[6px] bg-[#18181B] text-white text-[12px] font-medium whitespace-nowrap shadow-lg">
+            Collections · Click to expand tree
+          </div>
+        </div>
+
+        <div class="w-6 border-t border-[#E4E4E7] my-1"></div>
+
+        <a href="#" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]" aria-label="Data Explorer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+        </a>
+        <a href="#" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]" aria-label="Files">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path></svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="px-2 pt-2 border-t border-[#E4E4E7]">
+      <a href="#" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-[#52525B] hover:bg-[#F4F4F5]" aria-label="Administration">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <button class="w-7 h-7 rounded-[6px] flex items-center justify-center hover:bg-[#F4F4F5] text-[#63636E]">←</button>
+        <a href="#" class="hover:text-[#18181B]">Collections</a><span>/</span>
+        <a href="#" class="hover:text-[#18181B]">Shared</a><span>/</span>
+        <span class="font-semibold text-[#18181B]">Sales &amp; Distribution</span>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button class="w-[240px] h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12.5px] text-[#63636E]">
+          <span>Search...</span>
+          <kbd class="font-mono text-[10px] bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">+ New</button>
+        <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#E4E4E7] bg-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-semibold text-[10.5px] flex items-center justify-center">DK</span>
+          <span class="text-[12.5px] font-medium">Dilshod K.</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 max-w-3xl space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-semibold">SHELL-04</span>
+          <h1 class="text-[18px] font-semibold">Collapsed Sidebar (56px)</h1>
+        </div>
+        <p class="text-[13.5px] text-[#52525B]">When collapsed to 56px, the active destination name stays visible in the header breadcrumb, every icon provides a tooltip on hover/focus, and clicking Collections expands the sidebar to 232px.</p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

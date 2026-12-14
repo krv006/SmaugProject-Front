@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPLORER-11 — Analyst Permissions &amp; Restricted Access</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Analyst Sidebar (232px — No Administration Footer) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] tracking-[-0.015em] text-[#18181B]">Smaug</span>
+      </a>
+      <button class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[#63636E] hover:bg-[#F4F4F5]" title="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Data Explorer</a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] hover:bg-[#F4F4F5] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+    <div class="p-3 border-t border-[#E4E4E7] text-[11px] text-[#63636E]">
+      Role: <span class="font-mono text-[#18181B]">Analyst</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span class="font-semibold text-[#18181B]">Data Explorer — Role &amp; Permission Matrix</span>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#E4E4E7] bg-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-semibold text-[10.5px] flex items-center justify-center">AN</span>
+          <span class="text-[12.5px] font-medium">Aziza N. (Analyst)</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 grid grid-cols-2 gap-6 overflow-y-auto">
+      <!-- Left: Analyst Action Visibility (B vs S Grants) -->
+      <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-5 flex flex-col">
+        <div class="space-y-1">
+          <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-semibold">ANALYST · READ-ONLY EXPLORER</span>
+          <h2 class="text-[15px] font-semibold text-[#18181B]">Grant-Aware Analytical Actions</h2>
+          <p class="text-[12.5px] text-[#52525B] text-balance">Analysts never see administrative source management (<span class="font-mono">Sync Schema</span> or <span class="font-mono">Source settings</span>). Analytical entry points depend on <span class="font-mono">B</span> and <span class="font-mono">S</span> grants.</p>
+        </div>
+
+        <!-- Case A: B + S Grants -->
+        <div class="border border-[#E4E4E7] rounded-[8px] p-4 space-y-2.5 bg-[#F7F8FA]">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[12px] font-semibold text-[#18181B]">public.orders_ledger</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-mono text-[10.5px]">B + S Grants</span>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button class="h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[12.5px] font-medium">Open SQL</button>
+            <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12.5px] font-medium">+ New Question</button>
+          </div>
+        </div>
+
+        <!-- Case B: B Grant Only (No SQL) -->
+        <div class="border border-[#E4E4E7] rounded-[8px] p-4 space-y-2.5 bg-[#F7F8FA]">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[12px] font-semibold text-[#18181B]">public.orders_ledger</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#78350F] font-mono text-[10.5px]">B Grant Only (No S)</span>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12.5px] font-medium">+ New Question</button>
+            <span class="text-[12px] text-[#63636E] italic">Open SQL omitted</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Viewer / Unauthorized Isolated 403 Forbidden (SYS-05) -->
+      <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-[4px] bg-[#FEE2E2] text-[#B91C1C] font-mono text-[11px] font-semibold">SYS-05 · VIEWER / DIRECT URL 403</span>
+          </div>
+
+          <div class="border border-[#E4E4E7] rounded-[8px] bg-[#F7F8FA] p-6 text-center space-y-3">
+            <div class="w-10 h-10 rounded-[8px] bg-[#FEE2E2] text-[#B91C1C] flex items-center justify-center mx-auto">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h2 class="text-[16px] font-semibold text-[#18181B]">Access Denied (403)</h2>
+            <p class="text-[13px] text-[#52525B] max-w-sm mx-auto text-balance">You do not have permission to access Data Explorer. Contact your administrator if you need analytical schema access.</p>
+            <div class="pt-2 flex items-center justify-center gap-2.5">
+              <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white text-[12.5px] font-medium">Back to Home</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] text-[12px] text-[#52525B] text-balance">
+          <span class="font-semibold text-[#18181B]">Security rule:</span> <span class="font-mono">Data Explorer</span> is hidden in Viewer navigation, and direct URL access renders this isolated state without exposing restricted source names, schemas, or tables.
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

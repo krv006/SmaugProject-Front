@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIZ-01 — Visualization Workspace &amp; Suggested Chart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+      </a>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Data Explorer</a>
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- App Header (52px) -->
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Monthly Revenue by Region</span>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">+ New</button>
+      </div>
+    </header>
+
+    <!-- Question Toolbar (48px) -->
+    <div class="h-[48px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button class="h-[30px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[12px] font-medium text-[#18181B] shrink-0 whitespace-nowrap">← Back to Query</button>
+        <span class="font-semibold text-[14px] text-[#18181B] truncate">Monthly Revenue by Region</span>
+        <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11.5px] font-medium shrink-0">production_analytics_pg</span>
+        <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] text-[11.5px] font-medium shrink-0">Unsaved</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] font-medium text-[12.5px] shrink-0 whitespace-nowrap">Refresh</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Save Question</button>
+      </div>
+    </div>
+
+    <!-- Visualization Workspace (Main Preview + 320px Settings Panel) -->
+    <div class="flex-1 min-h-0 flex">
+      <!-- Main Preview Area -->
+      <div class="flex-1 min-w-0 flex flex-col bg-[#F7F8FA]">
+        <!-- Result Metadata & View Mode Bar -->
+        <div class="px-5 py-2.5 bg-white border-b border-[#E4E4E7] flex items-center justify-between gap-4 shrink-0">
+          <div class="flex items-center gap-3 text-[12px]">
+            <div class="flex items-center gap-1 bg-[#F7F8FA] border border-[#E4E4E7] p-0.5 rounded-[6px]">
+              <button class="h-[24px] px-2.5 rounded-[4px] text-[#52525B] font-medium">Table</button>
+              <button class="h-[24px] px-2.5 rounded-[4px] bg-white text-[#4F46E5] font-medium shadow-xs">Visualize</button>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11.5px] font-medium">Suggested: Line Chart (Date + Numeric)</span>
+            <span class="tabular-nums text-[#52525B]"><strong class="text-[#18181B]">18 rows</strong> · 184 ms</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-[28px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[12px] font-medium text-[#52525B] shrink-0 whitespace-nowrap">Expand Preview</button>
+          </div>
+        </div>
+
+        <!-- Live Chart Canvas -->
+        <div class="flex-1 p-5 flex flex-col min-h-0">
+          <div class="flex-1 bg-white border border-[#E4E4E7] rounded-[8px] p-5 flex flex-col">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h2 class="font-semibold text-[15px] text-[#18181B]">Monthly Revenue by Region (UZS)</h2>
+                <p class="text-[12px] text-[#63636E]">Rendered via Apache ECharts · Auto-suggested from date &amp; numeric columns</p>
+              </div>
+              <div class="flex items-center gap-4 text-[12px] text-[#52525B]">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#4F46E5]"></span>Tashkent</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>Samarqand</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>Buxoro</span>
+              </div>
+            </div>
+
+            <!-- ECharts-style Line SVG -->
+            <div class="flex-1 flex items-center justify-center">
+              <svg viewBox="0 0 760 320" class="w-full h-full max-h-[380px]">
+                <g stroke="#E4E4E7" stroke-dasharray="3 3" stroke-width="1">
+                  <line x1="64" y1="30" x2="730" y2="30"></line><line x1="64" y1="95" x2="730" y2="95"></line><line x1="64" y1="160" x2="730" y2="160"></line><line x1="64" y1="225" x2="730" y2="225"></line>
+                </g>
+                <line x1="64" y1="280" x2="730" y2="280" stroke="#D4D4D8" stroke-width="1"></line>
+                <g fill="#63636E" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">
+                  <text x="56" y="34">400M</text><text x="56" y="99">300M</text><text x="56" y="164">200M</text><text x="56" y="229">100M</text><text x="56" y="284">0</text>
+                </g>
+                <g fill="#63636E" font-size="11" text-anchor="middle">
+                  <text x="90" y="302">Jan 2026</text><text x="215" y="302">Feb 2026</text><text x="340" y="302">Mar 2026</text><text x="465" y="302">Apr 2026</text><text x="590" y="302">May 2026</text><text x="710" y="302">Jun 2026</text>
+                </g>
+                <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="90,145 215,128 340,95 465,110 590,68 710,52"></polyline>
+                <polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="90,218 215,205 340,188 465,192 590,170 710,158"></polyline>
+                <polyline fill="none" stroke="#0D9488" stroke-width="2.5" points="90,252 215,244 340,236 465,240 590,226 710,214"></polyline>
+                <g fill="#4F46E5"><circle cx="90" cy="145" r="3.5"></circle><circle cx="215" cy="128" r="3.5"></circle><circle cx="340" cy="95" r="3.5"></circle><circle cx="465" cy="110" r="3.5"></circle><circle cx="590" cy="68" r="3.5"></circle><circle cx="710" cy="52" r="3.5"></circle></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visualization Settings Panel (320px) -->
+      <aside class="w-[320px] shrink-0 bg-white border-l border-[#E4E4E7] flex flex-col">
+        <div class="px-4 py-3 border-b border-[#E4E4E7] flex items-center justify-between shrink-0">
+          <span class="font-semibold text-[13.5px] text-[#18181B]">Visualization Settings</span>
+          <button aria-label="Collapse Settings" class="h-[26px] px-2 rounded-[4px] border border-[#E4E4E7] text-[11.5px] text-[#52525B] hover:bg-[#F4F4F5]">Collapse</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="px-4 pt-2 border-b border-[#E4E4E7] flex items-center gap-4 text-[12.5px] shrink-0">
+          <button class="pb-2 border-b-2 border-[#4F46E5] text-[#4F46E5] font-semibold">Data</button>
+          <button class="pb-2 border-b-2 border-transparent text-[#52525B] font-medium">Display</button>
+          <button class="pb-2 border-b-2 border-transparent text-[#52525B] font-medium">Format</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- Chart Type Selector Trigger -->
+          <div class="space-y-1.5">
+            <label class="block text-[11.5px] font-semibold uppercase tracking-wide text-[#63636E]">Visualization Type</label>
+            <button class="w-full h-[36px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F7F8FA] flex items-center justify-between text-[13px] font-medium">
+              <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span>
+                <span>Line Chart</span>
+              </span>
+              <span class="text-[11px] px-1.5 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5]">Suggested</span>
+            </button>
+          </div>
+
+          <!-- Field Mapping -->
+          <div class="space-y-3 pt-2 border-t border-[#E4E4E7]">
+            <div class="space-y-1">
+              <label class="block text-[12px] font-medium text-[#18181B]">X-Axis (Date / Ordered)</label>
+              <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                <option selected>month_start (timestamp)</option>
+                <option>region (text)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[12px] font-medium text-[#18181B]">Y-Axis (Numeric Measure)</label>
+              <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                <option selected>revenue_uzs (numeric)</option>
+                <option>order_count (integer)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[12px] font-medium text-[#18181B]">Series / Breakdown</label>
+              <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                <option selected>region (text)</option>
+                <option>None</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#E4E4E7] flex items-center justify-between text-[12px] text-[#63636E]">
+            <span>Appearance changes do not re-run SQL.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

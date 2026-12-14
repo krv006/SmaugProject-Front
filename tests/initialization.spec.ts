@@ -1,6 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { user } from "../src/test-user";
 
+test.beforeEach(async ({ page }) => {
+  await page.route(
+    /\/api\/v1\/(collections|data-sources|questions|dashboards)$/,
+    (route) => route.fulfill({ json: [] }),
+  );
+});
+
 test("renders both routes and navigates home", async ({ page }) => {
   await page.route("**/api/v1/setup/status", (route) =>
     route.fulfill({ json: { needs_setup: false } }),
@@ -17,8 +24,12 @@ test("renders both routes and navigates home", async ({ page }) => {
     page.getByRole("heading", { name: "Sahifa topilmadi" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Bosh sahifaga qaytish" }).click();
-  await expect(page.getByRole("heading", { name: "Smaug" })).toBeVisible();
-  await expect(page.getByText("Ilova ishga tayyor.")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Bosh sahifa" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Saqlangan savollar" }),
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -53,13 +64,17 @@ test("restores HttpOnly cookies on reload and redirects when they expire", async
   await page.goto("/login");
   await expect(page).toHaveURL("/");
   await page.reload();
-  await expect(page.getByText("Smaug")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Bosh sahifa" }),
+  ).toBeVisible();
   expect(await page.evaluate(() => document.cookie)).not.toContain(
     "access_token",
   );
   await context.clearCookies();
   await page.reload();
   await expect(page).toHaveURL("/login");
-  await expect(page.getByRole("heading", { name: "Kirish" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Smaug’ga kirish" }),
+  ).toBeVisible();
   expect(attempts).toBe(1);
 });

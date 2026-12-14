@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHELL-06 — User Menu, Theme and Language</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px]">Smaug</span>
+      </div>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col relative">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span class="font-semibold text-[#18181B]">Home</span>
+      </nav>
+
+      <div class="flex items-center gap-2.5 relative">
+        <button class="w-[240px] h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12.5px] text-[#63636E]">
+          <span>Search...</span>
+          <kbd class="font-mono text-[10px] bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">+ New</button>
+
+        <!-- Active User Menu Trigger -->
+        <div class="relative">
+          <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF] flex items-center gap-2 ring-2 ring-[#4F46E5]/25" aria-expanded="true">
+            <span class="w-5 h-5 rounded-full bg-[#4F46E5] text-white font-semibold text-[10.5px] flex items-center justify-center">DK</span>
+            <span class="text-[12.5px] font-medium text-[#18181B]">Dilshod K.</span>
+          </button>
+
+          <!-- User Profile, Theme & Language Popover (SH-05 / SH-06) -->
+          <div class="absolute right-0 top-[40px] w-[280px] bg-white border border-[#E4E4E7] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.10)] p-2 z-30 space-y-2" role="menu">
+            <!-- Identity Header -->
+            <div class="px-2.5 py-2 border-b border-[#E4E4E7]">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-[#18181B]">Dilshod Karimov</span>
+                <span class="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[10.5px] font-semibold">Admin</span>
+              </div>
+              <div class="text-[12px] text-[#63636E] mt-0.5">d.karimov@enterprise.uz</div>
+            </div>
+
+            <!-- Theme Switcher -->
+            <div class="px-2.5 py-1 space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Theme</div>
+              <div class="grid grid-cols-3 gap-1 bg-[#F4F4F5] p-0.5 rounded-[6px] border border-[#E4E4E7] text-[12px]">
+                <button class="h-[26px] rounded-[5px] bg-white font-medium text-[#18181B] shadow-sm">Light</button>
+                <button class="h-[26px] rounded-[5px] text-[#52525B] hover:text-[#18181B]">Dark</button>
+                <button class="h-[26px] rounded-[5px] text-[#52525B] hover:text-[#18181B]">System</button>
+              </div>
+            </div>
+
+            <!-- Language Switcher (UZ / RU / EN) -->
+            <div class="px-2.5 py-1 space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Language</div>
+              <div class="grid grid-cols-3 gap-1 bg-[#F4F4F5] p-0.5 rounded-[6px] border border-[#E4E4E7] text-[12px]">
+                <button class="h-[26px] rounded-[5px] text-[#52525B] hover:text-[#18181B]">O‘zbekcha</button>
+                <button class="h-[26px] rounded-[5px] text-[#52525B] hover:text-[#18181B]">Русский</button>
+                <button class="h-[26px] rounded-[5px] bg-white font-medium text-[#18181B] shadow-sm">English</button>
+              </div>
+            </div>
+
+            <div class="border-t border-[#E4E4E7] pt-1 space-y-0.5">
+              <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5] font-medium">Profile Settings</a>
+              <a href="#" class="block px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5] font-medium">Administration</a>
+              <div class="border-t border-[#E4E4E7] my-1"></div>
+              <a href="#" class="block px-2.5 py-1.5 rounded-[6px] text-[#B91C1C] hover:bg-[#FEE2E2] font-medium">Sign out of all sessions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 max-w-2xl space-y-2">
+        <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-semibold">SHELL-06 · SH-05 / SH-06</span>
+        <h1 class="text-[18px] font-semibold">User Menu, Theme &amp; Language</h1>
+        <p class="text-[13.5px] text-[#52525B]">Direct theme switching (Light/Dark/System) and localization switching (Uzbek Latin, Russian, English) with immediate header/navigation updates.</p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

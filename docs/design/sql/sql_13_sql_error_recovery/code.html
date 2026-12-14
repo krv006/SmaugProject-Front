@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL-13 — SQL Error &amp; Recovery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+      </a>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Data Explorer</a>
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- App Header (52px) -->
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Cohort Retention Breakdown — SQL</span>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">+ New</button>
+      </div>
+    </header>
+
+    <!-- Question Toolbar (48px) -->
+    <div class="h-[48px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-semibold text-[14px] text-[#18181B] truncate">Cohort Retention Breakdown — SQL</span>
+        <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11.5px] font-medium shrink-0">production_analytics_pg</span>
+        <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] text-[11.5px] font-medium shrink-0">Execution failed</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] font-medium text-[12.5px] shrink-0 whitespace-nowrap">History</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] font-medium text-[12.5px] shrink-0 whitespace-nowrap">Save Question</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[12.5px] flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+          <span>Retry (⌘↵)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="flex-1 min-h-0 flex">
+      <!-- Schema Browser (256px) -->
+      <aside class="w-[256px] shrink-0 bg-white border-r border-[#E4E4E7] flex flex-col">
+        <div class="p-3 border-b border-[#E4E4E7] space-y-2">
+          <select aria-label="SQL Data Source" class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+            <option selected>production_analytics_pg</option>
+          </select>
+          <input type="text" placeholder="Search schema..." class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-[#F7F8FA] text-[12px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+        </div>
+        <div class="flex-1 overflow-y-auto p-2 space-y-1 font-mono text-[12px]">
+          <div class="px-2 py-1 font-sans text-[11px] font-semibold uppercase text-[#63636E]">public</div>
+          <div class="px-2 py-1.5 rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium">▾ orders_ledger</div>
+          <div class="pl-4 space-y-0.5 text-[11.5px]">
+            <div class="px-2 py-1 rounded hover:bg-[#F4F4F5] flex items-center justify-between"><span>order_id</span><span class="text-[#63636E]">uuid</span></div>
+            <div class="px-2 py-1 rounded hover:bg-[#F4F4F5] flex items-center justify-between"><span>created_at</span><span class="text-[#63636E]">timestamptz</span></div>
+            <div class="px-2 py-1 rounded hover:bg-[#F4F4F5] flex items-center justify-between"><span>customer_id</span><span class="text-[#63636E]">uuid</span></div>
+            <div class="px-2 py-1 rounded hover:bg-[#F4F4F5] flex items-center justify-between"><span>net_amount_uzs</span><span class="text-[#63636E]">numeric</span></div>
+          </div>
+          <div class="px-2 py-1.5 rounded hover:bg-[#F4F4F5] text-[#52525B]">▸ customers_dim</div>
+        </div>
+      </aside>
+
+      <!-- Editor + Error Recovery Pane -->
+      <div class="flex-1 min-w-0 flex flex-col">
+        <!-- SQL Editor Toolbar -->
+        <div class="h-[36px] bg-[#F7F8FA] border-b border-[#E4E4E7] px-4 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2 text-[11.5px]">
+            <span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534] font-medium">Read-only</span>
+            <span class="text-[#52525B]">PostgreSQL · Draft preserved on error</span>
+          </div>
+          <span class="text-[11.5px] font-mono text-[#B91C1C] font-medium">Error at Line 5, Col 12</span>
+        </div>
+
+        <!-- Monaco Editor with Inline Error Marker -->
+        <div class="h-[224px] bg-white border-b border-[#E4E4E7] flex font-mono text-[12.5px] leading-[1.6] overflow-auto shrink-0">
+          <div class="w-[44px] bg-[#F7F8FA] border-r border-[#E4E4E7] py-2.5 text-right pr-2.5 text-[#63636E] select-none shrink-0">
+            <div>1</div><div>2</div><div>3</div><div>4</div><div class="text-[#991B1B] font-semibold bg-[#FEE2E2]">5</div><div>6</div><div>7</div>
+          </div>
+          <pre class="flex-1 p-2.5 text-[#18181B]"><code><span class="text-[#4F46E5] font-medium">SELECT</span>
+  <span class="text-[#0369A1]">DATE_TRUNC</span>(<span class="text-[#15803D]">&#39;month&#39;</span>, o.created_at) <span class="text-[#4F46E5] font-medium">AS</span> cohort_month,
+  <span class="text-[#0369A1]">COUNT</span>(<span class="text-[#4F46E5] font-medium">DISTINCT</span> o.customer_id) <span class="text-[#4F46E5] font-medium">AS</span> active_buyers,
+  <span class="text-[#0369A1]">SUM</span>(o.net_amount_uzs) <span class="text-[#4F46E5] font-medium">AS</span> net_revenue
+<span class="bg-[#FEE2E2] block -mx-2.5 px-2.5"><span class="text-[#4F46E5] font-medium">FROM</span> public.<span class="underline decoration-[#DC2626] decoration-wavy font-semibold text-[#991B1B]">orders_ledgr</span> o</span>
+<span class="text-[#4F46E5] font-medium">WHERE</span> o.created_at &gt;= <span class="text-[#15803D]">&#39;2026-01-01&#39;</span>
+<span class="text-[#4F46E5] font-medium">GROUP BY</span> 1 <span class="text-[#4F46E5] font-medium">ORDER BY</span> 1 <span class="text-[#4F46E5] font-medium">ASC</span>;</code></pre>
+        </div>
+
+        <!-- Primary Error Banner & Recovery Panel -->
+        <div class="flex-1 bg-[#F7F8FA] p-5 overflow-y-auto space-y-4">
+          <div class="bg-white border border-[#FECACA] rounded-[8px] p-4 space-y-3">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-[6px] bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center shrink-0 mt-0.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-semibold text-[14px] text-[#18181B]">SQL Execution Error — Relation Not Found</h2>
+                    <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-mono text-[11px] font-medium">42P01</span>
+                  </div>
+                  <p class="text-[12.5px] text-[#52525B] font-mono">ERROR: relation &#34;public.orders_ledgr&#34; does not exist (Line 5, Column 12)</p>
+                  <p class="text-[12px] text-[#63636E]">Your SQL draft is preserved in the editor. Did you mean <button class="font-mono text-[#4F46E5] underline font-medium">public.orders_ledger</button>?</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0 space-y-0.5">
+                <div class="text-[11px] text-[#63636E]">Request ID</div>
+                <div class="font-mono text-[11.5px] text-[#18181B] bg-[#F4F4F5] px-2 py-0.5 rounded">req_8f2a9c41</div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[#E4E4E7] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Focus Line 5</button>
+                <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] font-medium text-[12.5px] shrink-0 whitespace-nowrap">Retry Query</button>
+                <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] font-medium text-[12.5px] shrink-0 whitespace-nowrap">Open Query History</button>
+              </div>
+              <button class="h-[32px] px-3 rounded-[6px] text-[#52525B] hover:text-[#18181B] font-medium text-[12px] shrink-0 whitespace-nowrap">Copy Error Details</button>
+            </div>
+          </div>
+
+          <!-- Other Backend Error States Reference Strip -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-[#63636E]">Handled Backend Error States &amp; Recovery</div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E]">QUERY_TIMEOUT</span>
+                  <span class="font-mono text-[11px] text-[#63636E] tabular-nums">60s limit</span>
+                </div>
+                <div class="font-semibold text-[12.5px] text-[#18181B]">Execution Timed Out</div>
+                <p class="text-[12px] text-[#52525B]">Query exceeded the 60s default (max 300s). Add a date filter or LIMIT, then retry.</p>
+              </div>
+
+              <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B]">42703</span>
+                  <span class="font-mono text-[11px] text-[#63636E]">Schema mismatch</span>
+                </div>
+                <div class="font-semibold text-[12.5px] text-[#18181B]">Missing Column</div>
+                <p class="text-[12px] text-[#52525B]">Verify column names in the Schema Browser or refresh source metadata.</p>
+              </div>
+
+              <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B]">CONN_FAILED</span>
+                  <span class="font-mono text-[11px] text-[#63636E]">503</span>
+                </div>
+                <div class="font-semibold text-[12.5px] text-[#18181B]">Connection Failure</div>
+                <p class="text-[12px] text-[#52525B] text-balance">Database unreachable. Switch data source or check Data Sources health.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

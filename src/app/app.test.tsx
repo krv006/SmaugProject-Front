@@ -21,7 +21,7 @@ beforeEach(async () => {
   return fixture((path) =>
     path === "/setup/status"
       ? { data: { needs_setup: false } }
-      : { data: user },
+      : { data: path === "/me" ? user : [] },
   );
 });
 
@@ -36,9 +36,13 @@ function renderRoute(path: string) {
 test("renders the home route and initializes the toaster", async () => {
   renderRoute("/");
   expect(
-    await screen.findByRole("heading", { name: "Smaug" }),
+    await screen.findByRole(
+      "heading",
+      { name: "Bosh sahifa" },
+      { timeout: 5000 },
+    ),
   ).toBeInTheDocument();
-  expect(screen.getByText("Ilova ishga tayyor.")).toBeInTheDocument();
+  expect(await screen.findByText("Saqlangan savollar")).toBeInTheDocument();
   expect(
     screen.getByRole("region", { name: /notifications/i }),
   ).toBeInTheDocument();
@@ -52,9 +56,13 @@ test("redirects guests without flashing the protected route", async () => {
   );
   try {
     renderRoute("/");
-    expect(screen.queryByText("Smaug")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Bosh sahifa" })).toBeNull();
     expect(
-      await screen.findByRole("heading", { name: "Kirish" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Smaug’ga kirish" },
+        { timeout: 5000 },
+      ),
     ).toBeVisible();
   } finally {
     restore();
@@ -63,7 +71,9 @@ test("redirects guests without flashing the protected route", async () => {
 
 test("redirects an authenticated guest route to home", async () => {
   renderRoute("/login");
-  expect(await screen.findByText("Smaug")).toBeVisible();
+  expect(
+    await screen.findByRole("heading", { name: "Bosh sahifa" }),
+  ).toBeVisible();
 });
 
 test("setup takes priority over login", async () => {
@@ -85,8 +95,12 @@ test("initialization failure offers retry without redirecting to login", async (
     "Sessiyani tekshirib bo‘lmadi.",
   );
   restore();
-  await act(async () => screen.getByRole("button").click());
-  expect(await screen.findByText("Smaug")).toBeVisible();
+  await act(async () =>
+    screen.getByRole("button", { name: "Qayta urinish" }).click(),
+  );
+  expect(
+    await screen.findByRole("heading", { name: "Bosh sahifa" }),
+  ).toBeVisible();
 });
 
 test("denies a non-admin before rendering an admin outlet", async () => {

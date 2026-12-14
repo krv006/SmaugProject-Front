@@ -89,6 +89,12 @@ test("Precision themes, density, keyboard and overlays", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(page.locator('[role="img"] svg')).toBeVisible();
   await contrast(page);
+  await page.locator('[role="img"] svg').hover();
+  await page.waitForTimeout(300);
+  await page
+    .locator('[role="img"]')
+    .screenshot({ path: path + "dark-tooltip.png" });
+  await page.mouse.move(0, 0);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path + "dark-1440.png" });
   await button("Dialog").focus();

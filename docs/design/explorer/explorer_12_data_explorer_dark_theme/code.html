@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPLORER-12 — Data Explorer Dark Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #111113; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) — Dark Theme -->
+  <aside class="w-[232px] shrink-0 bg-[#18181B] border-r border-[#2C2C30] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#2C2C30] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#818CF8] flex items-center justify-center text-[#0F172A]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] tracking-[-0.015em] text-[#F4F4F5]">Smaug</span>
+      </a>
+      <button class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[#A1A1AA] hover:bg-[#202024] hover:text-[#F4F4F5]" title="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024] hover:text-[#F4F4F5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024] hover:text-[#F4F4F5] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024] hover:text-[#F4F4F5] font-medium">Dashboards</a>
+      </nav>
+
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E98]">Collections</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[28px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024]">Personal</a>
+          <a href="#" class="flex items-center px-2.5 h-[28px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024]">Shared</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E98]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#1E1B4B] text-[#A5B4FC] border border-[#4338CA]/40 font-medium" aria-current="page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+            <span>Data Explorer</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-2 border-t border-[#2C2C30]">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] bg-[#202024] border border-[#2C2C30] text-[#F4F4F5] font-medium">
+        <span>Administration</span><span class="text-[10.5px] font-mono text-[#A1A1AA]">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-[#18181B] border-b border-[#2C2C30] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#A1A1AA] min-w-0">
+        <a href="#" class="hover:text-[#F4F4F5] shrink-0">Data Explorer</a>
+        <span>/</span>
+        <span class="font-mono text-[12.5px] truncate">production_analytics_pg</span>
+        <span>/</span>
+        <span class="font-semibold text-[#F4F4F5] font-mono text-[12.5px] truncate">public.orders_ledger</span>
+      </nav>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button class="w-[220px] h-[32px] px-2.5 rounded-[6px] bg-[#111113] border border-[#2C2C30] flex items-center justify-between text-[12.5px] text-[#8E8E98]">
+          <span>Search...</span><kbd class="font-mono text-[10px] bg-[#18181B] border border-[#2C2C30] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#818CF8] hover:bg-[#A5B4FC] text-[#0F172A] font-semibold text-[12.5px]">+ New</button>
+        <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#2C2C30] bg-[#202024] flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[#1E1B4B] text-[#A5B4FC] font-semibold text-[10.5px] flex items-center justify-center">DK</span>
+          <span class="text-[12.5px] font-medium text-[#F4F4F5]">Dilshod K.</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 min-h-0 flex">
+      <!-- Left Explorer Panel (264px) -->
+      <section class="w-[264px] shrink-0 bg-[#18181B] border-r border-[#2C2C30] flex flex-col">
+        <div class="p-3 border-b border-[#2C2C30] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#8E8E98]">Data Source</span>
+            <a href="#" class="text-[11px] font-medium text-[#A5B4FC]">Source settings</a>
+          </div>
+          <button class="w-full h-[32px] px-2.5 rounded-[6px] bg-[#202024] border border-[#2C2C30] flex items-center justify-between gap-2 text-left">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-[#4ADE80] shrink-0"></span>
+              <span class="font-mono text-[12px] font-medium text-[#F4F4F5] truncate">production_analytics_pg</span>
+            </span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-[#8E8E98] shrink-0"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <input type="text" placeholder="Filter schemas, tables..." class="w-full h-[32px] px-2.5 rounded-[6px] bg-[#111113] border border-[#2C2C30] text-[12.5px] text-[#F4F4F5] placeholder-[#8E8E98]">
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-2 space-y-1 font-mono text-[12px]">
+          <div class="px-2 h-[28px] flex items-center justify-between text-[#A1A1AA] hover:bg-[#202024] rounded-[6px]">
+            <span>▸ analytics</span><span class="text-[10.5px] text-[#8E8E98]">4</span>
+          </div>
+          <div class="px-2 h-[28px] flex items-center justify-between text-[#F4F4F5] font-medium">
+            <span>▾ public</span><span class="text-[10.5px] text-[#8E8E98]">5</span>
+          </div>
+          <div class="ml-3 pl-2 border-l border-[#2C2C30] space-y-0.5">
+            <a href="#" class="flex items-center px-2 h-[28px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024]">customers</a>
+            <a href="#" class="flex items-center justify-between px-2 h-[28px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024]">
+              <span class="truncate">daily_revenue_summary</span>
+              <span class="text-[10px] bg-[#202024] text-[#8E8E98] px-1 rounded">V</span>
+            </a>
+            <a href="#" class="flex items-center justify-between px-2 h-[28px] rounded-[6px] bg-[#1E1B4B] text-[#A5B4FC] border border-[#4338CA]/40 font-medium">
+              <span>orders_ledger</span><span>12</span>
+            </a>
+            <a href="#" class="flex items-center px-2 h-[28px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024]">order_items</a>
+            <a href="#" class="flex items-center px-2 h-[28px] rounded-[6px] text-[#A1A1AA] hover:bg-[#202024]">regional_branches</a>
+          </div>
+          <div class="px-2 h-[28px] flex items-center justify-between text-[#A1A1AA] hover:bg-[#202024] rounded-[6px]">
+            <span>▸ warehouse_staging</span><span class="text-[10.5px] text-[#8E8E98]">3</span>
+          </div>
+        </div>
+
+        <div class="px-3 py-2.5 border-t border-[#2C2C30] bg-[#111113] flex items-center justify-between text-[11.5px] text-[#8E8E98]">
+          <span class="tabular-nums">Synced 13.12.2026 14:20</span>
+          <button class="font-medium text-[#A5B4FC]">Sync</button>
+        </div>
+      </section>
+
+      <!-- Right Analytical Panel -->
+      <section class="flex-1 min-w-0 flex flex-col bg-[#111113]">
+        <div class="bg-[#18181B] border-b border-[#2C2C30] px-5 py-3 flex items-center justify-between gap-4 shrink-0">
+          <div class="min-w-0 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-[6px] bg-[#1E1B4B] text-[#A5B4FC] border border-[#4338CA]/40 flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-[16px] font-semibold font-mono text-[#F4F4F5] truncate">public.orders_ledger</h1>
+                <span class="px-1.5 py-0.5 rounded-[4px] bg-[#202024] border border-[#2C2C30] text-[10.5px] font-mono text-[#A1A1AA]">BASE TABLE</span>
+              </div>
+              <div class="text-[12px] text-[#8E8E98] mt-0.5">PostgreSQL 16 · 12 columns · Preview: 100 rows</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="h-[32px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#202024] hover:bg-[#2C2C30] text-[#F4F4F5] font-medium text-[12.5px]">Sync Schema</button>
+            <button class="h-[32px] px-2.5 rounded-[6px] border border-[#2C2C30] bg-[#202024] hover:bg-[#2C2C30] text-[#F4F4F5] font-medium text-[12.5px]">Open SQL</button>
+            <button class="h-[32px] px-3 rounded-[6px] bg-[#818CF8] hover:bg-[#A5B4FC] text-[#0F172A] font-semibold text-[12.5px]">+ New Question</button>
+          </div>
+        </div>
+
+        <div class="bg-[#18181B] border-b border-[#2C2C30] px-5 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-5">
+            <button class="h-[38px] text-[13px] font-medium text-[#A5B4FC] border-b-2 border-[#818CF8]">Preview</button>
+            <button class="h-[38px] text-[13px] font-medium text-[#A1A1AA] border-b-2 border-transparent">Columns <span class="ml-1 px-1.5 py-0.5 rounded-[4px] bg-[#202024] font-mono text-[11px]">12</span></button>
+          </div>
+          <span class="text-[12px] text-[#8E8E98]">Read-only preview · Up to 100 rows</span>
+        </div>
+
+        <div class="flex-1 min-h-0 p-4 flex flex-col">
+          <div class="bg-[#18181B] border border-[#2C2C30] rounded-[8px] overflow-hidden flex-1 flex flex-col">
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full border-collapse text-left text-[12.5px]">
+                <thead class="bg-[#202024] border-b border-[#2C2C30]">
+                  <tr class="h-[34px] text-[#A1A1AA]">
+                    <th class="px-3 font-mono text-[#F4F4F5] border-r border-[#2C2C30]">id <span class="text-[10px] text-[#A5B4FC]">bigint</span></th>
+                    <th class="px-3 font-mono text-[#F4F4F5] border-r border-[#2C2C30]">order_code <span class="text-[10px] text-[#8E8E98]">varchar</span></th>
+                    <th class="px-3 font-mono text-[#F4F4F5] border-r border-[#2C2C30]">branch_city <span class="text-[10px] text-[#8E8E98]">varchar</span></th>
+                    <th class="px-3 font-mono text-[#F4F4F5] border-r border-[#2C2C30] text-right">gross_amount <span class="text-[10px] text-[#8E8E98]">numeric</span></th>
+                    <th class="px-3 font-mono text-[#F4F4F5] border-r border-[#2C2C30]">is_settled <span class="text-[10px] text-[#8E8E98]">bool</span></th>
+                    <th class="px-3 font-mono text-[#F4F4F5] border-r border-[#2C2C30]">created_at <span class="text-[10px] text-[#8E8E98]">timestamptz</span></th>
+                    <th class="px-3 font-mono text-[#F4F4F5]">promo_note <span class="text-[10px] text-[#8E8E98]">text</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#2C2C30] text-[#F4F4F5]">
+                  <tr class="h-[32px] hover:bg-[#202024]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30]">104821</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30]">ORD-2026-8841</td>
+                    <td class="px-3 border-r border-[#2C2C30]">Tashkent</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#2C2C30]">12 450 000.00</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30] text-[#4ADE80]">true</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30] text-[#A1A1AA]">13.12.2026 14:12</td>
+                    <td class="px-3 text-[#A1A1AA] truncate max-w-[180px]">Q4 wholesale contract</td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#202024]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30]">104820</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30]">ORD-2026-8840</td>
+                    <td class="px-3 border-r border-[#2C2C30]">Samarkand</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#2C2C30]">3 820 500.00</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30] text-[#4ADE80]">true</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30] text-[#A1A1AA]">13.12.2026 13:55</td>
+                    <td class="px-3"><span class="px-1.5 py-0.5 rounded-[4px] bg-[#202024] border border-[#2C2C30] font-mono text-[10.5px] text-[#8E8E98]">NULL</span></td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#202024]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30]">104819</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30]">ORD-2026-8839</td>
+                    <td class="px-3 border-r border-[#2C2C30]">Bukhara</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#2C2C30]">950 000.00</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30] text-[#F87171]">false</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30] text-[#A1A1AA]">13.12.2026 11:40</td>
+                    <td class="px-3 text-[#A1A1AA] truncate max-w-[180px]">Awaiting bank confirmation</td>
+                  </tr>
+                  <tr class="h-[32px] hover:bg-[#202024]">
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30]">104818</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30]">ORD-2026-8838</td>
+                    <td class="px-3 border-r border-[#2C2C30]">Fergana</td>
+                    <td class="px-3 font-mono tabular-nums text-right border-r border-[#2C2C30]">6 125 000.00</td>
+                    <td class="px-3 font-mono border-r border-[#2C2C30] text-[#4ADE80]">true</td>
+                    <td class="px-3 font-mono tabular-nums border-r border-[#2C2C30] text-[#A1A1AA]">12.12.2026 18:04</td>
+                    <td class="px-3"><span class="px-1.5 py-0.5 rounded-[4px] bg-[#202024] border border-[#2C2C30] font-mono text-[10.5px] text-[#8E8E98]">NULL</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="px-4 py-2 bg-[#111113] border-t border-[#2C2C30] flex items-center justify-between text-[12px] text-[#8E8E98]">
+              <span class="tabular-nums">Showing 100 preview rows (maximum preview limit: 100)</span>
+              <span class="font-mono text-[11px]">Read-only snapshot</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

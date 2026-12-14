@@ -1,26 +1,24 @@
+import { AuthLayout, RouteLoading } from "@/app/layouts/auth-layout";
+import { Placeholder } from "@/pages/placeholder";
+import { paths } from "@/modules/navigation";
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import { HomePage } from "@/pages/home";
 import { NotFoundPage } from "@/pages/not-found";
-import { useTranslation } from "react-i18next";
-import { useAuth } from "@/core/auth";
 import { GuestRoute, ProtectedRoute, SessionGate } from "./guards";
 
 const Showcase = import.meta.env.DEV
   ? lazy(() => import("@/pages/design-system"))
   : null;
 
-function AuthPlaceholder() {
-  const { session } = useAuth();
-  const { t } = useTranslation();
-  return (
-    <main>
-      {session.status === "expired" && <p role="alert">{t("expired")}</p>}
-      <h1>{t(session.status === "setup-required" ? "setup" : "login")}</h1>
-    </main>
-  );
-}
-
+const AuthPage = lazy(() => import("@/pages/auth"));
+const QuestionPage = lazy(() => import("@/pages/questions"));
+const Explorer = lazy(() => import("@/pages/data-explorer"));
+const Files = lazy(() => import("@/pages/files"));
+const Sources = lazy(() => import("@/pages/data-sources"));
+const HomePage = lazy(() => import("@/pages/home"));
+const Shell = lazy(async () => ({
+  default: (await import("@/app/layouts/application-shell")).ApplicationShell,
+}));
 export function AppRoutes() {
   return (
     <Routes>
@@ -35,14 +33,56 @@ export function AppRoutes() {
         />
       )}
       <Route element={<SessionGate />}>
-        <Route element={<GuestRoute setup />}>
-          <Route path="/setup" element={<AuthPlaceholder />} />
-        </Route>
-        <Route element={<GuestRoute />}>
-          <Route path="/login" element={<AuthPlaceholder />} />
+        <Route element={<AuthLayout />}>
+          <Route element={<GuestRoute setup />}>
+            <Route path="/setup" element={<AuthPage key="setup" setup />} />
+          </Route>
+          <Route element={<GuestRoute />}>
+            <Route path="/login" element={<AuthPage key="login" />} />
+          </Route>
         </Route>
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<HomePage />} />
+          <Route
+            element={
+              <Suspense fallback={<RouteLoading />}>
+                <Shell />
+              </Suspense>
+            }
+          >
+            {Object.entries(paths).map(([key, path]) => (
+              <Route
+                key={key}
+                path={path}
+                element={
+                  key === "home" ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <HomePage />
+                    </Suspense>
+                  ) : ["visual", "sql", "question", "questionEdit"].includes(
+                      key,
+                    ) ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <QuestionPage fallback={<Placeholder />} />
+                    </Suspense>
+                  ) : key === "explorer" ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <Explorer />
+                    </Suspense>
+                  ) : ["files", "file", "upload"].includes(key) ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <Files />
+                    </Suspense>
+                  ) : ["sources", "source", "connect"].includes(key) ? (
+                    <Suspense fallback={<RouteLoading />}>
+                      <Sources />
+                    </Suspense>
+                  ) : (
+                    <Placeholder />
+                  )
+                }
+              />
+            ))}
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

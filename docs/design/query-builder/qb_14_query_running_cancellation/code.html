@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QB-14 — Query Running &amp; Cancellation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+      </a>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Monthly Revenue by Region — H1 2026</span>
+      </nav>
+      <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">+ New</button>
+    </header>
+
+    <!-- Question Toolbar (Running State) -->
+    <div class="h-[48px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-semibold text-[14px] text-[#18181B] truncate">Monthly Revenue by Region — H1 2026</span>
+        <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11.5px] font-medium">production_analytics_pg · public.orders_ledger</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#991B1B] font-medium text-[12.5px]">Cancel Query</button>
+        <button disabled class="h-[32px] px-3.5 rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium text-[12.5px] flex items-center gap-2 cursor-wait">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+          <span>Running...</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 p-5 overflow-y-auto space-y-4">
+      <!-- Collapsed Query Summary Bar -->
+      <div class="max-w-[1140px] mx-auto bg-white border border-[#E4E4E7] rounded-[8px] px-4 py-2.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-[12px] text-[#52525B] truncate">
+          <span class="font-semibold text-[#18181B]">Query:</span>
+          <span class="font-mono">orders_ledger</span>
+          <span>·</span>
+          <span>3 filters</span>
+          <span>·</span>
+          <span>Sum(total_amount_uzs), Count</span>
+          <span>·</span>
+          <span>by created_at (Month), region</span>
+        </div>
+        <button disabled class="h-[28px] px-2.5 rounded-[6px] border border-[#E4E4E7] text-[#63636E] text-[12px] cursor-not-allowed">Locked while running</button>
+      </div>
+
+      <!-- Active Execution Card (SYS-10) -->
+      <div class="max-w-[1140px] mx-auto bg-white border border-[#E4E4E7] rounded-[8px] p-10 flex flex-col items-center justify-center text-center space-y-3">
+        <div class="w-10 h-10 rounded-full bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" class="animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+        </div>
+        <h2 class="text-[15px] font-semibold text-[#18181B]">Executing query on <span class="font-mono">production_analytics_pg</span></h2>
+        <div class="flex items-center gap-3 text-[12.5px] text-[#52525B]">
+          <span>Elapsed: <strong class="font-mono tabular-nums text-[#18181B]">00:14</strong></span>
+          <span>·</span>
+          <span>Timeout limit: <span class="font-mono tabular-nums">60s</span></span>
+          <span>·</span>
+          <span>Execution ID: <span class="font-mono">exec_7a31c9</span></span>
+        </div>
+        <p class="text-[12px] text-[#63636E] max-w-[440px]">Duplicate execution is disabled while this query runs. Your query configuration is preserved.</p>
+        <button class="mt-2 h-[32px] px-4 rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] font-medium text-[12.5px]">Cancel Execution</button>
+      </div>
+
+      <!-- Secondary State Strip: Cancellation Requested (202) -->
+      <div class="max-w-[1140px] mx-auto bg-[#FEF3C7] border border-[#FDE68A] rounded-[8px] px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 text-[#92400E]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="animate-spin shrink-0"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+          <div>
+            <span class="font-semibold text-[12.5px]">Cancellation requested (202) — waiting for database confirmation...</span>
+            <span class="text-[12px] ml-1.5">Result will show Cancelled once confirmed by the execution engine.</span>
+          </div>
+        </div>
+        <span class="font-mono tabular-nums text-[12px] font-semibold text-[#92400E]">00:16</span>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

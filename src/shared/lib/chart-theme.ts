@@ -14,6 +14,7 @@ export function chartTheme(element: Element = document.documentElement) {
     axisTick: { show: false },
     axisLine: { show: false },
   };
+  const dark = element.closest(".dark") !== null;
   const defaults: EChartsOption = {
     animation: !matchMedia("(prefers-reduced-motion: reduce)").matches,
     color: categorical,
@@ -30,9 +31,13 @@ export function chartTheme(element: Element = document.documentElement) {
       trigger: "axis",
       renderMode: "richText",
       confine: true,
-      backgroundColor: token("foreground"),
-      borderWidth: 0,
-      textStyle: { color: token("background"), fontSize: 12 },
+      backgroundColor: token(dark ? "elevated" : "foreground"),
+      borderColor: token("border-strong"),
+      borderWidth: dark ? 1 : 0,
+      textStyle: {
+        color: token(dark ? "foreground" : "background"),
+        fontSize: 12,
+      },
     },
   };
   return { defaults, categorical, sequential };

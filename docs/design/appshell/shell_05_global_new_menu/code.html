@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHELL-05 — Global New Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7]">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px]">Smaug</span>
+      </div>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Collections</div>
+        <div class="space-y-0.5">
+          <a href="#" class="block px-2.5 py-1.5 rounded-[6px] text-[#52525B]">Personal</a>
+          <a href="#" class="block px-2.5 py-1.5 rounded-[6px] text-[#52525B]">Shared</a>
+        </div>
+      </div>
+      <div>
+        <div class="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Data</div>
+        <div class="space-y-0.5">
+          <a href="#" class="block px-2.5 py-1.5 rounded-[6px] text-[#52525B] font-medium">Data Explorer</a>
+          <a href="#" class="block px-2.5 py-1.5 rounded-[6px] text-[#52525B] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+    <div class="p-2 border-t border-[#E4E4E7]">
+      <a href="#" class="block px-2.5 py-1.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] font-medium">Administration</a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col relative">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span class="font-semibold text-[#18181B]">Home</span>
+      </nav>
+
+      <div class="flex items-center gap-2.5 relative">
+        <button class="w-[240px] h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12.5px] text-[#63636E]">
+          <span>Search...</span>
+          <kbd class="font-mono text-[10px] bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+
+        <!-- Active + New Trigger with Dropdown Open -->
+        <div class="relative">
+          <button class="h-[32px] px-3 rounded-[6px] bg-[#3730A3] text-white font-medium text-[12.5px] flex items-center gap-1.5 ring-2 ring-[#4F46E5] ring-offset-2" aria-expanded="true">
+            <span>+ New</span>
+          </button>
+
+          <!-- Global New Menu Popover (SH-03) -->
+          <div class="absolute right-0 top-[40px] w-[264px] bg-white border border-[#E4E4E7] rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.10)] p-1.5 z-30" role="menu">
+            <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Query &amp; Data</div>
+            <a href="#" class="flex items-start gap-2.5 px-2.5 py-2 rounded-[6px] bg-[#EEF2FF] text-[#18181B] ring-1 ring-[#4F46E5]/30" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.75" class="mt-0.5 shrink-0"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <div>
+                <div class="font-medium text-[#4F46E5]">Visual Question</div>
+                <div class="text-[11.5px] text-[#52525B]">Build query without SQL (/questions/new)</div>
+              </div>
+            </a>
+            <a href="#" class="flex items-start gap-2.5 px-2.5 py-2 rounded-[6px] hover:bg-[#F4F4F5]" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="mt-0.5 shrink-0 text-[#52525B]"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <div>
+                <div class="font-medium text-[#18181B]">SQL Question</div>
+                <div class="text-[11.5px] text-[#52525B]">Write read-only SQL (/questions/sql)</div>
+              </div>
+            </a>
+            <a href="#" class="flex items-start gap-2.5 px-2.5 py-2 rounded-[6px] hover:bg-[#F4F4F5]" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="mt-0.5 shrink-0 text-[#52525B]"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+              <div>
+                <div class="font-medium text-[#18181B]">Upload File</div>
+                <div class="text-[11.5px] text-[#52525B]">Import CSV, TSV, XLSX (/files/import)</div>
+              </div>
+            </a>
+            <a href="#" class="flex items-start gap-2.5 px-2.5 py-2 rounded-[6px] hover:bg-[#F4F4F5]" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="mt-0.5 shrink-0 text-[#52525B]"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path></svg>
+              <div>
+                <div class="font-medium text-[#18181B] flex items-center gap-1.5">Connect Database <span class="text-[10px] font-mono px-1 rounded bg-[#F4F4F5] text-[#63636E]">Admin</span></div>
+                <div class="text-[11.5px] text-[#52525B]">PostgreSQL, MySQL, MSSQL</div>
+              </div>
+            </a>
+            <div class="border-t border-[#E4E4E7] my-1.5"></div>
+            <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Organize</div>
+            <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5]" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-[#52525B]"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect></svg>
+              <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] hover:bg-[#F4F4F5]" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-[#52525B]"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9"></path></svg>
+              <span class="font-medium">Collection</span>
+            </a>
+          </div>
+        </div>
+
+        <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#E4E4E7] bg-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-semibold text-[10.5px] flex items-center justify-center">DK</span>
+          <span class="text-[12.5px] font-medium">Dilshod K.</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="bg-white border border-[#E4E4E7] rounded-[8px] p-6 max-w-2xl space-y-2">
+        <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-semibold">SHELL-05 · SH-03</span>
+        <h1 class="text-[18px] font-semibold">Global New Menu</h1>
+        <p class="text-[13.5px] text-[#52525B]">Actions are filtered by role and source grants. Viewer does not see the + New trigger; Analyst sees only permitted creation options.</p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

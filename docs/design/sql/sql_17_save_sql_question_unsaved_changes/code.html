@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL-17 — Save SQL Question &amp; Unsaved Changes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Save SQL Question &amp; Unsaved Guard</span>
+      </nav>
+      <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] text-[11.5px] font-medium">Unsaved changes</span>
+    </header>
+
+    <main class="flex-1 p-6 overflow-y-auto">
+      <div class="max-w-[1040px] mx-auto grid grid-cols-12 gap-6 items-start">
+        <!-- Left: Shared Save Question Dialog (QST-03) -->
+        <section class="col-span-7 bg-white border border-[#E4E4E7] rounded-[8px] shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+            <div>
+              <h2 class="font-semibold text-[15px] text-[#18181B]">Save SQL Question</h2>
+              <p class="text-[12px] text-[#63636E]">Shared Question persistence dialog (QST-03)</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11px] font-medium">type: sql</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- 422 Validation Banner -->
+            <div class="p-3 rounded-[6px] bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-[12px]">
+              <strong>422 Validation Error:</strong> A Question named &#34;Monthly Revenue&#34; already exists in Finance Analytics. Choose a unique name or update the existing Question.
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="q-name" class="block font-medium text-[12.5px] text-[#18181B]">Question Name <span class="text-[#DC2626]">*</span></label>
+              <input id="q-name" type="text" value="Monthly Revenue &amp; YoY Delta — SQL" class="w-full h-[36px] px-3 rounded-[6px] border border-[#DC2626] bg-white text-[13px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="q-desc" class="block font-medium text-[12.5px] text-[#18181B]">Description</label>
+              <textarea id="q-desc" rows="2" class="w-full p-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">Net UZS revenue grouped by month and region excluding refunded orders.</textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="q-coll" class="block font-medium text-[12.5px] text-[#18181B]">Destination Collection</label>
+                <select id="q-coll" class="w-full h-[36px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                  <option selected>Finance Analytics (Shared)</option>
+                  <option>Personal Collection</option>
+                </select>
+              </div>
+              <div class="space-y-1.5">
+                <label for="q-ttl" class="block font-medium text-[12.5px] text-[#18181B]">Cache TTL</label>
+                <select id="q-ttl" class="w-full h-[36px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+                  <option selected>15 minutes (900s)</option>
+                  <option>1 hour (3600s)</option>
+                  <option>No cache (0s)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12px] text-[#52525B]">
+              <span>Source: <strong class="font-mono text-[#18181B]">production_analytics_pg</strong></span>
+              <span>Visualization: <strong class="text-[#18181B]">Table</strong></span>
+            </div>
+          </div>
+
+          <div class="px-5 py-3.5 bg-[#F7F8FA] border-t border-[#E4E4E7] flex items-center justify-end gap-2">
+            <button class="h-[34px] px-3.5 rounded-[6px] border border-[#E4E4E7] bg-white font-medium text-[12.5px]">Cancel</button>
+            <button class="h-[34px] px-4 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">Save Question</button>
+          </div>
+        </section>
+
+        <!-- Right: Unsaved Changes Confirmation (SYS-09) -->
+        <section class="col-span-5 bg-white border border-[#E4E4E7] rounded-[8px] shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#E4E4E7]">
+            <h2 class="font-semibold text-[15px] text-[#18181B]">Unsaved SQL Changes</h2>
+            <p class="text-[12px] text-[#63636E]">Navigation &amp; Source-switch guard (SYS-09)</p>
+          </div>
+          <div class="p-5 space-y-3 text-[12.5px] text-[#52525B]">
+            <p>You have edited the SQL query or visualization settings since your last save. Leaving this page or switching data sources will discard your unsaved draft.</p>
+            <div class="p-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] font-mono text-[11.5px] text-[#18181B]">
+              Modified: SQL body (+4 lines) · Source: production_analytics_pg
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-[#F7F8FA] border-t border-[#E4E4E7] flex items-center justify-between gap-2">
+            <button class="h-[34px] px-3 rounded-[6px] border border-[#FECACA] bg-white text-[#DC2626] font-medium text-[12.5px] shrink-0 whitespace-nowrap">Discard Changes</button>
+            <div class="flex items-center gap-2">
+              <button class="h-[34px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Stay</button>
+              <button class="h-[34px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Save &amp; Continue</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

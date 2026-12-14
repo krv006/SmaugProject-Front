@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIZ-12 — Pie Chart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Revenue Share by Category</span>
+      </nav>
+      <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">Save Question</button>
+    </header>
+
+    <div class="flex-1 min-h-0 flex">
+      <div class="flex-1 p-5 flex flex-col bg-[#F7F8FA]">
+        <div class="flex-1 bg-white border border-[#E4E4E7] rounded-[8px] p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-semibold text-[15px] text-[#18181B]">Revenue Share by Product Category</h2>
+              <p class="text-[12px] text-[#63636E]">5 of 7 max categories · Positive non-null values verified</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534] text-[11px] font-medium">5 / 7 slices</span>
+          </div>
+
+          <div class="flex-1 flex items-center justify-center gap-12">
+            <!-- Pie SVG -->
+            <svg viewBox="0 0 220 220" class="w-[240px] h-[240px]">
+              <circle cx="110" cy="110" r="90" fill="#4F46E5"></circle>
+              <path d="M110,110 L110,20 A90,90 0 0,1 196,136 Z" fill="#4F46E5"></path>
+              <path d="M110,110 L196,136 A90,90 0 0,1 128,198 Z" fill="#0284C7"></path>
+              <path d="M110,110 L128,198 A90,90 0 0,1 36,162 Z" fill="#0D9488"></path>
+              <path d="M110,110 L36,162 A90,90 0 0,1 32,64 Z" fill="#D97706"></path>
+              <path d="M110,110 L32,64 A90,90 0 0,1 110,20 Z" fill="#7C3AED"></path>
+            </svg>
+
+            <!-- Legend with Value & % -->
+            <div class="space-y-2.5 text-[12.5px] tabular-nums min-w-[240px]">
+              <div class="flex items-center justify-between gap-4"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-[2px] bg-[#4F46E5]"></span>Electronics</span><span class="font-mono font-medium">42.0% · 420M</span></div>
+              <div class="flex items-center justify-between gap-4"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-[2px] bg-[#0284C7]"></span>Appliances</span><span class="font-mono font-medium">21.0% · 210M</span></div>
+              <div class="flex items-center justify-between gap-4"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-[2px] bg-[#0D9488]"></span>Office Tech</span><span class="font-mono font-medium">16.0% · 160M</span></div>
+              <div class="flex items-center justify-between gap-4"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-[2px] bg-[#D97706]"></span>Networking</span><span class="font-mono font-medium">12.0% · 120M</span></div>
+              <div class="flex items-center justify-between gap-4"><span class="flex items-center gap-2"><span class="w-3 h-3 rounded-[2px] bg-[#7C3AED]"></span>Accessories</span><span class="font-mono font-medium">9.0% · 90M</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="w-[320px] shrink-0 bg-white border-l border-[#E4E4E7] p-4 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
+          <span class="font-semibold text-[13.5px]">Pie Settings</span>
+          <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-medium">pie · standard</span>
+        </div>
+        <div class="space-y-3">
+          <div class="space-y-1">
+            <label class="block text-[12px] font-medium text-[#18181B]">Category Field</label>
+            <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px]"><option selected>category (text)</option></select>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[12px] font-medium text-[#18181B]">Measure Field</label>
+            <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white font-mono text-[12px]"><option selected>revenue_uzs (numeric)</option></select>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[12px] font-medium text-[#18181B]">Labels</label>
+            <select class="w-full h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px]"><option selected>Percentage &amp; Value</option></select>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

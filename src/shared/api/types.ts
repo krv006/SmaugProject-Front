@@ -35,6 +35,7 @@ export class HttpError extends Error {
     readonly data: unknown,
     cause: unknown,
     readonly requestId?: string,
+ readonly retryAfter?: number,
   ) {
     const backend =
       isRecord(data) && isRecord(data.error) ? data.error : undefined;

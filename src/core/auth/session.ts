@@ -21,8 +21,11 @@ import {
 
 export type Session =
   | {
-      status: "initializing" | "setup-required" | "unauthenticated" | "expired";
+      status: "initializing";
+      restoring?: boolean;
     }
+  | { status: "setup-required" | "expired" }
+  | { status: "unauthenticated"; configured?: boolean }
   | { status: "initialization-failed"; error: unknown }
   | { status: "authenticated"; user: UserOut };
 
@@ -191,6 +194,7 @@ export function createSession(client: QueryClient) {
         reset({ status: "setup-required" });
         return;
       }
+      publish({ status: "initializing", restoring: true });
       const user = verifiedUser(await me());
       if (start === epoch) reset({ status: "authenticated", user });
     } catch (error) {
@@ -238,8 +242,11 @@ export function createSession(client: QueryClient) {
       try {
         await change(async () => verifiedUser((await setup(body)).user));
       } catch (error) {
-        if (error instanceof HttpError && error.status === 403)
+        if (error instanceof HttpError && error.status === 403) {
           await initialize();
+          if (current()?.status === "unauthenticated")
+            publish({ status: "unauthenticated", configured: true });
+        }
         throw error;
       }
     },

@@ -1,0 +1,257 @@
+import { useTranslation } from "react-i18next";
+
+const words = {
+  ssh: [
+    "SSH tunneling is unavailable in this API.",
+    "API orqali SSH tunnelini sozlab bo‘lmaydi.",
+    "Туннель SSH недоступен в этом API.",
+  ],
+  fileNote: [
+    "CSV and Excel files are managed separately.",
+    "CSV va Excel fayllari alohida boshqariladi.",
+    "Файлы CSV и Excel управляются отдельно.",
+  ],
+  intro: [
+    "Manage database connections and schema synchronization.",
+    "Baza ulanishlari va sxema sinxronlashini boshqaring.",
+    "Управляйте подключениями к базам и синхронизацией схем.",
+  ],
+  search: [
+    "Search by name, host or database",
+    "Nom, host yoki baza bo‘yicha izlash",
+    "Поиск по имени, хосту или базе",
+  ],
+  all: ["All engines", "Barcha tizimlar", "Все СУБД"],
+  statuses: ["All connections", "Barcha ulanishlar", "Все подключения"],
+  name: ["Source name", "Manba nomi", "Название источника"],
+  engine: ["Engine", "Tizim", "СУБД"],
+  host: ["Host", "Host", "Хост"],
+  database: ["Database", "Baza", "База"],
+  port: ["Port", "Port", "Порт"],
+  connection: ["Connection", "Ulanish", "Подключение"],
+  schema: ["Schema sync", "Sxema sinxronlash", "Синхронизация"],
+  last: ["Last sync", "Oxirgi sinxronlash", "Последняя синхр."],
+  actions: ["Actions", "Amallar", "Действия"],
+  untested: ["Untested", "Tekshirilmagan", "Без проверки"],
+  passed: ["Test passed", "Test o‘tdi", "Тест пройден"],
+  rejected: ["Test failed", "Test xatosi", "Ошибка теста"],
+  never: ["Not synced", "Sinxronlanmagan", "Нет данных"],
+  running: ["Running", "Bajarilmoqda", "В работе"],
+  queued: ["Queued", "Navbatda", "В очереди"],
+  ok: ["Synced", "Sinxronlangan", "Готово"],
+  failed: ["Failed", "Xatolik", "Ошибка"],
+  empty: [
+    "No databases connected yet",
+    "Hali bazalar ulanmagan",
+    "Нет подключённых баз",
+  ],
+  noMatch: [
+    "No matching sources",
+    "Mos manba topilmadi",
+    "Источники не найдены",
+  ],
+  reset: ["Clear filters", "Filtrlarni tozalash", "Сбросить фильтры"],
+  details: ["Open details", "Tafsilotlarni ochish", "Открыть источник"],
+  test: ["Test connection", "Ulanishni tekshirish", "Проверить подключение"],
+  sync: ["Sync schema", "Sxemani sinxronlash", "Синхронизировать"],
+  grants: ["Permissions", "Ruxsatlar", "Разрешения"],
+  edit: ["Edit settings", "Sozlash", "Изменить настройки"],
+  remove: ["Delete source", "Manbani o‘chirish", "Удалить источник"],
+  picker: [
+    "Choose a database engine",
+    "Baza tizimini tanlang",
+    "Выберите СУБД",
+  ],
+  config: [
+    "Connection configuration",
+    "Ulanish sozlamalari",
+    "Параметры подключения",
+  ],
+  username: ["Username", "Foydalanuvchi nomi", "Имя пользователя"],
+  password: ["Password", "Parol", "Пароль"],
+  stored: [
+    "Password configured. Leave blank to keep it.",
+    "Parol saqlangan. O‘zgartirmaslik uchun bo‘sh qoldiring.",
+    "Пароль задан. Оставьте поле пустым, чтобы сохранить его.",
+  ],
+  show: ["Show password", "Parolni ko‘rsatish", "Показать пароль"],
+  hide: ["Hide password", "Parolni yashirish", "Скрыть пароль"],
+  guide: [
+    "Use a dedicated read-only account.",
+    "Faqat o‘qish huquqiga ega alohida hisobdan foydalaning.",
+    "Используйте отдельную учётную запись только для чтения.",
+  ],
+  ssl: ["SSL mode", "SSL rejimi", "Режим SSL"],
+  disabled: ["Disabled", "O‘chiq", "Отключён"],
+  require: [
+    "Require encryption without certificate validation",
+    "Shifrlash, sertifikat tekshirilmaydi",
+    "Шифрование без проверки сертификата",
+  ],
+  verify: [
+    "Verify certificate",
+    "Sertifikatni tekshirish",
+    "Проверять сертификат",
+  ],
+  advanced: [
+    "Advanced settings",
+    "Qo‘shimcha sozlamalar",
+    "Дополнительные настройки",
+  ],
+  timeout_seconds: [
+    "Query timeout (s)",
+    "So‘rov vaqti (s)",
+    "Таймаут запроса (с)",
+  ],
+  max_rows: ["Maximum rows", "Maksimal qatorlar", "Максимум строк"],
+  pool_size: [
+    "Connection pool size",
+    "Ulanishlar soni",
+    "Размер пула подключений",
+  ],
+  schemas: ["Schemas", "Sxemalar", "Схемы"],
+  hint: [
+    "One schema per line. Leave blank for all.",
+    "Har qatorga bitta sxema. Barchasi uchun bo‘sh qoldiring.",
+    "Одна схема на строку. Оставьте пустым для всех схем.",
+  ],
+  cap: [
+    "Queries return at most 100,000 rows.",
+    "So‘rov ko‘pi bilan 100 000 qator qaytaradi.",
+    "Запрос возвращает до 100 000 строк.",
+  ],
+  testing: [
+    "Testing connection…",
+    "Ulanish tekshirilmoqda…",
+    "Проверка подключения…",
+  ],
+  readonly: [
+    "Read-only verified",
+    "Faqat o‘qish huquqi tasdiqlandi",
+    "Только чтение подтверждено",
+  ],
+  warning: [
+    "Write privileges detected. Use a read-only account.",
+    "Yozish huquqi bor. Faqat o‘qish huquqli hisobdan foydalaning.",
+    "Есть права на запись. Используйте учётную запись только для чтения.",
+  ],
+  cancel: ["Cancel", "Bekor qilish", "Отмена"],
+  save: ["Save", "Saqlash", "Сохранить"],
+  discard: [
+    "Discard changes",
+    "O‘zgarishlarni bekor qilish",
+    "Сбросить изменения",
+  ],
+  unsaved: [
+    "Discard unsaved changes?",
+    "Saqlanmagan o‘zgarishlar bekor qilinsinmi?",
+    "Отменить несохранённые изменения?",
+  ],
+  lost: [
+    "Your edits will be lost.",
+    "Tahrirlaringiz yo‘qoladi.",
+    "Изменения будут потеряны.",
+  ],
+  tables: ["Tables", "Jadvallar", "Таблицы"],
+  views: ["Views", "Ko‘rinishlar", "Представления"],
+  explore: [
+    "Open Data Explorer",
+    "Jadvallarni ko‘rish",
+    "Открыть обозреватель",
+  ],
+  metadata: [
+    "Synchronized schemas",
+    "Sinxronlangan sxemalar",
+    "Синхронизированные схемы",
+  ],
+  noneYet: [
+    "No schema metadata available",
+    "Sxema ma’lumotlari hali yo‘q",
+    "Нет данных о схемах",
+  ],
+  none: ["No access", "Ruxsat yo‘q", "Нет доступа"],
+  query_builder: [
+    "Visual Query Builder",
+    "Vizual so‘rov yaratish",
+    "Конструктор запросов",
+  ],
+  sql: [
+    "SQL + Visual Query Builder",
+    "SQL va vizual so‘rovlar",
+    "SQL и конструктор запросов",
+  ],
+  groups: ["Group access", "Guruh ruxsatlari", "Доступ групп"],
+  noGroups: ["No groups", "Guruhlar yo‘q", "Нет групп"],
+  consequences: [
+    "Schema metadata and group grants will be removed. Questions and query history remain without the source. Dependent dashboard cards may fail to refresh. The external database is untouched.",
+    "Sxema metama’lumotlari va guruh ruxsatlari o‘chadi. Savollar va so‘rov tarixi manbasiz qoladi. Bog‘liq dashboard kartalari yangilanmasligi mumkin. Tashqi baza o‘zgarmaydi.",
+    "Метаданные схем и права групп будут удалены. Вопросы и история запросов останутся без источника. Связанные карточки дашбордов могут перестать обновляться. Внешняя база не изменится.",
+  ],
+  invalid: ["Check the field", "Maydonni tekshiring", "Проверьте поле"],
+  required: ["Required", "Majburiy", "Обязательное поле"],
+  limit: ["Maximum characters", "Maksimal belgilar soni", "Максимум символов"],
+  range: ["Integer", "Butun son", "Целое число"],
+  deleteConflict: [
+    "Conflict. The source could not be deleted. Check dependencies before retrying.",
+    "Ziddiyat. Manba o‘chirilmadi. Qayta urinishdan oldin bog‘liqliklarni tekshiring.",
+    "Конфликт. Не удалось удалить источник. Проверьте зависимости перед повтором.",
+  ],
+  conflict: [
+    "Conflict. Check the source name or refresh the data.",
+    "Ziddiyat. Manba nomini tekshiring yoki ma’lumotni yangilang.",
+    "Конфликт. Проверьте имя или обновите данные.",
+  ],
+  auth_failed: [
+    "Check the username and password.",
+    "Login va parolni tekshiring.",
+    "Проверьте имя и пароль.",
+  ],
+  host_not_allowed: [
+    "Server denied access from this host.",
+    "Server bu hostga ruxsat bermadi.",
+    "Сервер запретил доступ с этого хоста.",
+  ],
+  host_not_found: [
+    "Host not found. Check the address.",
+    "Host topilmadi. Manzilni tekshiring.",
+    "Хост не найден. Проверьте адрес.",
+  ],
+  database_not_found: [
+    "Database not found. Check the name.",
+    "Baza topilmadi. Nomini tekshiring.",
+    "База не найдена. Проверьте имя.",
+  ],
+  port_closed: [
+    "Host unreachable. Check the port.",
+    "Ulanib bo‘lmadi. Portni tekshiring.",
+    "Сервер недоступен. Проверьте порт.",
+  ],
+  timeout: [
+    "Connection timed out. Check the host and port.",
+    "Ulanish vaqti tugadi. Host va portni tekshiring.",
+    "Время ожидания истекло. Проверьте хост и порт.",
+  ],
+  ssl_error: [
+    "Check TLS settings and certificate.",
+    "TLS sozlamalari va sertifikatni tekshiring.",
+    "Проверьте параметры TLS и сертификат.",
+  ],
+  driver_missing: [
+    "Database driver unavailable. Contact the administrator.",
+    "Drayver yo‘q. Administratorga murojaat qiling.",
+    "Нет драйвера. Обратитесь к администратору.",
+  ],
+  failure: [
+    "Request failed. Please retry.",
+    "So‘rov bajarilmadi. Qayta urining.",
+    "Ошибка запроса. Повторите попытку.",
+  ],
+  saved: ["Changes saved", "Saqlandi", "Изменения сохранены"],
+  deleted: ["Source deleted", "Manba o‘chirildi", "Источник удалён"],
+} as const;
+export type Word = keyof typeof words;
+export function useLabels() {
+  const { t, i18n } = useTranslation();
+  const index = i18n.language === "uz" ? 1 : i18n.language === "ru" ? 2 : 0;
+  return { t, l: (key: Word) => words[key][index] };
+}

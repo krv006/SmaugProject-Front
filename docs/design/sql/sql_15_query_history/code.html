@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL-15 — Query History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Expanded Sidebar (232px) -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+      </a>
+    </div>
+    <div class="flex-1 px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- App Header (52px) -->
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <span>Questions</span><span class="text-[#63636E]">/</span><span class="font-semibold text-[#18181B]">Monthly Revenue &amp; YoY Delta — SQL</span>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">+ New</button>
+      </div>
+    </header>
+
+    <!-- Question Toolbar (48px) -->
+    <div class="h-[48px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-semibold text-[14px] text-[#18181B] truncate">Monthly Revenue &amp; YoY Delta — SQL</span>
+        <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-mono text-[11.5px] font-medium">production_analytics_pg</span>
+        <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] text-[11.5px] font-medium">Unsaved draft</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#4F46E5] bg-[#EEF2FF] text-[#4F46E5] font-medium text-[12.5px] shrink-0 whitespace-nowrap">History (Open)</button>
+        <button class="h-[32px] px-3 rounded-[6px] border border-[#E4E4E7] bg-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Save Question</button>
+        <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px] shrink-0 whitespace-nowrap">Run (⌘↵)</button>
+      </div>
+    </div>
+
+    <!-- Main Split with Right Query History Drawer -->
+    <div class="flex-1 min-h-0 flex">
+      <!-- Editor Area -->
+      <div class="flex-1 min-w-0 flex flex-col bg-white border-r border-[#E4E4E7]">
+        <div class="h-[36px] bg-[#F7F8FA] border-b border-[#E4E4E7] px-4 flex items-center justify-between text-[11.5px] text-[#52525B]">
+          <span>Current Draft · Restoring from history prompts before replacing unsaved changes</span>
+          <span>Does not auto-execute</span>
+        </div>
+        <div class="flex-1 p-4 font-mono text-[12.5px] leading-[1.6] text-[#18181B]">
+          <div><span class="text-[#4F46E5] font-medium">SELECT</span> region, <span class="text-[#0369A1]">SUM</span>(total_amount_uzs) <span class="text-[#4F46E5] font-medium">AS</span> revenue_uzs</div>
+          <div><span class="text-[#4F46E5] font-medium">FROM</span> public.orders_ledger</div>
+          <div><span class="text-[#4F46E5] font-medium">WHERE</span> created_at &gt;= <span class="text-[#15803D]">&#39;2026-01-01&#39;</span></div>
+          <div><span class="text-[#4F46E5] font-medium">GROUP BY</span> 1 <span class="text-[#4F46E5] font-medium">ORDER BY</span> 2 <span class="text-[#4F46E5] font-medium">DESC</span>;</div>
+        </div>
+      </div>
+
+      <!-- Right Query History Drawer (SQL-04, 480px) -->
+      <aside class="w-[480px] shrink-0 bg-white flex flex-col">
+        <div class="px-4 py-3 border-b border-[#E4E4E7] flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="font-semibold text-[14px] text-[#18181B]">Query History</h2>
+            <p class="text-[11.5px] text-[#63636E]">Your personal executions (newest first · limit 50 of 100)</p>
+          </div>
+          <button aria-label="Close Query History" class="w-7 h-7 rounded-[6px] hover:bg-[#F4F4F5] flex items-center justify-center text-[#52525B]">✕</button>
+        </div>
+
+        <!-- Filter & Scope Notice -->
+        <div class="px-4 py-2.5 bg-[#F7F8FA] border-b border-[#E4E4E7] flex items-center justify-between gap-2 shrink-0">
+          <input type="text" placeholder="Filter your executed SQL..." class="flex-1 h-[32px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] focus-visible:ring-2 focus-visible:ring-[#4F46E5]">
+          <select aria-label="History Limit" class="h-[32px] px-2 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] tabular-nums">
+            <option>Limit: 50</option>
+            <option>Limit: 100</option>
+          </select>
+        </div>
+
+        <!-- Unsaved Draft Protection Banner -->
+        <div class="mx-4 mt-3 px-3 py-2 rounded-[6px] bg-[#EEF2FF] border border-[#C7D2FE] text-[12px] text-[#3730A3] flex items-center justify-between gap-2 shrink-0">
+          <span>Restoring loads SQL into the editor without auto-running.</span>
+        </div>
+
+        <!-- Execution Entries -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-2.5">
+          <!-- Running -->
+          <div class="border border-[#E4E4E7] rounded-[8px] p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-medium">running</span>
+                <span class="font-mono text-[#52525B]">production_analytics_pg</span>
+              </div>
+              <span class="text-[#63636E] tabular-nums">14.12.2026 09:26</span>
+            </div>
+            <pre class="font-mono text-[11.5px] text-[#18181B] bg-[#F7F8FA] p-2 rounded overflow-hidden text-ellipsis whitespace-nowrap">SELECT region, COUNT(*) FROM public.orders_ledger WHERE...</pre>
+            <div class="flex items-center justify-between text-[11.5px] text-[#63636E] tabular-nums">
+              <span>Elapsed: 4.2s · — rows</span>
+              <button class="h-[26px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] font-medium">Restore to Editor</button>
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div class="border border-[#E4E4E7] rounded-[8px] p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534] font-medium">success</span>
+                <span class="font-mono text-[#52525B]">production_analytics_pg</span>
+              </div>
+              <span class="text-[#63636E] tabular-nums">14.12.2026 09:18</span>
+            </div>
+            <pre class="font-mono text-[11.5px] text-[#18181B] bg-[#F7F8FA] p-2 rounded overflow-hidden text-ellipsis whitespace-nowrap">WITH monthly_sales AS (SELECT DATE_TRUNC(&#39;month&#39;, created_at)...</pre>
+            <div class="flex items-center justify-between text-[11.5px] text-[#63636E] tabular-nums">
+              <span>184 ms · 18 rows</span>
+              <button class="h-[26px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] font-medium">Restore to Editor</button>
+            </div>
+          </div>
+
+          <!-- Failed -->
+          <div class="border border-[#E4E4E7] rounded-[8px] p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] font-medium">failed</span>
+                <span class="font-mono text-[#52525B]">production_analytics_pg</span>
+              </div>
+              <span class="text-[#63636E] tabular-nums">14.12.2026 09:14</span>
+            </div>
+            <pre class="font-mono text-[11.5px] text-[#18181B] bg-[#F7F8FA] p-2 rounded overflow-hidden text-ellipsis whitespace-nowrap">SELECT * FROM public.orders_ledgr WHERE created_at &gt;= &#39;2026-01-01&#39;;</pre>
+            <div class="flex items-center justify-between text-[11.5px] text-[#63636E] tabular-nums">
+              <span>42 ms · 0 rows</span>
+              <button class="h-[26px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] font-medium">Restore to Editor</button>
+            </div>
+          </div>
+
+          <!-- Cancelled & Timeout -->
+          <div class="border border-[#E4E4E7] rounded-[8px] p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#F4F4F5] text-[#52525B] font-medium">cancelled</span>
+                <span class="font-mono text-[#52525B]">warehouse_mysql</span>
+              </div>
+              <span class="text-[#63636E] tabular-nums">13.12.2026 17:40</span>
+            </div>
+            <pre class="font-mono text-[11.5px] text-[#18181B] bg-[#F7F8FA] p-2 rounded overflow-hidden text-ellipsis whitespace-nowrap">SELECT * FROM raw_events ORDER BY event_ts DESC;</pre>
+            <div class="flex items-center justify-between text-[11.5px] text-[#63636E] tabular-nums">
+              <span>12.4 s · 0 rows</span>
+              <button class="h-[26px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] font-medium">Restore to Editor</button>
+            </div>
+          </div>
+
+          <div class="border border-[#E4E4E7] rounded-[8px] p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11.5px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-medium">timeout</span>
+                <span class="font-mono text-[#52525B]">production_analytics_pg</span>
+              </div>
+              <span class="text-[#63636E] tabular-nums">13.12.2026 16:02</span>
+            </div>
+            <pre class="font-mono text-[11.5px] text-[#18181B] bg-[#F7F8FA] p-2 rounded overflow-hidden text-ellipsis whitespace-nowrap">SELECT customer_id, COUNT(*) FROM public.orders_ledger GROUP BY 1;</pre>
+            <div class="flex items-center justify-between text-[11.5px] text-[#63636E] tabular-nums">
+              <span>60.0 s · 0 rows</span>
+              <button class="h-[26px] px-2.5 rounded-[6px] border border-[#E4E4E7] bg-white hover:bg-[#F4F4F5] text-[#18181B] font-medium">Restore to Editor</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

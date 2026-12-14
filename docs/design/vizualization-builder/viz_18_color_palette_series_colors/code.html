@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIZ-18 — Color Palette &amp; Series Colors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center gap-2 border-b border-[#E4E4E7] shrink-0">
+      <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      </div>
+      <span class="font-semibold text-[14px] text-[#18181B]">Smaug</span>
+    </div>
+    <div class="flex-1 px-2 py-2.5">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] font-medium" aria-current="page">Questions</a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between shrink-0">
+      <span class="font-semibold text-[14px] text-[#18181B]">Color Palette &amp; Series Color Overrides</span>
+      <button class="h-[32px] px-3.5 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">Save Question</button>
+    </header>
+
+    <div class="flex-1 min-h-0 flex">
+      <div class="flex-1 p-5 flex flex-col bg-[#F7F8FA]">
+        <div class="flex-1 bg-white border border-[#E4E4E7] rounded-[8px] p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="font-semibold text-[15px] text-[#18181B]">Channel Comparison (DS-07 Accessible Palette)</h2>
+            <p class="text-[12px] text-[#63636E]">Series colors remain distinguishable without relying on red/green alone</p>
+          </div>
+          <svg viewBox="0 0 680 260" class="w-full h-[260px]">
+            <line x1="56" y1="220" x2="650" y2="220" stroke="#D4D4D8"></line>
+            <rect x="110" y="70" width="44" height="150" rx="3" fill="#4F46E5"></rect><rect x="160" y="110" width="44" height="110" rx="3" fill="#0284C7"></rect><rect x="210" y="145" width="44" height="75" rx="3" fill="#7C3AED"></rect>
+            <rect x="330" y="55" width="44" height="165" rx="3" fill="#4F46E5"></rect><rect x="380" y="95" width="44" height="125" rx="3" fill="#0284C7"></rect><rect x="430" y="130" width="44" height="90" rx="3" fill="#7C3AED"></rect>
+            <g fill="#52525B" font-size="11.5" text-anchor="middle"><text x="182" y="242">Q3 2026</text><text x="402" y="242">Q4 2026</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="w-[340px] shrink-0 bg-white border-l border-[#E4E4E7] p-4 space-y-4">
+        <div class="pb-3 border-b border-[#E4E4E7] font-semibold text-[13.5px]">Color Configuration (DS-07)</div>
+
+        <div class="space-y-2">
+          <label class="block text-[12px] font-medium">Approved Palette</label>
+          <div class="p-3 rounded-[6px] border-2 border-[#4F46E5] bg-[#EEF2FF]/40 space-y-2">
+            <div class="flex items-center justify-between text-[12px] font-medium">
+              <span>Smaug Categorical (Default)</span>
+              <span class="text-[#4F46E5] text-[11px]">Active</span>
+            </div>
+            <div class="grid grid-cols-8 gap-1.5">
+              <div class="h-5 rounded bg-[#4F46E5]"></div><div class="h-5 rounded bg-[#0284C7]"></div><div class="h-5 rounded bg-[#0D9488]"></div><div class="h-5 rounded bg-[#D97706]"></div>
+              <div class="h-5 rounded bg-[#E11D48]"></div><div class="h-5 rounded bg-[#7C3AED]"></div><div class="h-5 rounded bg-[#16A34A]"></div><div class="h-5 rounded bg-[#64748B]"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-[#E4E4E7] space-y-2.5">
+          <div class="text-[12px] font-medium">Manual Series Colors</div>
+          <div class="p-2.5 rounded-[6px] border border-[#E4E4E7] flex items-center justify-between text-[12px]">
+            <span>Direct Web</span>
+            <span class="flex items-center gap-2 font-mono text-[11.5px]"><span class="w-4 h-4 rounded bg-[#4F46E5]"></span>Indigo</span>
+          </div>
+          <div class="p-2.5 rounded-[6px] border border-[#E4E4E7] flex items-center justify-between text-[12px]">
+            <span>Mobile App</span>
+            <span class="flex items-center gap-2 font-mono text-[11.5px]"><span class="w-4 h-4 rounded bg-[#0284C7]"></span>Sky</span>
+          </div>
+          <div class="p-2.5 rounded-[6px] border border-[#E4E4E7] flex items-center justify-between text-[12px]">
+            <span>B2B Partner (Override)</span>
+            <span class="flex items-center gap-2 font-mono text-[11.5px]"><span class="w-4 h-4 rounded bg-[#7C3AED]"></span>Violet</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

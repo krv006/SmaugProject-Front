@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOURCE-08 — Connected Data Source Detail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F7F8FA; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex text-[13px] leading-[1.4]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Approved Expanded Sidebar (232px) — Admin -->
+  <aside class="w-[232px] shrink-0 bg-white border-r border-[#E4E4E7] min-h-[1024px] flex flex-col select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-[52px] px-3.5 flex items-center justify-between border-b border-[#E4E4E7] shrink-0">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-[6px] bg-[#4F46E5] flex items-center justify-center text-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </div>
+        <span class="font-semibold text-[14px] tracking-[-0.015em]">Smaug</span>
+      </a>
+      <button class="w-7 h-7 rounded-[6px] flex items-center justify-center text-[#63636E]" title="Collapse sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-2 py-2.5 space-y-4">
+      <nav class="space-y-0.5">
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Home</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Questions</a>
+        <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Dashboards</a>
+      </nav>
+      <div>
+        <div class="px-2.5 pb-1.5"><span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#63636E]">Data</span></div>
+        <div class="space-y-0.5">
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Data Explorer</a>
+          <a href="#" class="flex items-center px-2.5 h-[32px] rounded-[6px] text-[#52525B] font-medium">Files</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-2 border-t border-[#E4E4E7]">
+      <a href="#" class="flex items-center justify-between px-2.5 h-[32px] rounded-[6px] bg-[#EEF2FF] text-[#4F46E5] border border-[#4F46E5]/25 font-medium" aria-current="page">
+        <span>Administration</span><span class="text-[10.5px] font-mono">Admin</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-[52px] bg-white border-b border-[#E4E4E7] px-5 flex items-center justify-between gap-4 shrink-0">
+      <nav class="flex items-center gap-1.5 text-[13px] text-[#52525B]">
+        <button class="w-7 h-7 rounded-[6px] flex items-center justify-center hover:bg-[#F4F4F5] text-[#63636E]" title="Back to Data Sources">←</button>
+        <a href="#" class="hover:text-[#18181B]">Administration</a>
+        <span class="text-[#A1A1AA]">/</span>
+        <a href="#" class="hover:text-[#18181B]">Data Sources</a>
+        <span class="text-[#A1A1AA]">/</span>
+        <span class="font-semibold text-[#18181B]">Production ERP (PostgreSQL)</span>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button class="w-[240px] h-[32px] px-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7] flex items-center justify-between text-[12.5px] text-[#63636E]">
+          <span>Search...</span>
+          <kbd class="font-mono text-[10px] bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded-[4px]">⌘K</kbd>
+        </button>
+        <button class="h-[32px] px-3 rounded-[6px] bg-[#4F46E5] text-white font-medium text-[12.5px]">+ New</button>
+        <button class="h-[32px] pl-1.5 pr-2.5 rounded-[6px] border border-[#E4E4E7] bg-white flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-semibold text-[10.5px] flex items-center justify-center">DK</span>
+          <span class="text-[12.5px] font-medium">Dilshod K.</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6">
+      <div class="max-w-[1120px] mx-auto space-y-5">
+
+        <!-- Source Header & Action Bar -->
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-[8px] bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center font-mono font-bold text-[13px] shrink-0">PG</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="text-[20px] font-semibold tracking-[-0.015em] text-[#18181B] truncate">Production ERP (PostgreSQL)</h1>
+                <span class="px-2 py-0.5 rounded-[4px] bg-[#DCFCE7] text-[#15803D] text-[11.5px] font-medium shrink-0">● Connected</span>
+              </div>
+              <div class="text-[12.5px] text-[#52525B] font-mono mt-0.5">PostgreSQL 15.4 · erp-db.internal:5432 / smaug_erp</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="h-[34px] px-3.5 rounded-[6px] bg-[#4F46E5] hover:bg-[#4338CA] text-white font-medium text-[12.5px]">Open Data Explorer</button>
+            <button class="h-[34px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] text-[#18181B] font-medium text-[12.5px]">Sync Schema</button>
+            <button class="h-[34px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] text-[#18181B] font-medium text-[12.5px]">Test</button>
+            <button class="h-[34px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] text-[#18181B] font-medium text-[12.5px]">Edit</button>
+            <button class="h-[34px] px-3 rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] text-[#18181B] font-medium text-[12.5px]">Permissions</button>
+            <button class="h-[34px] px-3 rounded-[6px] bg-white border border-[#FECACA] hover:bg-[#FEE2E2]/50 text-[#B91C1C] font-medium text-[12.5px]">Delete</button>
+          </div>
+        </div>
+
+        <!-- Connection Summary & Sync Status Cards -->
+        <div class="grid grid-cols-3 gap-5">
+          <section class="col-span-2 bg-white border border-[#E4E4E7] rounded-[8px] p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[14px] font-semibold text-[#18181B]">Connection Configuration</h2>
+              <span class="text-[11.5px] font-mono text-[#63636E]">Credentials encrypted</span>
+            </div>
+            <div class="grid grid-cols-3 gap-y-3 gap-x-4 text-[13px]">
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Host</div>
+                <div class="font-mono text-[#18181B] mt-0.5">erp-db.internal</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Port</div>
+                <div class="font-mono text-[#18181B] tabular-nums mt-0.5">5432</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Database</div>
+                <div class="font-mono text-[#18181B] mt-0.5">smaug_erp</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Username</div>
+                <div class="font-mono text-[#18181B] mt-0.5">smaug_readonly</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Password</div>
+                <div class="font-mono text-[#52525B] mt-0.5">Configured (hidden)</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">SSL Mode</div>
+                <div class="font-mono text-[#15803D] mt-0.5">require</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Query Timeout</div>
+                <div class="font-mono text-[#18181B] tabular-nums mt-0.5">60s</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Max Query Rows</div>
+                <div class="font-mono text-[#18181B] tabular-nums mt-0.5">10,000</div>
+              </div>
+              <div>
+                <div class="text-[11.5px] text-[#63636E]">Pool Size</div>
+                <div class="font-mono text-[#18181B] tabular-nums mt-0.5">5 connections</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white border border-[#E4E4E7] rounded-[8px] p-5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[14px] font-semibold text-[#18181B]">Schema Sync</h2>
+                <span class="px-2 py-0.5 rounded-[4px] bg-[#DCFCE7] text-[#15803D] text-[11px] font-medium">✓ Synced</span>
+              </div>
+              <div class="text-[12.5px] text-[#52525B]">Last completed <span class="font-mono text-[#18181B] tabular-nums">12.12.2026 14:20</span></div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="p-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7]">
+                  <div class="text-[11px] text-[#63636E]">Schemas</div>
+                  <div class="text-[16px] font-semibold font-mono tabular-nums text-[#18181B]">4</div>
+                </div>
+                <div class="p-2.5 rounded-[6px] bg-[#F7F8FA] border border-[#E4E4E7]">
+                  <div class="text-[11px] text-[#63636E]">Tables &amp; Views</div>
+                  <div class="text-[16px] font-semibold font-mono tabular-nums text-[#18181B]">54</div>
+                </div>
+              </div>
+            </div>
+            <button class="w-full h-[34px] rounded-[6px] bg-white border border-[#E4E4E7] hover:bg-[#F7F8FA] text-[#18181B] font-medium text-[12.5px]">Trigger Manual Sync</button>
+          </section>
+        </div>
+
+        <!-- Synchronized Schemas Overview -->
+        <section class="bg-white border border-[#E4E4E7] rounded-[8px] overflow-hidden">
+          <div class="px-4 py-3 border-b border-[#E4E4E7] flex items-center justify-between">
+            <h2 class="text-[14px] font-semibold text-[#18181B]">Synchronized Schemas</h2>
+            <a href="#" class="text-[12px] font-medium text-[#4F46E5] hover:underline">Browse all in Data Explorer →</a>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="h-[34px] border-b border-[#E4E4E7] bg-[#F7F8FA] text-[11.5px] font-semibold text-[#63636E]">
+                <th class="px-4">Schema</th>
+                <th class="px-4 w-[140px]">Tables</th>
+                <th class="px-4 w-[140px]">Views</th>
+                <th class="px-4 w-[160px] text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E4E7] text-[13px]">
+              <tr class="h-[40px] hover:bg-[#F7F8FA]">
+                <td class="px-4 font-mono font-medium text-[#18181B]">public</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">22</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">2</td>
+                <td class="px-4 text-right"><a href="#" class="text-[12px] font-medium text-[#4F46E5] hover:underline">Explore →</a></td>
+              </tr>
+              <tr class="h-[40px] hover:bg-[#F7F8FA]">
+                <td class="px-4 font-mono font-medium text-[#18181B]">sales</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">12</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">3</td>
+                <td class="px-4 text-right"><a href="#" class="text-[12px] font-medium text-[#4F46E5] hover:underline">Explore →</a></td>
+              </tr>
+              <tr class="h-[40px] hover:bg-[#F7F8FA]">
+                <td class="px-4 font-mono font-medium text-[#18181B]">inventory</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">9</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">1</td>
+                <td class="px-4 text-right"><a href="#" class="text-[12px] font-medium text-[#4F46E5] hover:underline">Explore →</a></td>
+              </tr>
+              <tr class="h-[40px] hover:bg-[#F7F8FA]">
+                <td class="px-4 font-mono font-medium text-[#18181B]">finance</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">5</td>
+                <td class="px-4 font-mono tabular-nums text-[#52525B]">0</td>
+                <td class="px-4 text-right"><a href="#" class="text-[12px] font-medium text-[#4F46E5] hover:underline">Explore →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
