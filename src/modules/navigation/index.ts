@@ -1,6 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { hierarchy, maxDepth } from "@/core/collection";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { matchPath, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { canEdit, canQuery, hasRole } from "@/core/auth";
@@ -14,6 +14,7 @@ import {
   type DashboardOut,
   type QuestionOut,
   type UserOut,
+  type GroupDetail,
 } from "@/shared/api";
 
 export const paths = {
@@ -37,6 +38,8 @@ export const paths = {
   administration: "/admin",
   users: "/admin/users",
   groups: "/admin/groups",
+  userDetail: "/admin/users/:id",
+  groupDetail: "/admin/groups/:id",
   permissions: "/admin/permissions",
   sources: "/admin/sources",
   connect: "/admin/sources/new",
@@ -113,6 +116,8 @@ export function useNavigation(user: UserOut) {
     source: admin,
     users: admin,
     groups: admin,
+    userDetail: admin,
+    groupDetail: admin,
     permissions: admin,
   };
   const detail = useQuery<QuestionOut | DashboardOut>({
@@ -132,6 +137,25 @@ export function useNavigation(user: UserOut) {
         : readDashboard(id!, { signal }),
   });
   const resource = detail.isError ? undefined : detail.data;
+  const queryCache = useQueryClient().getQueryCache();
+  const adminName = useSyncExternalStore(
+    (notify) => queryCache.subscribe(notify),
+    () => {
+      if (route !== "userDetail" && route !== "groupDetail") return undefined;
+      const entry = queryCache.find<UserOut | GroupDetail>({
+        queryKey: [
+          "administration",
+          user.id,
+          route === "userDetail" ? "users" : "groups",
+          id,
+        ],
+        exact: true,
+      });
+      const data =
+        entry?.state.status === "success" ? entry.state.data : undefined;
+      return data && ("full_name" in data ? data.full_name : data.name);
+    },
+  );
   const activeCollection =
     route === "collection" ? id : resource?.collection_id;
   const chain = collectionTree.trail(activeCollection ?? null).path;
@@ -152,6 +176,8 @@ export function useNavigation(user: UserOut) {
       });
   } else {
     if (pathname.startsWith("/admin/")) add("administration");
+    if (route === "userDetail") add("users");
+    if (route === "groupDetail") add("groups");
     if (route === "connect" || route === "source") add("sources");
     if (route === "upload" || route === "file") add("files");
     if (
@@ -180,7 +206,15 @@ export function useNavigation(user: UserOut) {
       name:
         route === "source"
           ? (grants.find((s) => s.id === id)?.name ?? t("sources"))
-          : (resource?.name ?? t(route)),
+          : (resource?.name ??
+            adminName ??
+            t(
+              route === "userDetail"
+                ? "adm.fullName"
+                : route === "groupDetail"
+                  ? "adm.groupName"
+                  : route,
+            )),
       to: pathname,
     });
   const dependency =

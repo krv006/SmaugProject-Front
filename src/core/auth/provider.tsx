@@ -1,4 +1,4 @@
-import { updateMe, type Locale } from "@/shared/api";
+import { updateMe, type Locale, type MeUpdate } from "@/shared/api";
 import {
   createContext,
   useContext,
@@ -32,18 +32,30 @@ export function useAuth() {
     queryFn: skipToken,
   });
   if (!auth) throw new Error("AuthProvider is required");
+  async function updateProfile(fields: MeUpdate) {
+    const updated = await updateMe(fields);
+    client.setQueryData<Session>(sessionKey, (previous) =>
+      previous?.status === "authenticated" && previous.user.id === updated.id
+        ? {
+            ...previous,
+            user: {
+              ...previous.user,
+              full_name: updated.full_name,
+              locale: updated.locale,
+            },
+          }
+        : previous,
+    );
+    return updated;
+  }
   return {
     session,
     login: auth.login,
     setup: auth.setup,
     logout: auth.logout,
+    updateProfile,
     async setLocale(locale: Locale) {
-      const updated = await updateMe({ locale });
-      client.setQueryData<Session>(sessionKey, (previous) =>
-        previous?.status === "authenticated" && previous.user.id === updated.id
-          ? { ...previous, user: { ...previous.user, locale: updated.locale } }
-          : previous,
-      );
+      await updateProfile({ locale });
     },
     retry: auth.initialize,
   };

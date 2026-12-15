@@ -1,5 +1,5 @@
 import { AuthLayout, RouteLoading } from "@/app/layouts/auth-layout";
-import { Placeholder } from "@/pages/placeholder";
+
 import { paths } from "@/modules/navigation";
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
@@ -18,10 +18,20 @@ const SavedQuestions = lazy(() => import("@/pages/questions/saved"));
 const Explorer = lazy(() => import("@/pages/data-explorer"));
 const Files = lazy(() => import("@/pages/files"));
 const Sources = lazy(() => import("@/pages/data-sources"));
+const Administration = lazy(() => import("@/pages/administration"));
+const Profile = lazy(() => import("@/pages/profile"));
 const HomePage = lazy(() => import("@/pages/home"));
 const Shell = lazy(async () => ({
   default: (await import("@/app/layouts/application-shell")).ApplicationShell,
 }));
+const adminRoutes: readonly string[] = [
+  paths.administration,
+  paths.users,
+  paths.groups,
+  paths.permissions,
+  paths.userDetail,
+  paths.groupDetail,
+];
 export function AppRoutes() {
   return (
     <Routes>
@@ -52,56 +62,73 @@ export function AppRoutes() {
               </Suspense>
             }
           >
-            {Object.entries(paths).map(([key, path]) => (
-              <Route
-                key={key}
-                path={path}
-                element={
-                  key === "home" ? (
+            <Route element={<ProtectedRoute roles={["admin"]} />}>
+              {adminRoutes.map((path) => (
+                <Route
+                  key={path}
+                  path={path}
+                  element={
                     <Suspense fallback={<RouteLoading />}>
-                      <HomePage />
+                      <Administration />
                     </Suspense>
-                  ) : [
-                      "dashboards",
-                      "dashboard",
-                      "dashboardEdit",
-                      "newDashboard",
-                    ].includes(key) ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <Dashboards />
-                    </Suspense>
-                  ) : ["collections", "collection", "newCollection"].includes(
-                      key,
-                    ) ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <Collections />
-                    </Suspense>
-                  ) : ["questions", "question"].includes(key) ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <SavedQuestions />
-                    </Suspense>
-                  ) : ["visual", "sql", "questionEdit"].includes(key) ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <QuestionPage />
-                    </Suspense>
-                  ) : key === "explorer" ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <Explorer />
-                    </Suspense>
-                  ) : ["files", "file", "upload"].includes(key) ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <Files />
-                    </Suspense>
-                  ) : ["sources", "source", "connect"].includes(key) ? (
-                    <Suspense fallback={<RouteLoading />}>
-                      <Sources />
-                    </Suspense>
-                  ) : (
-                    <Placeholder />
-                  )
-                }
-              />
-            ))}
+                  }
+                />
+              ))}
+            </Route>
+            {Object.entries(paths)
+              .filter(([, path]) => !adminRoutes.includes(path))
+              .map(([key, path]) => (
+                <Route
+                  key={key}
+                  path={path}
+                  element={
+                    key === "home" ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <HomePage />
+                      </Suspense>
+                    ) : [
+                        "dashboards",
+                        "dashboard",
+                        "dashboardEdit",
+                        "newDashboard",
+                      ].includes(key) ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <Dashboards />
+                      </Suspense>
+                    ) : ["collections", "collection", "newCollection"].includes(
+                        key,
+                      ) ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <Collections />
+                      </Suspense>
+                    ) : ["questions", "question"].includes(key) ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <SavedQuestions />
+                      </Suspense>
+                    ) : ["visual", "sql", "questionEdit"].includes(key) ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <QuestionPage />
+                      </Suspense>
+                    ) : key === "explorer" ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <Explorer />
+                      </Suspense>
+                    ) : ["files", "file", "upload"].includes(key) ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <Files />
+                      </Suspense>
+                    ) : ["sources", "source", "connect"].includes(key) ? (
+                      <Suspense fallback={<RouteLoading />}>
+                        <Sources />
+                      </Suspense>
+                    ) : (
+                      <Suspense fallback={<RouteLoading />}>
+                        <Profile />
+                      </Suspense>
+                    )
+                  }
+                />
+              ))}
           </Route>
         </Route>
       </Route>

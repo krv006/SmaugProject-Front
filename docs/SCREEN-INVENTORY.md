@@ -590,3 +590,17 @@ The local OpenAPI blob `c4d2313878e5853bd0c3972cb64973902dc8a7c4` matches backen
 `GET /dashboards/{dashboard_id}/cards/{card_id}/export` receives `format=csv|xlsx` and the JSON override map in `filters`. It uses the same card execution and source row limit as on-screen results, with server-side CSV/XLSX formula protection. The generated client returns the binary body. The browser uses a sanitized Question name and the selected extension for the download.
 
 URL overrides use one `filter.<id>` parameter per changed filter. Saved defaults apply when a parameter is absent, explicit JSON `null` clears a default, and invalid or obsolete values are ignored. URLs can contain chosen category values or ranges and may appear in browser history and shared links. Avoid sharing URLs containing confidential filter values.
+
+## Goal 17 — Administration
+
+The 26 Stitch HTML exports are under the supplied `docs/design/adminstration/` directory. The following maps the export ranges to the application routes and states.
+
+| Stitch exports | Frontend coverage                                                                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ADM-01–06      | `/admin` redirects to `/admin/users`; list search, role and status filters, loading/retry and create form.                                                                                           |
+| ADM-07–11      | `/admin/users/:id`; identity, metadata, role, password reset and account status actions. Group membership is viewed on demand from verified group detail responses and managed from the group route. |
+| ADM-12–19      | `/admin/groups` and `/admin/groups/:id`; search, create, rename, membership addition/removal and deletion.                                                                                           |
+| ADM-20–23      | `/admin/permissions`; select a resource and open its existing permission editor. Resource-native routes remain available.                                                                            |
+| ADM-24–26      | `/profile` for authenticated users; admin guard and existing theme/localization systems.                                                                                                             |
+
+Contract evidence: backend main at `f45a3786452642794b5b3291507bdf98c9fc2015`; API docs at `3d725393dd7a74a4acf2026f4a22f119e01fab18`. User PATCH does not accept email. DELETE deactivates, retains membership and content, and rejects self-deactivation. The final active admin cannot be deactivated or demoted. Role changes, password reset and deactivation increment the target token version. Reactivation PATCHes `is_active: true` and allows a fresh sign-in. Group membership mutations are individual requests and may partially succeed. The permission editors use the existing collection and data source grant contracts. Organization edits, self-service password changes and a user-wide effective access endpoint are unavailable. Audit API exists but the dedicated audit screen is outside MVP scope.
